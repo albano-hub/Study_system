@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import random
 from pathlib import Path
 from typing import Any
@@ -17,10 +18,12 @@ DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "db" / "study_bank.db"
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 app = FastAPI(title="StudyBank API", version="0.1.0")
+print(f"[StudyBank] Active DB: {os.environ.get('STUDYBANK_DB_PATH', DEFAULT_DB_PATH)}")
 
 
 def get_db() -> StudyBankDB:
-    return StudyBankDB(db_path=DEFAULT_DB_PATH)
+    db_path = Path(os.environ.get("STUDYBANK_DB_PATH", DEFAULT_DB_PATH))
+    return StudyBankDB(db_path=db_path)
 
 
 class SessionRequest(BaseModel):
