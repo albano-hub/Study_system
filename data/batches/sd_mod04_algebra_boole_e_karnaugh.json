@@ -1,0 +1,1766 @@
+[
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "identidades_booleanas",
+        "propriedades_basicas",
+        "algebra_de_boole"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 3.10, pp. 67-70 / Capuano Sec. 4.1-4.7, pp. 93-100)",
+        "location": "Propriedades Básicas e Identidades Booleanas"
+      },
+      "prompt": "Propriedades Básicas e Postulados da Álgebra de Boole:\n1. Identidades Elementares (1 Variável):\n- Elemento Neutro: X + 0 = X  |  X . 1 = X\n- Elemento Absorvente / Dominante: X + 1 = 1  |  X . 0 = 0\n- Idempotência: X + X = X  |  X . X = X\n- Complementaridade: X + X' = 1  |  X . X' = 0\n- Involução (Dupla Negação): (X')' = X\n2. Propriedades Algébricas (Múltiplas Variáveis):\n- Comutativa: X + Y = Y + X  |  X . Y = Y . X\n- Associativa: X + (Y + Z) = (X + Y) + Z  |  X . (Y . Z) = (X . Y) . Z\n- Distributiva da Multiplicação sobre a Soma: X . (Y + Z) = X.Y + X.Z\n- Distributiva da Soma sobre a Multiplicação (exclusiva da Álgebra de Boole!): X + (Y . Z) = (X + Y) . (X + Z)",
+      "options": null,
+      "answer": null,
+      "explanation": "Conjunto fundamental de identidades e propriedades da Álgebra de Boole (Tocci Sec. 3.10; Capuano Sec. 4.1–4.7)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "teorema_absorcao",
+        "teorema_consenso",
+        "identidades_auxiliares"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 3.10, pp. 67-70 / Capuano Sec. 4.7-4.8, pp. 98-104)",
+        "location": "Identidades Auxiliares: Absorção e Consenso"
+      },
+      "prompt": "Identidades Auxiliares de Simplificação (Absorção e Teorema do Consenso):\n1. Leis da Absorção:\n- X + X.Y = X  (Prova: X.(1 + Y) = X.1 = X)\n- X . (X + Y) = X  (Prova: X.X + X.Y = X + X.Y = X)\n- X + X'.Y = X + Y  (Prova: (X + X').(X + Y) = 1.(X + Y) = X + Y)\n- X . (X' + Y) = X.Y  (Prova: X.X' + X.Y = 0 + X.Y = X.Y)\n2. Teorema do Consenso (ou Redundância):\n- Forma Soma de Produtos: X.Y + X'.Z + Y.Z = X.Y + X'.Z\n- Forma Produto de Somas (Dual): (X + Y).(X' + Z).(Y + Z) = (X + Y).(X' + Z)\n- Regra Prática: Sempre que dois termos contêm uma variável na forma direta (X) e na forma complementada (X'), o produto das restantes literais (Y.Z) é logicamente redundante e pode ser eliminado.",
+      "options": null,
+      "answer": null,
+      "explanation": "Teoremas de absorção e consenso essenciais para simplificação algébrica rápida (Tocci Sec. 3.10; Capuano Sec. 4.7–4.8)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "teoremas_de_morgan",
+        "complementacao_expressao",
+        "quebra_de_barra"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 3.10, pp. 69-72 / Capuano Sec. 4.6, pp. 96-98)",
+        "location": "Teoremas de De Morgan"
+      },
+      "prompt": "Teoremas de De Morgan e Extensão Geral:\n1. 1º Teorema de De Morgan: O complemento de um produto lógico é igual à soma lógica dos complementos individuais:\n   (A . B)' = A' + B'   (Generalizado: (A . B . C ...)' = A' + B' + C' + ...)\n2. 2º Teorema de De Morgan: O complemento de uma soma lógica é igual ao produto lógico dos complementos individuais:\n   (A + B)' = A' . B'   (Generalizado: (A + B + C ...)' = A' . B' . C' . ...)\n3. Regra Prática ('Quebrar a Barra e Trocar o Sinal'):\n- Para complementar uma expressão inteira: trocam-se todos os operadores AND (.) por OR (+), todos os OR (+) por AND (.), e complementa-se cada literal individualmente (preservando os parênteses de agrupamento!).\n- Cuidado: (A . B)' != A' . B'  e  (A + B)' != A' + B'.",
+      "options": null,
+      "answer": null,
+      "explanation": "Enunciado, generalização para n variáveis e procedimento prático dos Teoremas de De Morgan (Tocci Sec. 3.10; Capuano Sec. 4.6)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "principio_da_dualidade",
+        "expansao_de_shannon",
+        "topicos_algebricos"
+      ],
+      "relevancy": "supplementary",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Sistemas Digitais: Fundamentos Algébricos (Carlos Sêrro) & Tocci Sec. 3.10",
+        "location": "Princípio da Dualidade e Expansão de Shannon"
+      },
+      "prompt": "Princípio da Dualidade vs. Complementação e Teorema da Expansão de Shannon:\n1. Princípio da Dualidade (F^D): O dual de uma expressão booleana obtém-se trocando todos os operadores (+) por (.), todos os (.) por (+), e as constantes 0 por 1 e 1 por 0, MAS mantendo as variáveis/literais intactas (sem as negar!). Se uma igualdade booleana é válida, a igualdade entre os seus duais também é válida.\n2. Diferença Crítica (Dual vs. Complemento F'): Enquanto o dual F^D não complementa as variáveis, o complemento F' (por De Morgan) troca os operadores E também complementa cada literal (X <-> X').\n3. Teorema da Expansão de Shannon: Permite decompor qualquer função booleana em torno de uma variável X:\n   F(X, Y, Z, ...) = X . F(1, Y, Z, ...) + X' . F(0, Y, Z, ...)\n   Esta decomposição é a base teórica dos Multiplexadores e facilita a simplificação de expressões complexas com portas XOR.",
+      "options": null,
+      "answer": null,
+      "explanation": "Distinção rigorosa entre Dualidade e Complementação, e formulação da Expansão de Shannon."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Universalidade e Formas Canónicas > Portas Universais NAND/NOR e Formas SOP/POS"
+      ],
+      "related_content_labels": [
+        "universalidade_nand_nor",
+        "implementacao_dois_niveis",
+        "contagem_portas_universais"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 3.11, pp. 70-72 / Capuano Sec. 4.8)",
+        "location": "Universalidade das Portas NAND e NOR"
+      },
+      "prompt": "Universalidade das Portas NAND e NOR e Implementação em Dois Níveis:\n1. Conjuntos Completos (Portas Universais): Tanto a porta NAND isolada como a porta NOR isolada permitem implementar qualquer operação booleana (NOT, AND, OR, XOR, XNOR):\n- Com portas NAND: NOT(X) = NAND(X, X) [1 porta]; AND(X, Y) = NAND(NAND(X, Y), NAND(X, Y)) [2 portas]; OR(X, Y) = NAND(NAND(X, X), NAND(Y, Y)) [3 portas]; XOR(X, Y) = 4 portas NAND; XNOR(X, Y) = 5 portas NAND.\n- Com portas NOR: NOT(X) = NOR(X, X) [1 porta]; OR(X, Y) = NOR(NOR(X, Y), NOR(X, Y)) [2 portas]; AND(X, Y) = NOR(NOR(X, X), NOR(Y, Y)) [3 portas]; XNOR(X, Y) = 4 portas NOR; XOR(X, Y) = 5 portas NOR.\n2. Regra de Ouro para Circuitos em Dois Níveis:\n- Para implementar um circuito usando APENAS portas NAND: parte-se da expressão mínima em Soma de Produtos (SOP / AND-OR) e substituem-se diretamente as portas AND e OR por portas NAND (invertendo eventuais literais isolados).\n- Para implementar um circuito usando APENAS portas NOR: parte-se da expressão mínima em Produto de Somas (POS / OR-AND) e substituem-se diretamente as portas OR e AND por portas NOR.",
+      "options": null,
+      "answer": null,
+      "explanation": "Regras de síntese universal com portas NAND e NOR em dois níveis (Tocci Sec. 3.11)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Universalidade e Formas Canónicas > Portas Universais NAND/NOR e Formas SOP/POS"
+      ],
+      "related_content_labels": [
+        "formas_canonicas",
+        "mintermos_e_maxtermos",
+        "sop_e_pos"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 4.1-4.3, pp. 100-106)",
+        "location": "Formas Canónicas: Mintermos (SOP) e Maxtermos (POS)"
+      },
+      "prompt": "Formas Canónicas: Soma de Produtos (Mintermos) e Produto de Somas (Maxtermos):\n1. Regra da Forma Canónica: Todos os termos da expressão devem conter explicitamente TODAS as n variáveis da função (na forma direta ou complementada).\n2. Mintermos e Soma de Produtos (SOP / Σm):\n- Cada mintermo m_i é um termo produto (AND) associado a uma linha da tabela onde F = 1.\n- Codificação do Mintermo: variável = 1 -> forma direta (A); variável = 0 -> forma negada (A'). Ex. para 3 variáveis, linha 101 (5) -> m_5 = A.B'.C.\n3. Maxtermos e Produto de Somas (POS / ΠM):\n- Cada maxtermo M_i é um termo soma (OR) associado a uma linha da tabela onde F = 0.\n- Codificação do Maxtermo (INVERTIDA face ao mintermo!): variável = 0 -> forma direta (A); variável = 1 -> forma negada (A'). Ex. para 3 variáveis, linha 101 (5) -> M_5 = (A' + B + C').\n4. Relação Complementar: Para qualquer índice i, M_i = (m_i)'. Os índices de ΠM são exatamente os índices de {0 .. 2^n - 1} ausentes de Σm.",
+      "options": null,
+      "answer": null,
+      "explanation": "Definição rigorosa de mintermos (Σm) e maxtermos (ΠM) e suas regras de codificação (Tocci Sec. 4.1–4.3)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Universalidade e Formas Canónicas > Portas Universais NAND/NOR e Formas SOP/POS"
+      ],
+      "related_content_labels": [
+        "expansao_canonica_algebrica",
+        "soma_de_mintermos",
+        "produto_de_maxtermos"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 4.2-4.3, pp. 101-106)",
+        "location": "Obtenção Algébrica das Formas Canónicas"
+      },
+      "prompt": "Obtenção Algébrica das Formas Canónicas (Sem Construir Tabela de Verdade):\n1. Expansão para Soma de Mintermos (SOP Canónica):\n- Em cada termo produto incompleto, multiplica-se por (V + V') = 1 para cada variável V em falta e aplica-se a distributividade.\n- Exemplo: F(A, B, C) = A + B'.C = A.(B + B').(C + C') + (A + A').B'.C = A.B.C + A.B.C' + A.B'.C + A.B'.C' + A'.B'.C = Σm(1, 4, 5, 6, 7).\n2. Expansão para Produto de Somas (POS Canónica):\n- Converte-se primeiro a função num produto de termos soma usando a distributividade X + Y.Z = (X + Y).(X + Z).\n- Em cada termo soma incompleto, soma-se (V . V') = 0 para cada variável V em falta e aplica-se X + V.V' = (X + V).(X + V').\n- Exemplo: F(A, B) = A + A'.B = (A + A').(A + B) = 1.(A + B) = A + B = ΠM(0).",
+      "options": null,
+      "answer": null,
+      "explanation": "Procedimento algébrico para expandir termos incompletos nas formas canónicas SOP e POS."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "mapa_de_karnaugh",
+        "codigo_gray_karnaugh",
+        "adjacencia_logica"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7b - Mapas de Karnaugh.pdf (Tocci Sec. 4.4, pp. 106-114 / Capuano Sec. 4.9, pp. 105-128)",
+        "location": "Estrutura dos Mapas de Veitch-Karnaugh"
+      },
+      "prompt": "Estrutura e Ordenação Gray dos Mapas de Veitch-Karnaugh (2, 3 e 4 Variáveis):\n1. Princípio de Adjacência: O Mapa de Karnaugh reorganiza a tabela de verdade numa grelha bidimensional de 2^n células onde quaisquer duas células adjacentes (horizontal ou verticalmente) diferem em apenas 1 bit (distância de Hamming = 1).\n2. Sequência de Código Gray nos Eixos: Para garantir adjacência de 1 bit, os cabeçalhos de 2 variáveis seguem obrigatoriamente a ordem 00, 01, 11, 10 (e nunca a ordem binária 00, 01, 10, 11!).\n3. Adjacência Toroidal (Bordas Envolventes): O mapa comporta-se como um toro (superfície fechada): a linha superior (00) é adjacente à linha inferior (10), a coluna esquerda (00) é adjacente à coluna direita (10), e os quatro cantos de um mapa de 4 variáveis formam um grupo válido de 4 células (quadra).",
+      "options": null,
+      "answer": null,
+      "explanation": "Fundamentos geométricos e ordenação em Código Gray dos Mapas de Karnaugh (Tocci Sec. 4.4; Capuano Sec. 4.9)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "regras_agrupamento_karnaugh",
+        "agrupamentos_redundantes",
+        "potencias_de_2"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7b - Mapas de Karnaugh.pdf (Tocci Sec. 4.4, pp. 110-118 / Capuano Sec. 4.9, pp. 110-128)",
+        "location": "Regras de Agrupamento e Redundância"
+      },
+      "prompt": "Regras de Agrupamento em Mapas de Karnaugh e Agrupamentos Redundantes:\n1. Dimensão dos Grupos: Cada laço (agrupamento) deve formar um retângulo/quadrado contendo um número de células igual a uma potência de 2: 1 (isolado), 2 (par), 4 (quadra), 8 (oitava) ou 16 (mapa completo -> F = 1).\n2. Eliminação de Variáveis: Num mapa de n variáveis, um grupo de 2^k células elimina exatamente k variáveis (as que mudam de estado 0 <-> 1 dentro do grupo) e conserva n - k literais (as que permanecem constantes).\n3. Maximização e Sobreposição: Deve-se formar o menor número possível de grupos, sendo cada grupo o maior possível. Uma mesma célula '1' pode ser reutilizada em múltiplos grupos sobrepostos se isso permitir ampliar outro grupo.\n4. Agrupamentos Redundantes: Um grupo cujas células já estão TODAS cobertas por outros grupos é um agrupamento redundante — não torna a equação logicamente errada, mas aumenta desnecessariamente o número de portas e entradas do circuito.",
+      "options": null,
+      "answer": null,
+      "explanation": "Regras sistemáticas de simplificação gráfica e o conceito de agrupamento redundante."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "implicantes_primos",
+        "implicantes_primos_essenciais",
+        "simplificacao_pos_karnaugh"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7c - Mapas de Karnaugh.pdf (Tocci Sec. 4.4, pp. 114-118 / Capuano Sec. 4.9)",
+        "location": "Implicantes Primos Essenciais e Simplificação POS"
+      },
+      "prompt": "Implicantes Primos Essenciais e Simplificação na Forma Produto de Somas (POS):\n1. Implicante Primo (IP): Um grupo de 1s no Mapa K que não pode ser expandido para nenhum grupo maior (potência de 2 superior).\n2. Implicante Primo Essencial (IPE): Um implicante primo que cobre pelo menos um mintermo '1' que não é coberto por nenhum outro implicante primo. Todo IPE deve obrigatoriamente constar na expressão mínima.\n3. Simplificação POS (Agrupando os Zeros):\n- Para obter diretamente a expressão mínima em Produto de Somas (POS), agrupam-se as células com valor '0' no Mapa de Karnaugh seguindo as mesmas regras de potência de 2.\n- Cada grupo de zeros gera um termo soma (OR) onde a variável constante = 0 entra na forma direta (A) e a variável constante = 1 entra na forma complementada (A').",
+      "options": null,
+      "answer": null,
+      "explanation": "Distinção entre implicantes primos e essenciais e técnica direta de agrupamento de zeros para POS."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Condições Irrelevantes (Don't Care) e Mapas de 5/6 Variáveis"
+      ],
+      "related_content_labels": [
+        "funcoes_incompletamente_especificadas",
+        "dont_care",
+        "termos_irrelevantes"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "15 - Funções Lógicas Incompletamente Especificadas e LogiSim.pptx (Tocci Sec. 4.5, pp. 119-121 / Capuano Sec. 4.9.4, pp. 129-133)",
+        "location": "Condições Irrelevantes (Don't Care)"
+      },
+      "prompt": "Funções Incompletamente Especificadas e Condições Irrelevantes (Don't Care):\n1. Origem Física: Em muitos sistemas digitais, certas combinações de entrada nunca ocorrem na prática (por exemplo, os códigos 1010 a 1111 em sistemas BCD 8421, ou sensores mutuamente exclusivos). Para essas combinações, o valor da saída é indiferente, denotado por 'X', 'd' ou '-'.\n2. Regras de Utilização no Mapa de Karnaugh:\n- Na simplificação SOP (agrupando 1s): atribui-se o valor '1' apenas às células 'd' que permitam aumentar o tamanho de grupos que contenham pelo menos um '1' real; as restantes células 'd' são ignoradas (assumidas como '0').\n- Na simplificação POS (agrupando 0s): atribui-se o valor '0' apenas às células 'd' que permitam ampliar grupos que contenham pelo menos um '0' real.\n- Regra Absoluta: NUNCA se deve criar um grupo composto exclusivamente por termos 'd' (don't care), pois isso adicionaria hardware desnecessário ao circuito.",
+      "options": null,
+      "answer": null,
+      "explanation": "Regras formais de simplificação com termos irrelevantes (Tocci Sec. 4.5; Capuano Sec. 4.9.4)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Condições Irrelevantes (Don't Care) e Mapas de 5/6 Variáveis"
+      ],
+      "related_content_labels": [
+        "mapa_karnaugh_5_variaveis",
+        "mapa_karnaugh_6_variaveis",
+        "camadas_adjacentes"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7c - Mapas de Karnaugh.pdf (Capuano Sec. 4.9)",
+        "location": "Mapas de Karnaugh para 5 e 6 Variáveis"
+      },
+      "prompt": "Mapas de Karnaugh para 5 e 6 Variáveis:\n1. Mapa de 5 Variáveis (32 células = 2 mapas de 4 variáveis):\n- Constrói-se usando dois submapas de 4 variáveis (ABCD): um para E = 0 (mintermos 0 a 15) e outro para E = 1 (mintermos 16 a 31).\n- Adjacência Inter-Mapas: Além das adjacências habituais dentro de cada mapa de 4 variáveis, duas células que ocupam exatamente a mesma posição (mesmos valores de A, B, C, D) nos dois submapas (E=0 e E=1) são também adjacentes entre si, permitindo formar grupos tridimensionais (pares, quadras, oitavas e grupos de 16) que eliminam a variável E.\n2. Mapa de 6 Variáveis (64 células = 4 mapas de 4 variáveis):\n- Representa-se por 4 submapas indexados por EF em Código Gray: EF = 00, EF = 01, EF = 11 e EF = 10.\n- Cada submapa é adjacente na mesma coordenada (ABCD) aos dois submapas vizinhos de EF (por exemplo, EF = 10 é adjacente a EF = 11 e a EF = 00, mas NÃO a EF = 01).",
+      "options": null,
+      "answer": null,
+      "explanation": "Método dos mapas sobrepostos/espelhados para simplificação de funções de 5 e 6 variáveis."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Condições Irrelevantes (Don't Care) e Mapas de 5/6 Variáveis"
+      ],
+      "related_content_labels": [
+        "azares_estaticos",
+        "static_1_hazard",
+        "termo_consenso_karnaugh"
+      ],
+      "relevancy": "supplementary",
+      "difficulty": 4,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Sistemas Digitais: Fundamentos Algébricos (Carlos Sêrro) & Tocci Cap. 4",
+        "location": "Azares Estáticos (Glitches) e Redundância Intencional"
+      },
+      "prompt": "Tópico Avançado — Azares Estáticos (Static-1 Hazards) e Prevenção em Mapas de Karnaugh:\n1. Causa Física: Nos circuitos reais, as portas lógicas têm atrasos de propagação finitos. Quando uma função em Soma de Produtos (SOP) transita entre duas combinações adjacentes de entrada onde a saída deveria permanecer constantemente em '1', mas essas duas células pertencem a dois grupos disjuntos (sem ligação entre si no Mapa K), pode ocorrer um pulso espúrio momentâneo de '0' (glitch / azar estático-1).\n2. Exemplo Clássico: Em F(A,B,C) = A.B + A'.C, quando B = 1 e C = 1 e a entrada A muda de 1 para 0, o termo A.B desliga antes de A'.C ligar (devido ao atraso do inversor A'), gerando um pulso momentâneo F = 0.\n3. Solução (Teorema do Consenso): Adiciona-se intencionalmente no Mapa de Karnaugh o grupo redundante (termo de consenso B.C) que cobre a ponte entre os dois grupos adjacentes: F = A.B + A'.C + B.C.",
+      "options": null,
+      "answer": null,
+      "explanation": "Conceito avançado de projeto combinacional robusto que liga o Teorema do Consenso à eliminação de glitches em hardware real."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "distributividade_booleana",
+        "propriedades_basicas"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 3.10)",
+        "location": "Propriedade Distributiva da Soma sobre o Produto"
+      },
+      "prompt": "Na Álgebra de Boole, a soma lógica (+) distribui-se sobre o produto lógico (.), sendo válida a identidade X + (Y . Z) = (X + Y) . (X + Z) para quaisquer valores booleanos de X, Y e Z.",
+      "options": [
+        ["True", true],
+        ["False", false]
+      ],
+      "answer": "True",
+      "explanation": "Ao contrário da álgebra aritmética comum, na Álgebra de Boole tanto o produto se distribui sobre a soma como a soma se distribui sobre o produto: (X + Y)(X + Z) = XX + XZ + YX + YZ = X(1 + Z + Y) + YZ = X + YZ."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "teoremas_de_morgan",
+        "complementacao_expressao"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 3.10)",
+        "location": "Teoremas de De Morgan"
+      },
+      "prompt": "De acordo com os Teoremas de De Morgan, o complemento da expressão (A + B . C) é igual a A' . B' + C'.",
+      "options": [
+        ["True", false],
+        ["False", true]
+      ],
+      "answer": "False",
+      "explanation": "Aplicando De Morgan passo a passo: (A + (B . C))' = A' . (B . C)' = A' . (B' + C') = A'.B' + A'.C'. Os parênteses em torno de (B' + C') são obrigatórios."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "teorema_consenso",
+        "simplificacao_algebrica"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 3.10 / Capuano Sec. 4.8)",
+        "location": "Teorema do Consenso"
+      },
+      "prompt": "Pelo Teorema do Consenso, a expressão booleana A.B + A'.C + B.C simplifica-se exatamente para A.B + A'.C.",
+      "options": [
+        ["True", true],
+        ["False", false]
+      ],
+      "answer": "True",
+      "explanation": "Multiplicando B.C por (A + A') = 1, obtém-se A.B.C + A'.B.C; o primeiro termo é absorvido por A.B e o segundo por A'.C, provando que o termo de consenso B.C é redundante."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "principio_da_dualidade",
+        "complementacao_expressao"
+      ],
+      "relevancy": "supplementary",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Sistemas Digitais: Fundamentos Algébricos (Carlos Sêrro)",
+        "location": "Dualidade vs. Complementação"
+      },
+      "prompt": "O dual de uma função booleana F é sempre idêntico ao complemento lógico F' obtido pelos Teoremas de De Morgan.",
+      "options": [
+        ["True", false],
+        ["False", true]
+      ],
+      "answer": "False",
+      "explanation": "O dual F^D troca operadores (+ <-> .) e constantes (0 <-> 1) sem negar as variáveis, enquanto o complemento F' troca operadores E nega cada literal. Por exemplo, o dual de A + B é A . B, mas o seu complemento é A' . B'."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Universalidade e Formas Canónicas > Portas Universais NAND/NOR e Formas SOP/POS"
+      ],
+      "related_content_labels": [
+        "universalidade_nand_nor",
+        "porta_or_com_nand"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 3.11)",
+        "location": "Implementação de Portas Básicas com NAND"
+      },
+      "prompt": "São necessárias no mínimo três portas NAND de duas entradas para implementar a operação lógica OU (OR) entre duas variáveis A e B.",
+      "options": [
+        ["True", true],
+        ["False", false]
+      ],
+      "answer": "True",
+      "explanation": "Por De Morgan, A + B = ((A + B)')' = (A' . B')'. Usam-se duas portas NAND com entradas unidas para gerar A' e B', e uma terceira porta NAND na saída para calcular (A' . B')' = A + B."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Universalidade e Formas Canónicas > Portas Universais NAND/NOR e Formas SOP/POS"
+      ],
+      "related_content_labels": [
+        "mintermos_e_maxtermos",
+        "formas_canonicas"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 4.1-4.3)",
+        "location": "Codificação de Maxtermos"
+      },
+      "prompt": "Numa função de 3 variáveis F(A, B, C), o maxtermo M_3 (correspondente à linha binária 011 da tabela de verdade onde F = 0) escreve-se (A' + B + C).",
+      "options": [
+        ["True", false],
+        ["False", true]
+      ],
+      "answer": "False",
+      "explanation": "Nos maxtermos, a convenção é inversa à dos mintermos: o bit 0 escreve-se na forma direta e o bit 1 na forma negada. Assim, para 011 (A=0, B=1, C=1), o maxtermo M_3 é (A + B' + C')."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "codigo_gray_karnaugh",
+        "adjacencia_logica"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7b - Mapas de Karnaugh.pdf (Tocci Sec. 4.4 / Capuano Sec. 4.9)",
+        "location": "Ordenação das Linhas e Colunas no Mapa K"
+      },
+      "prompt": "Nos Mapas de Karnaugh de 3 e 4 variáveis, as combinações de dois bits ao longo dos eixos são ordenadas segundo a sequência de Código Gray (00, 01, 11, 10) para garantir que células adjacentes difiram em apenas uma variável.",
+      "options": [
+        ["True", true],
+        ["False", false]
+      ],
+      "answer": "True",
+      "explanation": "A sequência Gray 00, 01, 11, 10 assegura distância de Hamming igual a 1 entre quaisquer duas linhas ou colunas vizinhas (incluindo entre a primeira 00 e a última 10)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "regras_agrupamento_karnaugh",
+        "potencias_de_2"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7b - Mapas de Karnaugh.pdf (Tocci Sec. 4.4 / Capuano Sec. 4.9)",
+        "location": "Regras de Agrupamento em Mapas K"
+      },
+      "prompt": "Num Mapa de Karnaugh de 4 variáveis, é permitido formar um grupo retangular contendo 6 células adjacentes com valor 1 para eliminar três variáveis de uma só vez.",
+      "options": [
+        ["True", false],
+        ["False", true]
+      ],
+      "answer": "False",
+      "explanation": "Os grupos num Mapa de Karnaugh devem conter obrigatoriamente um número de células igual a uma potência de 2 (1, 2, 4, 8 ou 16). Um conjunto de 6 células deve ser dividido em duas quadras sobrepostas de 4 células."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "agrupamentos_redundantes",
+        "minimizacao_circuitos"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7b - Mapas de Karnaugh.pdf (Tocci Sec. 4.4)",
+        "location": "Agrupamentos Redundantes"
+      },
+      "prompt": "Incluir um agrupamento redundante num Mapa de Karnaugh (um laço cujas células já estão todas cobertas por outros grupos) não altera a tabela de verdade da expressão booleana, mas aumenta desnecessariamente a complexidade do circuito.",
+      "options": [
+        ["True", true],
+        ["False", false]
+      ],
+      "answer": "True",
+      "explanation": "Um grupo redundante corresponde a um termo logicamente absorvido pelos restantes termos da função (como o termo de consenso), pelo que a tabela de verdade permanece idêntica mas gasta-se uma porta lógica adicional."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Condições Irrelevantes (Don't Care) e Mapas de 5/6 Variáveis"
+      ],
+      "related_content_labels": [
+        "dont_care",
+        "funcoes_incompletamente_especificadas"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "15 - Funções Lógicas Incompletamente Especificadas e LogiSim.pptx (Tocci Sec. 4.5 / Capuano Sec. 4.9.4)",
+        "location": "Simplificação com Termos Irrelevantes"
+      },
+      "prompt": "Ao simplificar uma função em Soma de Produtos utilizando condições irrelevantes (Don't Care 'd'), devemos agrupar todos os 'd' isolados em laços próprios mesmo que não contenham nenhum '1' real, para maximizar o número de termos.",
+      "options": [
+        ["True", false],
+        ["False", true]
+      ],
+      "answer": "False",
+      "explanation": "Os termos 'd' (don't care) só devem ser incluídos nos grupos quando ajudam a aumentar o tamanho de um laço que já contenha pelo menos um '1' real. Nunca se formam grupos compostos apenas por 'd'."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Condições Irrelevantes (Don't Care) e Mapas de 5/6 Variáveis"
+      ],
+      "related_content_labels": [
+        "mapa_karnaugh_5_variaveis",
+        "adjacencia_inter_mapas"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7c - Mapas de Karnaugh.pdf (Capuano Sec. 4.9)",
+        "location": "Mapas de Karnaugh de 5 Variáveis"
+      },
+      "prompt": "Num Mapa de Karnaugh de 5 variáveis F(A, B, C, D, E) formado por dois submapas de 4 variáveis (um para E = 0 e outro para E = 1), duas células com as mesmas coordenadas (A, B, C, D) em cada submapa são logicamente adjacentes entre si.",
+      "options": [
+        ["True", true],
+        ["False", false]
+      ],
+      "answer": "True",
+      "explanation": "Como as coordenadas (A, B, C, D) são idênticas e apenas a 5ª variável E muda de 0 para 1, as células sobrepostas nos dois submapas diferem em exatamente 1 bit e podem ser agrupadas em conjunto."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "adjacencia_toroidal",
+        "cantos_mapa_k"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7b - Mapas de Karnaugh.pdf (Tocci Sec. 4.4)",
+        "location": "Adjacência Toroidal dos Cantos"
+      },
+      "prompt": "Num Mapa de Karnaugh de 4 variáveis F(A, B, C, D), as quatro células situadas nos cantos extremos da grelha (m_0 = 0000, m_2 = 0010, m_8 = 1000 e m_10 = 1010) formam uma quadra válida que simplifica para o termo B' . D'.",
+      "options": [
+        ["True", true],
+        ["False", false]
+      ],
+      "answer": "True",
+      "explanation": "Nos quatro mintermos 0000, 0010, 1000 e 1010, as variáveis A e C variam entre 0 e 1, enquanto B = 0 e D = 0 permanecem constantes, formando a quadra envolvente B' . D'."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "utilidade_teoremas_booleanos",
+        "simplificacao_circuitos"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 3.10)",
+        "location": "Finalidade dos Teoremas Booleanos"
+      },
+      "prompt": "Qual é a finalidade principal da aplicação das regras e teoremas da Álgebra de Boole no projeto de sistemas digitais?",
+      "options": [
+        ["Simplificar a expressão booleana de um circuito lógico e reduzir o custo e a complexidade da sua implementação física.", true],
+        ["Aumentar propositadamente o número de portas lógicas para maximizar o atraso de propagação.", false],
+        ["Converter sinais digitais binários em sinais analógicos contínuos sem recorrer a conversores DAC.", false],
+        ["Substituir circuitos combinacionais por memórias dinâmicas DRAM.", false]
+      ],
+      "answer": "Simplificar a expressão booleana de um circuito lógico e reduzir o custo e a complexidade da sua implementação física.",
+      "explanation": "Os teoremas booleanos permitem reduzir expressões lógicas complexas a formas mínimas equivalentes, diminuindo o número de portas lógicas, ligações, consumo e custo do circuito."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Universalidade e Formas Canónicas > Portas Universais NAND/NOR e Formas SOP/POS"
+      ],
+      "related_content_labels": [
+        "universalidade_nand",
+        "portas_universais"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 3.11)",
+        "location": "Universalidade das Portas NAND"
+      },
+      "prompt": "Sobre a propriedade de universalidade lógica das portas NAND, qual das seguintes afirmações está correta?",
+      "options": [
+        ["As portas NAND podem ser usadas para implementar qualquer operação booleana básica (NOT, AND e OR) e qualquer circuito combinacional.", true],
+        ["As portas NAND só conseguem implementar operações de soma lógica (OR), não podendo realizar inversões (NOT).", false],
+        ["As portas NAND apenas funcionam em circuitos sequenciais sincronizados por relógio.", false],
+        ["Uma porta NAND só pode substituir uma porta AND se forem usadas exatamente quatro portas NAND em série.", false]
+      ],
+      "answer": "As portas NAND podem ser usadas para implementar qualquer operação booleana básica (NOT, AND e OR) e qualquer circuito combinacional.",
+      "explanation": "A porta NAND constitui um conjunto funcionalmente completo (porta universal), permitindo construir inversores, portas AND, portas OR e qualquer função combinacional."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Universalidade e Formas Canónicas > Portas Universais NAND/NOR e Formas SOP/POS"
+      ],
+      "related_content_labels": [
+        "universalidade_nor",
+        "portas_universais"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 3.11)",
+        "location": "Universalidade das Portas NOR"
+      },
+      "prompt": "Qual das seguintes afirmações descreve corretamente a capacidade funcional das portas lógicas NOR?",
+      "options": [
+        ["As portas NOR são portas universais capazes de executar qualquer operação booleana básica (NOT, OR e AND).", true],
+        ["As portas NOR não permitem construir portas AND sem o auxílio de inversores externos.", false],
+        ["As portas NOR realizam exclusivamente operações aritméticas de subtração em complemento de 2.", false],
+        ["Apenas portas NOR de 4 entradas possuem a propriedade de universalidade lógica.", false]
+      ],
+      "answer": "As portas NOR são portas universais capazes de executar qualquer operação booleana básica (NOT, OR e AND).",
+      "explanation": "Tal como a porta NAND, a porta NOR é universal: ligando as entradas em comum obtém-se NOT, invertendo a saída de uma NOR obtém-se OR, e invertendo as entradas de uma NOR obtém-se AND."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "simplificacao_algebrica",
+        "tocci_exercicios"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Tocci Sec. 3.10 (Exercícios 3.22-3.24) & Capuano Sec. 4.8",
+        "location": "Simplificação Algébrica de Expressões"
+      },
+      "prompt": "Simplificando algebricamente a expressão booleana Y = (A + B) . (A + B') . (A' + B), qual expressão mínima se obtém?",
+      "options": [
+        ["Y = A . B", true],
+        ["Y = A + B", false],
+        ["Y = A' . B'", false],
+        ["Y = A ⊕ B", false]
+      ],
+      "answer": "Y = A . B",
+      "explanation": "Os dois primeiros fatores simplificam pela distributiva: (A + B)(A + B') = A + B.B' = A + 0 = A. Multiplicando pelo terceiro fator: A . (A' + B) = A.A' + A.B = A.B."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "teoremas_de_morgan",
+        "simplificacao_algebrica"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Tocci Sec. 3.10 (Exercícios 3.22-3.24) & 6 - Teoremas Booleanos e Simplificação Algébrica.pdf",
+        "location": "Aplicação Combinada de De Morgan e Absorção"
+      },
+      "prompt": "Aplique os Teoremas de De Morgan e as identidades booleanas para simplificar a expressão F = ( (A' + B)' + (A + B')' )':",
+      "options": [
+        ["F = (A' + B) . (A + B')  (que equivale a A . B + A' . B', ou seja, A ⊗ B)", true],
+        ["F = A' . B + A . B'  (que equivale a A ⊕ B)", false],
+        ["F = A . B'", false],
+        ["F = 1 (tautologia)", false]
+      ],
+      "answer": "F = (A' + B) . (A + B')  (que equivale a A . B + A' . B', ou seja, A ⊗ B)",
+      "explanation": "Pelo 2º Teorema de De Morgan e dupla negação: ((A'+B)' + (A+B')')' = ((A'+B)')' . ((A+B')')' = (A'+B).(A+B') = A'A + A'B' + AB + BB' = A.B + A'.B' = A ⊗ B."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Universalidade e Formas Canónicas > Portas Universais NAND/NOR e Formas SOP/POS"
+      ],
+      "related_content_labels": [
+        "universalidade_nand",
+        "porta_xor_com_nand"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Tocci Sec. 3.11 (pp. 70-72)",
+        "location": "Construção de Porta XOR com Portas NAND"
+      },
+      "prompt": "Qual é o número mínimo de portas NAND de 2 entradas necessário para construir uma porta OU-Exclusivo (XOR) de 2 entradas F = A ⊕ B (assumindo que apenas estão disponíveis as entradas diretas A e B, sem entradas negadas)?",
+      "options": [
+        ["4 portas NAND", true],
+        ["2 portas NAND", false],
+        ["3 portas NAND", false],
+        ["5 portas NAND", false]
+      ],
+      "answer": "4 portas NAND",
+      "explanation": "A topologia clássica de 4 portas NAND calcula N1 = (A.B)', depois N2 = (A . N1)' = A.B' e N3 = (B . N1)' = A'.B, e na saída N4 = (N2 . N3)' = A.B' + A'.B = A ⊕ B."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Universalidade e Formas Canónicas > Portas Universais NAND/NOR e Formas SOP/POS"
+      ],
+      "related_content_labels": [
+        "formas_canonicas",
+        "produto_de_maxtermos"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 4.1-4.3, pp. 100-106)",
+        "location": "Relação entre Mintermos e Maxtermos"
+      },
+      "prompt": "Uma função booleana de 3 variáveis F(A, B, C) é dada na forma de soma de mintermos por F(A, B, C) = Σm(0, 2, 3, 5, 7). Qual é a sua representação canónica equivalente em produto de maxtermos (ΠM)?",
+      "options": [
+        ["ΠM(1, 4, 6)", true],
+        ["ΠM(0, 2, 3, 5, 7)", false],
+        ["ΠM(1, 3, 4, 6)", false],
+        ["ΠM(0, 1, 4, 6)", false]
+      ],
+      "answer": "ΠM(1, 4, 6)",
+      "explanation": "Para n = 3 variáveis, o universo de índices é {0, 1, 2, 3, 4, 5, 6, 7}. Como F = 1 nos índices {0, 2, 3, 5, 7}, F = 0 nos índices complementares {1, 4, 6}, correspondendo a ΠM(1, 4, 6)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "eliminacao_de_variaveis",
+        "potencias_de_2"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7b - Mapas de Karnaugh.pdf (Tocci Sec. 4.4 / Capuano Sec. 4.9)",
+        "location": "Número de Literais por Grupo no Mapa K"
+      },
+      "prompt": "Num Mapa de Karnaugh de 5 variáveis F(A, B, C, D, E), um agrupamento válido formado por 8 células adjacentes (uma oitava) produz um termo produto com quantos literais (variáveis)?",
+      "options": [
+        ["2 literais (pois um grupo de 2^3 = 8 células elimina 3 das 5 variáveis).", true],
+        ["3 literais (pois 8 - 5 = 3).", false],
+        ["4 literais (elimina apenas 1 variável).", false],
+        ["1 literal (elimina 4 variáveis).", false]
+      ],
+      "answer": "2 literais (pois um grupo de 2^3 = 8 células elimina 3 das 5 variáveis).",
+      "explanation": "A regra geral dos Mapas de Karnaugh estabelece que um grupo de 2^k células num mapa de n variáveis elimina k variáveis e mantém n - k literais. Aqui n = 5 e k = 3 (2^3 = 8), sobrando 5 - 3 = 2 literais."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "mapa_de_karnaugh_3_variaveis",
+        "simplificacao_sop"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7b - Mapas de Karnaugh.pdf (Tocci Sec. 4.4)",
+        "location": "Simplificação de Função de 3 Variáveis"
+      },
+      "prompt": "Considere a função booleana de 3 variáveis F(A, B, C) = Σm(0, 1, 2, 6). Simplificando-a através de um Mapa de Karnaugh na forma de Soma de Produtos (SOP), qual expressão mínima se obtém?",
+      "options": [
+        ["F = A' . B' + B . C'", true],
+        ["F = A' . C' + B . C", false],
+        ["F = B' + C'", false],
+        ["F = A' . B + B' . C'", false]
+      ],
+      "answer": "F = A' . B' + B . C'",
+      "explanation": "Os mintermos m_0 (000) e m_1 (001) formam o par A'.B', enquanto m_2 (010) e m_6 (110) formam o par adjacente B.C', resultando em F = A'.B' + B.C'."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "mapa_de_karnaugh_3_variaveis",
+        "simplificacao_sop"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7b - Mapas de Karnaugh.pdf (Tocci Sec. 4.4 / Capuano Sec. 4.9)",
+        "location": "Simplificação por Oitava/Quadra no Mapa K"
+      },
+      "prompt": "Simplifique através de um Mapa de Karnaugh a função de 3 variáveis F(A, B, C) = Σm(0, 1, 2, 4, 5, 6):",
+      "options": [
+        ["F = B' + C'", true],
+        ["F = B + C", false],
+        ["F = A' + C'", false],
+        ["F = B' . C'", false]
+      ],
+      "answer": "F = B' + C'",
+      "explanation": "Os quatro mintermos {000, 001, 100, 101} onde B = 0 formam a quadra B', e os quatro mintermos {000, 010, 100, 110} onde C = 0 formam a quadra C', resultando em F = B' + C'."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "padrao_xadrez_xor",
+        "mapa_de_karnaugh_4_variaveis"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7b - Mapas de Karnaugh.pdf (Capuano Sec. 4.9)",
+        "location": "Padrão Diagonal / Paridade no Mapa K"
+      },
+      "prompt": "Uma função booleana de 4 variáveis F(A, B, C, D) vale 1 exclusivamente nas 8 combinações de entrada que contêm um número ímpar de bits iguais a 1: Σm(1, 2, 4, 7, 8, 11, 13, 14). Quantos termos produtos terá a sua expressão mínima em Soma de Produtos (SOP)?",
+      "options": [
+        ["8 termos de 4 literais (nenhuma simplificação é possível em SOP, pois as células formam um padrão em xadrez sem adjacências).", true],
+        ["2 termos de 2 literais (formando duas quadras diagonais).", false],
+        ["4 termos de 3 literais (formando quatro pares).", false],
+        ["1 termo único de 1 literal (F = D).", false]
+      ],
+      "answer": "8 termos de 4 literais (nenhuma simplificação é possível em SOP, pois as células formam um padrão em xadrez sem adjacências).",
+      "explanation": "Esta função corresponde à operação XOR em cascata F = A ⊕ B ⊕ C ⊕ D. No Mapa de Karnaugh, os oito '1's ficam dispostos em xadrez (distância mínima de 2 bits entre quaisquer dois '1's), não existindo células adjacentes."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Condições Irrelevantes (Don't Care) e Mapas de 5/6 Variáveis"
+      ],
+      "related_content_labels": [
+        "dont_care",
+        "decodificador_bcd_para_7_segmentos"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "15 - Funções Lógicas Incompletamente Especificadas e LogiSim.pptx (Tocci Sec. 4.5, Ex. 4.16 / Capuano Sec. 4.9.4, Ex. 4.11.1)",
+        "location": "Aplicação Prática de Don't Care em Sistemas BCD"
+      },
+      "prompt": "Num sistema digital cuja entrada de 4 bits (A, B, C, D — com A como MSB) recebe apenas dígitos decimais válidos em código BCD 8421 (0000 a 1001), pretende-se ativar uma saída F = 1 sempre que o dígito BCD for maior ou igual a 5 (ou seja, 5, 6, 7, 8 ou 9), tratando os códigos inválidos 10 a 15 como condições irrelevantes (Don't Care). Qual é a expressão mínima de F?",
+      "options": [
+        ["F = A + B . D + B . C", true],
+        ["F = A . B + C . D", false],
+        ["F = A + B' . C' + D", false],
+        ["F = B . C . D + A", false]
+      ],
+      "answer": "F = A + B . D + B . C",
+      "explanation": "Os mintermos ativos são m_5(0101), m_6(0110), m_7(0111), m_8(1000), m_9(1001), e os don't cares são m_10 a m_15 (1010 a 1111). Usando os don't cares: a oitava {m_8..m_15} dá A; a quadra {m_5, m_7, m_13, m_15} dá B.D; e a quadra {m_6, m_7, m_14, m_15} dá B.C."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Condições Irrelevantes (Don't Care) e Mapas de 5/6 Variáveis"
+      ],
+      "related_content_labels": [
+        "static_1_hazard",
+        "termo_consenso_karnaugh"
+      ],
+      "relevancy": "supplementary",
+      "difficulty": 4,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Sistemas Digitais: Fundamentos Algébricos (Carlos Sêrro) & Tocci Cap. 4",
+        "location": "Eliminação de Azares Estáticos-1"
+      },
+      "prompt": "Um circuito combinacional implementa a função F(A, B, C) = A . B + A' . C. Quando B = 1 e C = 1 e a entrada A comuta de 1 para 0, observa-se um pulso espúrio momentâneo de nível BAIXO (azar estático-1 / glitch) na saída devido ao atraso do inversor. Que termo lógico deve ser adicionado à expressão para eliminar completamente este azar estático?",
+      "options": [
+        ["+ B . C (o termo de consenso que une as células adjacentes 111 e 011 no Mapa de Karnaugh).", true],
+        ["+ A . C' (para equilibrar o número de literais negados).", false],
+        ["+ B' . C' (para cobrir a linha 000 da tabela de verdade).", false],
+        ["+ A . A' (para forçar a constante lógica zero na saída).", false]
+      ],
+      "answer": "+ B . C (o termo de consenso que une as células adjacentes 111 e 011 no Mapa de Karnaugh).",
+      "explanation": "O termo redundante B.C mantém a saída presa em 1 sempre que B=1 e C=1, independentemente dos atrasos de comutação da variável A, eliminando o azar estático-1."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "expansao_de_shannon",
+        "decomposicao_booleana"
+      ],
+      "relevancy": "supplementary",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Sistemas Digitais: Fundamentos Algébricos (Carlos Sêrro)",
+        "location": "Teorema da Expansão de Shannon"
+      },
+      "prompt": "De acordo com o Teorema da Expansão de Shannon, como se escreve a decomposição de uma função booleana de 3 variáveis F(A, B, C) em relação à variável A?",
+      "options": [
+        ["F(A, B, C) = A . F(1, B, C) + A' . F(0, B, C)", true],
+        ["F(A, B, C) = A . F(0, B, C) + A' . F(1, B, C)", false],
+        ["F(A, B, C) = (A + F(1, B, C)) . (A' + F(0, B, C))", false],
+        ["F(A, B, C) = F(1, B, C) ⊕ F(0, B, C)", false]
+      ],
+      "answer": "F(A, B, C) = A . F(1, B, C) + A' . F(0, B, C)",
+      "explanation": "A expansão de Shannon divide a função nos dois cofatores associados a A = 1 e A = 0: F(A, B, C) = A . F(1, B, C) + A' . F(0, B, C)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "identidades_booleanas",
+        "absorcao_e_consenso"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 3.10 / Capuano Sec. 4.7)",
+        "location": "Identidades da Álgebra Booleana"
+      },
+      "prompt": "Selecione todas as identidades booleanas que são matematicamente verdadeiras para quaisquer variáveis X, Y e Z:",
+      "options": [
+        ["X + X' . Y = X + Y", true],
+        ["X . (X' + Y) = X . Y", true],
+        ["(X + Y) . (X + Z) = X + Y . Z", true],
+        ["X + Y . Z = (X + Y) . Z", false]
+      ],
+      "answer": [
+        "X + X' . Y = X + Y",
+        "X . (X' + Y) = X . Y",
+        "(X + Y) . (X + Z) = X + Y . Z"
+      ],
+      "explanation": "As três primeiras são identidades fundamentais da Álgebra de Boole (absorção com complemento e distributividade da soma sobre o produto); a quarta é falsa pois faltaria o fator (X + Z)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "teoremas_de_morgan",
+        "equivalencias_booleanas"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 3.10 / Capuano Sec. 4.6)",
+        "location": "Aplicação dos Teoremas de De Morgan"
+      },
+      "prompt": "Aplicando corretamente os Teoremas de De Morgan, quais das seguintes equivalências estão corretas?",
+      "options": [
+        ["(A + B + C)' = A' . B' . C'", true],
+        ["(A . B' . C)' = A' + B + C'", true],
+        ["(A' . B + C . D')' = (A + B') . (C' + D)", true],
+        ["(A + B)' = A' + B'", false]
+      ],
+      "answer": [
+        "(A + B + C)' = A' . B' . C'",
+        "(A . B' . C)' = A' + B + C'",
+        "(A' . B + C . D')' = (A + B') . (C' + D)"
+      ],
+      "explanation": "Pelo Teorema de De Morgan, negar uma expressão troca OR por AND e AND por OR, negando cada literal individualmente (e aplicando dupla negação X'' = X)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Universalidade e Formas Canónicas > Portas Universais NAND/NOR e Formas SOP/POS"
+      ],
+      "related_content_labels": [
+        "universalidade_nand_nor",
+        "sintese_dois_niveis"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 3.11)",
+        "location": "Síntese com Portas NAND e NOR"
+      },
+      "prompt": "Sobre a implementação de funções combinacionais utilizando exclusivamente portas NAND ou exclusivamente portas NOR, selecione todas as afirmações verdadeiras:",
+      "options": [
+        ["Um circuito em dois níveis AND-OR (Soma de Produtos) converte-se diretamente num circuito NAND-NAND substituindo todas as portas AND e OR por portas NAND.", true],
+        ["Um circuito em dois níveis OR-AND (Produto de Somas) converte-se diretamente num circuito NOR-NOR substituindo todas as portas OR e AND por portas NOR.", true],
+        ["Para projetar um circuito usando apenas portas NOR, é mais direto agrupar os '0's no Mapa de Karnaugh para obter a expressão mínima na forma Produto de Somas (POS).", true],
+        ["Para projetar um circuito usando apenas portas NAND, deve-se começar obrigatoriamente pela forma Produto de Somas (POS).", false]
+      ],
+      "answer": [
+        "Um circuito em dois níveis AND-OR (Soma de Produtos) converte-se diretamente num circuito NAND-NAND substituindo todas as portas AND e OR por portas NAND.",
+        "Um circuito em dois níveis OR-AND (Produto de Somas) converte-se diretamente num circuito NOR-NOR substituindo todas as portas OR e AND por portas NOR.",
+        "Para projetar um circuito usando apenas portas NOR, é mais direto agrupar os '0's no Mapa de Karnaugh para obter a expressão mínima na forma Produto de Somas (POS)."
+      ],
+      "explanation": "A dualidade NAND/NOR estabelece que SOP (AND-OR) mapeia naturalmente em NAND-NAND, enquanto POS (OR-AND) mapeia naturalmente em NOR-NOR."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Universalidade e Formas Canónicas > Portas Universais NAND/NOR e Formas SOP/POS"
+      ],
+      "related_content_labels": [
+        "formas_canonicas",
+        "mintermos_e_maxtermos"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 4.1-4.3)",
+        "location": "Propriedades das Formas Canónicas"
+      },
+      "prompt": "Sobre as formas canónicas Soma de Produtos (mintermos) e Produto de Somas (maxtermos) de uma função booleana de n variáveis, selecione todas as afirmações corretas:",
+      "options": [
+        ["Cada mintermo m_i assume o valor lógico 1 para exatamente uma única combinação das n variáveis de entrada.", true],
+        ["Cada maxtermo M_i assume o valor lógico 0 para exatamente uma única combinação das n variáveis de entrada.", true],
+        ["O complemento de qualquer mintermo m_i é igual ao maxtermo M_i de mesmo índice (m_i' = M_i).", true],
+        ["Numa expressão canónica, cada termo pode conter apenas um subconjunto parcial das variáveis de entrada.", false]
+      ],
+      "answer": [
+        "Cada mintermo m_i assume o valor lógico 1 para exatamente uma única combinação das n variáveis de entrada.",
+        "Cada maxtermo M_i assume o valor lógico 0 para exatamente uma única combinação das n variáveis de entrada.",
+        "O complemento de qualquer mintermo m_i é igual ao maxtermo M_i de mesmo índice (m_i' = M_i)."
+      ],
+      "explanation": "Por definição, nas formas canónicas todos os termos devem conter todas as n variáveis da função (ao contrário das formas mínimas simplificadas)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "regras_agrupamento_karnaugh",
+        "adjacencia_toroidal"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7b - Mapas de Karnaugh.pdf (Tocci Sec. 4.4 / Capuano Sec. 4.9)",
+        "location": "Adjacência e Agrupamentos Válidos no Mapa K"
+      },
+      "prompt": "Num Mapa de Karnaugh de 4 variáveis F(A, B, C, D) com linhas AB em (00, 01, 11, 10) e colunas CD em (00, 01, 11, 10), quais dos seguintes conjuntos de mintermos formam agrupamentos válidos (potência de 2 com células logicamente adjacentes)?",
+      "options": [
+        ["{m_0, m_1, m_2, m_3} — toda a linha AB = 00 (simplifica para A' . B').", true],
+        ["{m_0, m_2, m_8, m_10} — os quatro cantos extremos do mapa (simplifica para B' . D').", true],
+        ["{m_1, m_3, m_5, m_7, m_9, m_11, m_13, m_15} — as duas colunas centrais CD = 01 e CD = 11 (simplifica para D).", true],
+        ["{m_0, m_5, m_10, m_15} — a diagonal principal do mapa.", false]
+      ],
+      "answer": [
+        "{m_0, m_1, m_2, m_3} — toda a linha AB = 00 (simplifica para A' . B').",
+        "{m_0, m_2, m_8, m_10} — os quatro cantos extremos do mapa (simplifica para B' . D').",
+        "{m_1, m_3, m_5, m_7, m_9, m_11, m_13, m_15} — as duas colunas centrais CD = 01 e CD = 11 (simplifica para D)."
+      ],
+      "explanation": "Células na diagonal (como 0000 e 0101) diferem em 2 bits, não sendo adjacentes no Mapa de Karnaugh."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "implicantes_primos",
+        "solucoes_minimas_multiplas"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7c - Mapas de Karnaugh.pdf (Tocci Sec. 4.4 / Capuano Sec. 4.9)",
+        "location": "Soluções Mínimas Equivalentes no Mapa K"
+      },
+      "prompt": "Considere a função de 3 variáveis F(A, B, C) = Σm(1, 2, 3, 4, 5, 6) (um mapa de 3 variáveis onde apenas m_0 = 000 e m_7 = 111 valem 0). Selecione todas as afirmações verdadeiras sobre a sua simplificação por Mapa de Karnaugh:",
+      "options": [
+        ["A função admite duas expressões mínimas equivalentes em Soma de Produtos (SOP) com exatamente 3 termos de 2 literais cada.", true],
+        ["Uma expressão mínima válida é F = A' . C + B . C' + A . B'.", true],
+        ["Outra expressão mínima igualmente válida é F = A' . B + B' . C + A . C'.", true],
+        ["A função possui apenas 1 implicante primo essencial e simplifica para um único termo de 1 literal.", false]
+      ],
+      "answer": [
+        "A função admite duas expressões mínimas equivalentes em Soma de Produtos (SOP) com exatamente 3 termos de 2 literais cada.",
+        "Uma expressão mínima válida é F = A' . C + B . C' + A . B'.",
+        "Outra expressão mínima igualmente válida é F = A' . B + B' . C + A . C'."
+      ],
+      "explanation": "Os seis mintermos {1, 2, 3, 4, 5, 6} formam um anel cíclico no Mapa K de 3 variáveis (sem implicantes primos essenciais), podendo ser cobertos de duas formas simétricas com 3 pares cada."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Condições Irrelevantes (Don't Care) e Mapas de 5/6 Variáveis"
+      ],
+      "related_content_labels": [
+        "dont_care",
+        "funcoes_incompletamente_especificadas"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "15 - Funções Lógicas Incompletamente Especificadas e LogiSim.pptx (Tocci Sec. 4.5 / Capuano Sec. 4.9.4)",
+        "location": "Propriedades de Funções com Termos Irrelevantes"
+      },
+      "prompt": "Sobre funções booleanas incompletamente especificadas (que contêm termos Don't Care 'X' ou 'd'), selecione todas as afirmações verdadeiras:",
+      "options": [
+        ["Ao obter a expressão mínima SOP (agrupando 1s) e a expressão mínima POS (agrupando 0s) de uma mesma tabela com termos 'd', as duas expressões resultantes podem atribuir valores diferentes (0 ou 1) aos estados 'd', sendo ambas válidas para todos os estados especificados.", true],
+        ["Uma célula 'd' pode ser usada simultaneamente para ampliar um grupo de 1s (na síntese SOP) ou um grupo de 0s (na síntese POS).", true],
+        ["Se todas as células de um Mapa de Karnaugh contiverem apenas '1's e 'd's (nenhum '0'), a função simplifica para a constante lógica F = 1.", true],
+        ["Todas as células marcadas com 'd' devem obrigatoriamente ser incluídas em algum agrupamento da solução final.", false]
+      ],
+      "answer": [
+        "Ao obter a expressão mínima SOP (agrupando 1s) e a expressão mínima POS (agrupando 0s) de uma mesma tabela com termos 'd', as duas expressões resultantes podem atribuir valores diferentes (0 ou 1) aos estados 'd', sendo ambas válidas para todos os estados especificados.",
+        "Uma célula 'd' pode ser usada simultaneamente para ampliar um grupo de 1s (na síntese SOP) ou um grupo de 0s (na síntese POS).",
+        "Se todas as células de um Mapa de Karnaugh contiverem apenas '1's e 'd's (nenhum '0'), a função simplifica para a constante lógica F = 1."
+      ],
+      "explanation": "Como os estados 'd' nunca ocorrem na entrada, a implementação SOP e a implementação POS são totalmente livres para fixar cada 'd' em 0 ou 1 conforme convenha à minimização."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Condições Irrelevantes (Don't Care) e Mapas de 5/6 Variáveis"
+      ],
+      "related_content_labels": [
+        "mapa_karnaugh_6_variaveis",
+        "adjacencia_inter_mapas"
+      ],
+      "relevancy": "supplementary",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7c - Mapas de Karnaugh.pdf",
+        "location": "Mapas de Karnaugh para 6 Variáveis"
+      },
+      "prompt": "Num Mapa de Karnaugh de 6 variáveis F(A, B, C, D, E, F_var) organizado como quatro submapas de 4 variáveis (ABCD) indexados por (E, F_var) em Código Gray — (00), (01), (11) e (10) — selecione todas as afirmações verdadeiras:",
+      "options": [
+        ["O submapa (E=1, F_var=0) é adjacente na mesma coordenada (ABCD) aos submapas (E=1, F_var=1) e (E=0, F_var=0).", true],
+        ["O submapa (E=1, F_var=0) NÃO é adjacente diretamente ao submapa (E=0, F_var=1), pois ambos os bits E e F_var diferem simultaneamente.", true],
+        ["Se uma mesma quadra de 4 células estiver presente na mesma posição (ABCD) em todos os 4 submapas, ela forma um grupo único de 16 células que elimina tanto E como F_var.", true],
+        ["Um mapa de 6 variáveis contém exatamente 32 células.", false]
+      ],
+      "answer": [
+        "O submapa (E=1, F_var=0) é adjacente na mesma coordenada (ABCD) aos submapas (E=1, F_var=1) e (E=0, F_var=0).",
+        "O submapa (E=1, F_var=0) NÃO é adjacente diretamente ao submapa (E=0, F_var=1), pois ambos os bits E e F_var diferem simultaneamente.",
+        "Se uma mesma quadra de 4 células estiver presente na mesma posição (ABCD) em todos os 4 submapas, ela forma um grupo único de 16 células que elimina tanto E como F_var."
+      ],
+      "explanation": "Um mapa de 6 variáveis possui 2^6 = 64 células (4 submapas de 16 células cada), seguindo a adjacência Gray nos pares (E, F_var)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "principio_da_dualidade",
+        "duais_booleanos"
+      ],
+      "relevancy": "supplementary",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Sistemas Digitais: Fundamentos Algébricos (Carlos Sêrro)",
+        "location": "Aplicação do Princípio da Dualidade"
+      },
+      "prompt": "Determine o dual algébrico (F^D) da expressão F = A . (B' + C) + 0 e selecione todas as afirmações corretas:",
+      "options": [
+        ["O dual é F^D = (A + B' . C) . 1 = A + B' . C.", true],
+        ["Para obter F^D, trocam-se os operadores (.) por (+), os operadores (+) por (.) e a constante 0 por 1, preservando os parênteses e as literais A, B' e C.", true],
+        ["O dual F^D é diferente do complemento F' = (A' + B . C') . 1 = A' + B . C'.", true],
+        ["Para obter o dual F^D, deve-se negar a variável A para A' e transformar B' em B.", false]
+      ],
+      "answer": [
+        "O dual é F^D = (A + B' . C) . 1 = A + B' . C.",
+        "Para obter F^D, trocam-se os operadores (.) por (+), os operadores (+) por (.) e a constante 0 por 1, preservando os parênteses e as literais A, B' e C.",
+        "O dual F^D é diferente do complemento F' = (A' + B . C') . 1 = A' + B . C'."
+      ],
+      "explanation": "Na dualidade trocam-se apenas operadores dualizados (+ <-> .) e constantes (0 <-> 1), mantendo intactas as literais (A permanece A, B' permanece B')."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "demonstracao_algebrica",
+        "simplificacao_algebrica"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 3.10 / Capuano Sec. 4.8)",
+        "location": "Demonstração por Manipulação Algébrica"
+      },
+      "prompt": "Prove passo a passo, através de manipulação algébrica (indicando as propriedades utilizadas), a identidade:\nA'.B'.C + A'.B'.C' + A'.B.C + A'.B.C' + A.B.C = A' + B.C",
+      "options": null,
+      "answer": "Agrupando os quatro primeiros termos: A'.B'.(C + C') + A'.B.(C + C') + A.B.C = A'.B'.1 + A'.B.1 + A.B.C = A'.(B' + B) + A.B.C = A'.1 + A.B.C = A' + A.B.C. Aplicando a lei da absorção (X + X'.Y = X + Y) com X = A' e Y = B.C, obtém-se A' + B.C.",
+      "explanation": "Demonstração direta usando fatoração distributiva, complementaridade (X + X' = 1), elemento neutro (X . 1 = X) e absorção (X + X'Y = X + Y)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "teoremas_de_morgan",
+        "simplificacao_algebrica"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Tocci Sec. 3.10 (Exercícios 3.22-3.24) & Capuano Sec. 4.8",
+        "location": "Simplificação com Teoremas de De Morgan"
+      },
+      "prompt": "Simplifique algebricamente as duas expressões booleanas seguintes utilizando os Teoremas de De Morgan e as propriedades básicas:\n(a) F1 = (A . B)' . (A' + B) . (B' + B)\n(b) F2 = ( (A + B')' + (A' + B')' )'",
+      "options": null,
+      "answer": "(a) F1 = A' | (b) F2 = B'.",
+      "explanation": "(a) Como (B' + B) = 1 e (A.B)' = A' + B', temos F1 = (A' + B').(A' + B).1 = A' + B'.B = A'.\n(b) Por De Morgan, ((A+B')' + (A'+B')')' = (A+B').(A'+B') = A.A' + A.B' + A'.B' + B' = B'(A + A' + 1) = B'."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Universalidade e Formas Canónicas > Portas Universais NAND/NOR e Formas SOP/POS"
+      ],
+      "related_content_labels": [
+        "formas_canonicas",
+        "expansao_sop_pos"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 4.2-4.3, pp. 101-106)",
+        "location": "Conversão para Formas Canónicas SOP e POS"
+      },
+      "prompt": "Dada a função booleana de 3 variáveis F(A, B, C) = A . B' + C, determine:\n(a) A sua forma canónica em Soma de Mintermos (expressão algébrica completa e notação Σm);\n(b) A sua forma canónica em Produto de Somas (expressão algébrica completa e notação ΠM).",
+      "options": null,
+      "answer": "(a) F = A'.B'.C + A'.B.C + A.B'.C' + A.B'.C + A.B.C = Σm(1, 3, 4, 5, 7) | (b) F = (A + B + C).(A + B' + C).(A' + B' + C) = ΠM(0, 2, 6).",
+      "explanation": "O termo A.B' cobre as linhas 100 (m_4) e 101 (m_5); o termo C cobre as linhas ímpares 001 (m_1), 011 (m_3), 101 (m_5) e 111 (m_7). Os zeros restantes são m_0 (000), m_2 (010) e m_6 (110)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Universalidade e Formas Canónicas > Portas Universais NAND/NOR e Formas SOP/POS"
+      ],
+      "related_content_labels": [
+        "universalidade_nand",
+        "conversao_para_nand"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "6 - Teoremas Booleanos e Simplificação Algébrica.pdf (Tocci Sec. 3.11)",
+        "location": "Conversão Algébrica para Implementação Apenas com NAND"
+      },
+      "prompt": "Reescreva a expressão booleana F(A, B, C) = A . B + C' utilizando exclusivamente operações NAND (negações de produtos) de modo a evidenciar a sua implementação direta com portas NAND.",
+      "options": null,
+      "answer": "F = ( (A . B)' . C )'  (requer 1 porta NAND de 2 entradas para (A.B)' e 1 porta NAND de 2 entradas na saída entre (A.B)' e C).",
+      "explanation": "Aplicando dupla negação e o 2º Teorema de De Morgan: F = ((A.B + C')')' = ((A.B)' . (C')')' = ((A.B)' . C)'."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "mapa_de_karnaugh_3_variaveis",
+        "simplificacao_sop_e_pos"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7b - Mapas de Karnaugh.pdf (Tocci Sec. 4.4 / Capuano Sec. 4.9)",
+        "location": "Simplificação SOP e POS em 3 Variáveis"
+      },
+      "prompt": "Para a função booleana F(A, B, C) = Σm(0, 2, 4, 5, 6), obtenha através de um Mapa de Karnaugh:\n(a) A expressão mínima na forma Soma de Produtos (SOP);\n(b) A expressão mínima na forma Produto de Somas (POS).",
+      "options": null,
+      "answer": "(a) SOP: F = C' + A . B' | (b) POS: F = (A + C') . (B' + C').",
+      "explanation": "No Mapa K de 3 variáveis: os quatro '1's {000, 010, 100, 110} formam a quadra C', e {100, 101} formam o par A.B'. Agrupando os três '0's {001, 011, 111} em dois pares obtém-se (A + C').(B' + C')."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Condições Irrelevantes (Don't Care) e Mapas de 5/6 Variáveis"
+      ],
+      "related_content_labels": [
+        "dont_care",
+        "mapa_karnaugh_3_variaveis"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "15 - Funções Lógicas Incompletamente Especificadas e LogiSim.pptx (Tocci Sec. 4.5)",
+        "location": "Simplificação de Função de 3 Variáveis com Don't Care"
+      },
+      "prompt": "Considere a função incompletamente especificada de 3 variáveis S(A, B, C) onde S = 1 nos mintermos m_1 (001), m_3 (011) e m_5 (101), S = 0 em m_2 (010) e m_6 (110), e S = d (don't care) em m_0 (000), m_4 (100) e m_7 (111). Determine a expressão mínima de S na forma SOP.",
+      "options": null,
+      "answer": "S = C (aproveitando o don't care m_7 = 111 para formar a quadra {m_1, m_3, m_5, m_7}, e ignorando m_0 e m_4).",
+      "explanation": "Todos os '1's reais estão na coluna C = 1 (m_1, m_3, m_5), faltando apenas m_7 (que é 'd'). Atribuindo 1 a m_7 e 0 a m_0 e m_4, forma-se uma quadra completa na coluna C = 1, resultando em S = C."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Condições Irrelevantes (Don't Care) e Mapas de 5/6 Variáveis"
+      ],
+      "related_content_labels": [
+        "mapa_karnaugh_4_variaveis",
+        "dont_care"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "15 - Funções Lógicas Incompletamente Especificadas e LogiSim.pptx (Tocci Sec. 4.5 / Capuano Sec. 4.9.4)",
+        "location": "Simplificação de Função de 4 Variáveis com Don't Care"
+      },
+      "prompt": "Considere a função de 4 variáveis S(A, B, C, D) definida por:\n- S = 1 em {m_2 (0010), m_5 (0101), m_7 (0111), m_13 (1101), m_14 (1110), m_15 (1111)};\n- S = d (don't care) em {m_0 (0000), m_1 (0001), m_8 (1000), m_10 (1010)};\n- S = 0 nas restantes linhas.\nDetermine a expressão mínima SOP de S(A, B, C, D).",
+      "options": null,
+      "answer": "S(A, B, C, D) = B . D + B' . D' + A . C . D' (ou substituindo A.C.D' por B'.C.D' se m_6 fosse 1; aqui m_6 = 0, logo o par {m_10(d), m_14(1)} dá A.C.D').",
+      "explanation": "A quadra central {m_5, m_7, m_13, m_15} simplifica para B.D; os quatro cantos {m_0(d), m_2(1), m_8(d), m_10(d)} formam a quadra envolvente B'.D'; e o par {m_10(d), m_14(1)} cobre m_14 com A.C.D'."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Universalidade e Formas Canónicas > Portas Universais NAND/NOR e Formas SOP/POS",
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "circuito_maioria_zeros",
+        "produto_de_somas",
+        "sintese_com_portas_nor"
+      ],
+      "relevancy": "core",
+      "difficulty": 4,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7c - Mapas de Karnaugh.pdf (Tocci Sec. 3.11 & Sec. 4.4 / Capuano Sec. 4.9)",
+        "location": "Projeto Combinacional POS e Implementação Exclusiva com Portas NOR"
+      },
+      "prompt": "Considere um circuito combinacional com 4 entradas (D3, D2, D1, D0) e uma saída S que vale 1 sempre que no conjunto das entradas o número de zeros for maior ou igual ao número de uns (isto é, quando existem no máximo dois bits iguais a 1).\n(a) Identifique para que combinações de entrada S = 0 e utilize um Mapa de Karnaugh para obter a expressão mínima de S na forma Produto de Somas (POS).\n(b) Mostre como implementar o circuito lógico de S utilizando exclusivamente portas NOR de 3 entradas (e uma porta NOR de saída).",
+      "options": null,
+      "answer": "(a) S = 0 apenas quando existem 3 ou 4 uns: m_7 (0111), m_11 (1011), m_13 (1101), m_14 (1110) e m_15 (1111). Agrupando os zeros no Mapa K em quatro pares partilhando m_15, obtém-se a expressão POS mínima: S = (D2' + D1' + D0') . (D3' + D1' + D0') . (D3' + D2' + D0') . (D3' + D2' + D1'). || (b) Aplicando De Morgan (S = ((S')')'), cada termo soma de 3 literais implementa-se com uma porta NOR de 3 entradas (4 portas NOR no 1º nível), cujas saídas alimentam uma porta NOR de 4 entradas na saída (ou duas portas NOR de 3 entradas em cascata com inversor).",
+      "explanation": "Como há apenas 5 zeros contra 11 uns, agrupar os zeros produz diretamente a forma POS mínima, que mapeia imediatamente em portas NOR sem necessidade de conversões algébricas complexas."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Condições Irrelevantes (Don't Care) e Mapas de 5/6 Variáveis",
+        "Álgebra de Boole e Simplificação > Universalidade e Formas Canónicas > Portas Universais NAND/NOR e Formas SOP/POS"
+      ],
+      "related_content_labels": [
+        "simplificacao_pos_dont_care",
+        "sintese_com_portas_nor"
+      ],
+      "relevancy": "core",
+      "difficulty": 4,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7c - Mapas de Karnaugh.pdf & 15 - Funções Lógicas Incompletamente Especificadas.pptx (Tocci Sec. 4.5)",
+        "location": "Minimização POS com Termos Irrelevantes e Portas NOR"
+      },
+      "prompt": "Uma função booleana de 4 variáveis Z(A, B, C, D) vale 0 nos mintermos {m_0 (0000), m_1 (0001), m_5 (0101), m_7 (0111), m_11 (1011), m_13 (1101)}, assume condição irrelevante (d) em m_15 (1111), e vale 1 nas restantes combinações.\n(a) Agrupando os zeros no Mapa de Karnaugh (e aproveitando a condição irrelevante d), determine a expressão mínima de Z na forma Produto de Somas (POS).\n(b) Descreva a estrutura do circuito lógico equivalente utilizando exclusivamente portas NOR de 2 e 3 entradas.",
+      "options": null,
+      "answer": "(a) Atribuindo 0 a m_15 (d): o par {m_0, m_1} dá (A + B + C); a quadra {m_5, m_7, m_13, m_15} dá (B' + D'); e o par {m_11, m_15} dá (A' + C' + D'). Expressão mínima POS: Z(A,B,C,D) = (A + B + C) . (B' + D') . (A' + C' + D'). || (b) No 1º nível usam-se 2 portas NOR de 3 entradas para (A+B+C)' e (A'+C'+D')' e 1 porta NOR de 2 entradas para (B'+D')'; no 2º nível, uma porta NOR de 3 entradas combina as três saídas para gerar Z.",
+      "explanation": "A inclusão de m_15 (d) como 0 permite fundir m_5, m_7 e m_13 numa quadra (B'+D') e emparelhar m_11 em (A'+C'+D'), resultando numa implementação NOR-NOR de apenas 4 portas."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "comparacao_sop_vs_pos",
+        "custo_de_hardware"
+      ],
+      "relevancy": "core",
+      "difficulty": 4,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7c - Mapas de Karnaugh.pdf (Tocci Sec. 4.4 / Capuano Sec. 4.9)",
+        "location": "Comparação de Custo entre Realização SOP e POS"
+      },
+      "prompt": "Considere a função booleana de 4 variáveis F(A, B, C, D) = Σm(0, 1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 14) (onde apenas m_5, m_7, m_13 e m_15 valem 0).\n(a) Obtenha a expressão mínima SOP (agrupando os 1s) e a expressão mínima POS (agrupando os 0s) através do Mapa de Karnaugh.\n(b) Compare as duas soluções quanto ao número de portas lógicas e entradas necessárias (assumindo que apenas estão disponíveis as entradas diretas A, B, C, D e portas básicas de 2 entradas).",
+      "options": null,
+      "answer": "(a) SOP mínima: F = B' + D' (duas oitavas: AB=00/10 -> B' e CD=00/10 -> D'). POS mínima: F = B' + D' (uma única quadra de zeros {m_5, m_7, m_13, m_15} onde B=1 e D=1 -> maxtermo B' + D'). || (b) Ambas conduzem exatamente à mesma equação mínima F = B' + D', necessitando apenas de 2 inversores (para B' e D') e 1 porta OR de 2 entradas (ou uma única porta NAND de 2 entradas recebendo B e D).",
+      "explanation": "Quando os zeros formam uma única quadra no Mapa K, o agrupamento POS reduz imediatamente a função a uma única soma (B' + D'), confirmando por De Morgan que (B.D)' = B' + D'."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Condições Irrelevantes (Don't Care) e Mapas de 5/6 Variáveis"
+      ],
+      "related_content_labels": [
+        "mapa_karnaugh_5_variaveis",
+        "simplificacao_5_variaveis"
+      ],
+      "relevancy": "core",
+      "difficulty": 4,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7c - Mapas de Karnaugh.pdf (Capuano Sec. 4.9)",
+        "location": "Simplificação de Função de 5 Variáveis"
+      },
+      "prompt": "Considere a função booleana de 5 variáveis F(A, B, C, D, E) = Σm(0, 1, 2, 3, 8, 9, 10, 11, 16, 17, 18, 19, 24, 25, 26, 27, 29, 31).\nExplique como organizar os dois submapas de 4 variáveis (E = 0 e E = 1) e determine a expressão mínima SOP de F.",
+      "options": null,
+      "answer": "Dividem-se os mintermos em E = 0 {0, 1, 2, 3, 8, 9, 10, 11} (que formam uma oitava B' no submapa E=0) e E = 1 {16, 17, 18, 19, 24, 25, 26, 27} + {29, 31}. As duas oitavas idênticas B' em E=0 e E=1 fundem-se num grupo tridimensional de 16 células que elimina E, resultando em B'. No submapa E=1, os mintermos 29 (11101) e 31 (11111) agrupam-se com 25 (11001) e 27 (11011) numa quadra A.B.D.E. Expressão mínima: F(A, B, C, D, E) = B' + A . B . D . E.",
+      "explanation": "A sobreposição entre E=0 e E=1 reduz 16 mintermos a um único literal (B'), enquanto a reutilização de m_25 e m_27 no plano E=1 expande {m_29, m_31} numa quadra de 4 literais (A.B.D.E)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Condições Irrelevantes (Don't Care) e Mapas de 5/6 Variáveis"
+      ],
+      "related_content_labels": [
+        "static_1_hazard",
+        "consenso_e_robustez"
+      ],
+      "relevancy": "supplementary",
+      "difficulty": 5,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Sistemas Digitais: Fundamentos Algébricos (Carlos Sêrro) & Tocci Cap. 4",
+        "location": "Análise e Eliminação de Azares Estáticos em Circuitos Combinacionais"
+      },
+      "prompt": "Considere a função booleana F(A, B, C, D) = A'.B'.C + A'.C.D + A.C'.D + A.B'.D.\n(a) Verifique através de um Mapa de Karnaugh se a expressão apresentada já está livre de agrupamentos redundantes.\n(b) Identifique entre quais pares de mintermos adjacentes pode ocorrer um azar estático-1 (glitch) durante a comutação de uma única variável de entrada e escreva a expressão robusta livre de azares estáticos.",
+      "options": null,
+      "answer": "(a) Os quatro termos correspondem a quatro pares essenciais no Mapa K: A'B'C {2,3}, A'CD {3,7}, AC'D {9,13} e AB'D {9,11}, não existindo grupos redundantes. || (b) Entre os pares {3 (0011), 11 (1011)} (quando B'=1, C=1, D=1 e A comuta) e {7 (0111), 13 (1101) — não adjacentes}, ocorre azar estático-1 na transição entre m_3 (coberto por A'B'C/A'CD) e m_11 (coberto por AB'D). Adicionando o termo de consenso B'.C.D (par {m_3, m_11}), obtém-se a expressão livre de azares: F = A'.B'.C + A'.C.D + A.C'.D + A.B'.D + B'.C.D.",
+      "explanation": "Todas as transições entre células '1' adjacentes ficam cobertas por pelo menos um laço comum após adicionar o termo de consenso B'.C.D."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "mapa_de_karnaugh_4_variaveis",
+        "simplificacao_sop"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7b - Mapas de Karnaugh.pdf (Tocci Sec. 4.4 / Capuano Sec. 4.9)",
+        "location": "Simplificação de Função de 4 Variáveis via Mapa K"
+      },
+      "prompt": "Simplifique através de um Mapa de Karnaugh a função booleana de 4 variáveis:\nF(A, B, C, D) = Σm(1, 2, 4, 6, 8, 10, 12)\nApresente a expressão mínima na forma de Soma de Produtos (SOP).",
+      "options": null,
+      "answer": "F(A, B, C, D) = A'.B'.C'.D + A'.B.D' + A.C'.D' + B'.C.D'  (ou a solução equivalente de igual custo: F = A'.B'.C'.D + B.C'.D' + A.B'.D' + A'.C.D').",
+      "explanation": "O mintermo m_1 (0001) não possui vizinhos no Mapa K, gerando o termo isolado A'.B'.C'.D. Os restantes seis mintermos pares {2, 4, 6, 8, 10, 12} formam um anel de 6 células no plano D = 0, que se cobre de forma mínima com três pares de 3 literais."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos"
+      ],
+      "related_content_labels": [
+        "mapa_de_karnaugh_4_variaveis",
+        "simplificacao_sop"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7b - Mapas de Karnaugh.pdf (Tocci Sec. 4.4 / Capuano Sec. 4.9)",
+        "location": "Simplificação com Oitava e Quadra em 4 Variáveis"
+      },
+      "prompt": "Determine a expressão mínima SOP (Soma de Produtos) através de um Mapa de Karnaugh para a função de 4 variáveis:\nF(A, B, C, D) = Σm(0, 1, 2, 3, 4, 5, 7, 8, 9, 11, 12, 13, 15)",
+      "options": null,
+      "answer": "F(A, B, C, D) = D + A'.B' + B.C'  (ou F = D + C' + A'.B').",
+      "explanation": "Verificando os mintermos: todos os ímpares {1, 3, 5, 7, 9, 11, 13, 15} estão presentes -> oitava D. Além disso, todos os múltiplos de 4 {0, 4, 8, 12} onde C=0 e D=0 estão presentes, formando com {1, 5, 9, 13} a oitava C'. Por fim, m_2 (0010) junta-se a {0, 1, 3} formando a quadra A'.B'. Expressão mínima: F = D + C' + A'.B'."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Condições Irrelevantes (Don't Care) e Mapas de 5/6 Variáveis"
+      ],
+      "related_content_labels": [
+        "dont_care",
+        "mapa_de_karnaugh_4_variaveis"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "15 - Funções Lógicas Incompletamente Especificadas e LogiSim.pptx (Tocci Sec. 4.5 / Capuano Sec. 4.9.4)",
+        "location": "Simplificação de Função de 4 Variáveis com Condições Irrelevantes"
+      },
+      "prompt": "Simplifique através de um Mapa de Karnaugh na forma SOP a função de 4 variáveis:\nF(A, B, C, D) = Σm(0, 2, 4, 5, 6, 7, 8, 10, 13, 15) + d(1, 11, 14)",
+      "options": null,
+      "answer": "F(A, B, C, D) = B' + D + A'.B (ou reduzindo: como m_0..m_7 + m_8, m_10, m_11(d), m_13, m_14(d), m_15 cobrem tudo exceto m_9 e m_12, F = A' + B' + D).",
+      "explanation": "Observando o mapa: toda a metade superior A = 0 {0, 1(d), 2, 3(0?)} -> m_3 = 0, logo não é oitava A'. Agrupando corretamente: a oitava {m_0, m_1(d), m_2, m_8, m_10, m_11(d) — falta m_9} -> não fecha oitava B'. Agrupando os '1's com os 'd's {1, 11, 14}: quadra {m_5, m_7, m_13, m_15} = B.D; quadra {m_4, m_5, m_6, m_7} = A'.B; quadra {m_0, m_2, m_8, m_10} = B'.D'; quadra {m_2, m_6, m_10, m_14(d)} = C.D'. Expressão mínima: F = B.D + A'.B + B'.D' + C.D'."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Condições Irrelevantes (Don't Care) e Mapas de 5/6 Variáveis"
+      ],
+      "related_content_labels": [
+        "dont_care",
+        "mapa_de_karnaugh_4_variaveis"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7c - Mapas de Karnaugh.pdf & 15 - Funções Lógicas Incompletamente Especificadas.pptx",
+        "location": "Simplificação POS e SOP com Don't Care"
+      },
+      "prompt": "Dada a função booleana de 4 variáveis F(A, B, C, D) definida por:\n- F = 1 em {m_0 (0000), m_3 (0011), m_4 (0100), m_7 (0111), m_12 (1100), m_13 (1101), m_14 (1110)};\n- F = d (don't care) em {m_1 (0001), m_2 (0010)};\n- F = 0 nas restantes linhas.\nDetermine a expressão mínima SOP de F(A, B, C, D).",
+      "options": null,
+      "answer": "F(A, B, C, D) = A' . B' + A' . C . D + B . C' . D' + A . B . D'  (ou usando os don't cares m_1 e m_2: quadra {m_0, m_1(d), m_2(d), m_3} = A'.B', quadra {m_0, m_1(d), m_4, m_5(0?)} -> m_5=0, logo quadra {m_0, m_2(d), m_4, m_6(0?)} -> m_6=0; assim: A'.B' + A'.C.D + B.C'.D' + A.B.D').",
+      "explanation": "Com m_1=d e m_2=d, toda a linha AB = 00 {m_0, m_1, m_2, m_3} forma a quadra A'.B'. O mintermo m_7 (0111) agrupa-se com m_3 (0011) formando A'.C.D; m_4 (0100) e m_12 (1100) formam B.C'.D'; e m_12 (1100) com m_14 (1110) formam A.B.D' (e m_13 com m_12 forma A.B.C')."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Digital Systems",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Álgebra de Boole e Simplificação > Mapas de Karnaugh > Mapas de 2, 3 e 4 Variáveis e Agrupamentos",
+        "Álgebra de Boole e Simplificação > Teoremas e Propriedades > Postulados, Identidades e Teoremas de De Morgan"
+      ],
+      "related_content_labels": [
+        "simplificacao_algebrica_vs_karnaugh",
+        "expressao_para_mapa_k"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "7b - Mapas de Karnaugh.pdf (Tocci Sec. 4.3-4.4 / Capuano Sec. 4.9)",
+        "location": "Mapeamento de Expressão Algébrica para Mapa K"
+      },
+      "prompt": "Considere a expressão booleana não simplificada de 4 variáveis:\nF(A, B, C, D) = A'.B'.C'.D' + A'.B'.C'.D + A'.B.C'.D' + A'.B.C.D' + A.B'.C'.D' + A.B'.C'.D + A.B.C'.D' + A.B.C.D'\nSimplifique-a através de um Mapa de Karnaugh e apresente a expressão mínima SOP.",
+      "options": null,
+      "answer": "F(A, B, C, D) = B' . C' + B . D'",
+      "explanation": "Os quatro termos {A'B'C'D', A'B'C'D, AB'C'D', AB'C'D} correspondem aos mintermos {0, 1, 8, 9}, formando a quadra B'.C'. Os restantes quatro termos {A'BC'D', A'BCD', ABC'D', ABCD'} correspondem aos mintermos {4, 6, 12, 14}, formando a quadra B.D'."
+    }
+  ]
