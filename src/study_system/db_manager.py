@@ -43,6 +43,12 @@ class StudyBankDB:
         self.conn.execute("PRAGMA journal_mode = WAL;")
         self._init_schema()
 
+    def __enter__(self) -> StudyBankDB:
+        return self
+
+    def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
+        self.close()
+
     def _init_schema(self) -> None:
         with self.conn:
             self.conn.executescript(
@@ -80,13 +86,14 @@ class StudyBankDB:
                     major TEXT NOT NULL,
                     subject TEXT NOT NULL,
                     name TEXT NOT NULL,
-                    full_path TEXT NOT NULL UNIQUE,
+                    full_path TEXT NOT NULL,
                     parent_id INTEGER REFERENCES tags(tag_id) ON DELETE CASCADE,
                     level INTEGER NOT NULL DEFAULT 0,
                     question_count INTEGER NOT NULL DEFAULT 0,
                     rated_question_count INTEGER NOT NULL DEFAULT 0,
                     familiarity_score REAL,
-                    mastery_score REAL
+                    mastery_score REAL,
+                    UNIQUE(major, subject, full_path)
                 );
 
                 CREATE TABLE IF NOT EXISTS item_tags (
@@ -180,7 +187,6 @@ class StudyBankDB:
                     raise ValueError(
                         f"Question type '{q_type}' requires an 'options' list with >= 2 choices."
                     )
-                # Suporte ao novo esquema de tuplos: [["Texto da opção", True/False], ...]
                 if all(
                     isinstance(opt, (list, tuple))
                     and len(opt) == 2
@@ -230,7 +236,8 @@ class StudyBankDB:
             current_path_parts.append(part)
             full_path = " > ".join(current_path_parts)
             row = self.conn.execute(
-                "SELECT tag_id FROM tags WHERE full_path = ?", (full_path,)
+                "SELECT tag_id FROM tags WHERE major = ? AND subject = ? AND full_path = ?",
+                (major, subject, full_path),
             ).fetchone()
             if row:
                 tag_id = int(row["tag_id"])
@@ -242,7 +249,11 @@ class StudyBankDB:
                     """,
                     (major, subject, part, full_path, parent_id, level),
                 )
-                tag_id = int(cur.lastrowid)  # type: ignore
+                if cur.lastrowid is None:
+                    raise RuntimeError(
+                        "Failed to retrieve lastrowid after inserting tag."
+                    )
+                tag_id = cur.lastrowid
             tag_ids.append(tag_id)
             parent_id = tag_id
 
@@ -252,6 +263,7 @@ class StudyBankDB:
         self,
         item: dict[str, Any],
         *,
+        check_semantic: bool = True,
         force_similar: bool = False,
         semantic_threshold: float = 88.0,
     ) -> dict[str, Any]:
@@ -261,6 +273,77 @@ class StudyBankDB:
         subject = item["subject"].strip()
         prompt = item["prompt"].strip()
         p_hash = self.compute_prompt_hash(major, subject, prompt)
+        src = item.get("source_reference") or {}
+        src_location = src.get("location") or src.get("source_location")
+
+        # Upsert path: if an existing ID is provided, update the record in place
+        provided_id = item.get("id")
+        if provided_id:
+            existing_by_id = self.conn.execute(
+                "SELECT id FROM items WHERE id = ?", (provided_id,)
+            ).fetchone()
+            if existing_by_id:
+                with self.conn:
+                    self.conn.execute(
+                        """
+                        UPDATE items
+                        SET major = ?,
+                            subject = ?,
+                            item_type = ?,
+                            question_type = ?,
+                            related_content_labels_json = ?,
+                            relevancy = ?,
+                            difficulty = ?,
+                            source_origin = ?,
+                            source_name = ?,
+                            source_location = ?,
+                            prompt = ?,
+                            prompt_hash = ?,
+                            options_json = ?,
+                            answer_json = ?,
+                            explanation = ?
+                        WHERE id = ?
+                        """,
+                        (
+                            major,
+                            subject,
+                            item["item_type"],
+                            item.get("question_type"),
+                            json.dumps(
+                                item.get("related_content_labels", []),
+                                ensure_ascii=False,
+                            ),
+                            item["relevancy"],
+                            item["difficulty"],
+                            src.get("origin", "synthesized"),
+                            src.get("source_name"),
+                            src_location,
+                            prompt,
+                            p_hash,
+                            json.dumps(item.get("options"), ensure_ascii=False)
+                            if item.get("options") is not None
+                            else None,
+                            json.dumps(item.get("answer"), ensure_ascii=False)
+                            if item.get("answer") is not None
+                            else None,
+                            item.get("explanation"),
+                            provided_id,
+                        ),
+                    )
+                    self.conn.execute(
+                        "DELETE FROM item_tags WHERE item_id = ?", (provided_id,)
+                    )
+                    all_tag_ids: set[int] = set()
+                    for tag_path in item["subject_tags"]:
+                        all_tag_ids.update(
+                            self._ensure_tag_hierarchy(major, subject, tag_path)
+                        )
+                    for tid in all_tag_ids:
+                        self.conn.execute(
+                            "INSERT OR IGNORE INTO item_tags (item_id, tag_id) VALUES (?, ?)",
+                            (provided_id, tid),
+                        )
+                return {"status": "updated", "id": provided_id}
 
         existing = self.conn.execute(
             "SELECT id FROM items WHERE prompt_hash = ?", (p_hash,)
@@ -268,7 +351,7 @@ class StudyBankDB:
         if existing:
             return {"status": "exact_duplicate", "id": existing["id"]}
 
-        if not force_similar and HAS_RAPIDFUZZ:
+        if check_semantic and not force_similar and HAS_RAPIDFUZZ:
             rows = self.conn.execute(
                 "SELECT id, prompt FROM items WHERE major = ? AND subject = ?",
                 (major, subject),
@@ -280,8 +363,7 @@ class StudyBankDB:
             if match:
                 return {"status": "similar_flagged", **match}
 
-        item_id = item.get("id") or str(uuid.uuid4())
-        src = item.get("source_reference") or {}
+        item_id = provided_id or str(uuid.uuid4())
         now_iso = datetime.now(timezone.utc).isoformat()
 
         with self.conn:
@@ -308,7 +390,7 @@ class StudyBankDB:
                     item["difficulty"],
                     src.get("origin", "synthesized"),
                     src.get("source_name"),
-                    src.get("source_location"),
+                    src_location,
                     prompt,
                     p_hash,
                     json.dumps(item.get("options"), ensure_ascii=False)
@@ -322,7 +404,7 @@ class StudyBankDB:
                 ),
             )
 
-            all_tag_ids: set[int] = set()
+            all_tag_ids = set()
             for tag_path in item["subject_tags"]:
                 all_tag_ids.update(self._ensure_tag_hierarchy(major, subject, tag_path))
 
@@ -338,6 +420,7 @@ class StudyBankDB:
         self,
         json_path: str | Path,
         *,
+        check_semantic: bool = True,
         force_similar: bool = False,
         semantic_threshold: float = 88.0,
     ) -> dict[str, Any]:
@@ -350,6 +433,7 @@ class StudyBankDB:
             "file": str(path),
             "total": len(items),
             "inserted": 0,
+            "updated": 0,
             "exact_duplicates": 0,
             "similar_flagged": [],
             "errors": [],
@@ -359,11 +443,14 @@ class StudyBankDB:
             try:
                 res = self.add_item(
                     item,
+                    check_semantic=check_semantic,
                     force_similar=force_similar,
                     semantic_threshold=semantic_threshold,
                 )
                 if res["status"] == "inserted":
                     summary["inserted"] += 1
+                elif res["status"] == "updated":
+                    summary["updated"] += 1
                 elif res["status"] == "exact_duplicate":
                     summary["exact_duplicates"] += 1
                 elif res["status"] == "similar_flagged":
@@ -373,6 +460,86 @@ class StudyBankDB:
 
         self.refresh_tag_metrics()
         return summary
+
+    def export_to_json(
+        self,
+        output_path: str | Path,
+        *,
+        major: str | None = None,
+        subject: str | None = None,
+    ) -> int:
+        query = "SELECT * FROM items"
+        params: list[Any] = []
+        clauses: list[str] = []
+        if major:
+            clauses.append("major = ?")
+            params.append(major)
+        if subject:
+            clauses.append("subject = ?")
+            params.append(subject)
+        if clauses:
+            query += " WHERE " + " AND ".join(clauses)
+        query += " ORDER BY created_at ASC"
+
+        rows = self.conn.execute(query, params).fetchall()
+        exported: list[dict[str, Any]] = []
+
+        for row in rows:
+            tag_rows = self.conn.execute(
+                """
+                SELECT t.full_path
+                FROM item_tags it
+                JOIN tags t ON it.tag_id = t.tag_id
+                WHERE it.item_id = ?
+                ORDER BY t.level DESC
+                """,
+                (row["id"],),
+            ).fetchall()
+            all_paths = [r["full_path"] for r in tag_rows]
+            # Keep only leaf paths (paths not prefixed by a deeper path)
+            leaf_paths = [
+                p
+                for p in all_paths
+                if not any(
+                    other != p and other.startswith(p + " > ") for other in all_paths
+                )
+            ]
+
+            exported.append(
+                {
+                    "id": row["id"],
+                    "major": row["major"],
+                    "subject": row["subject"],
+                    "item_type": row["item_type"],
+                    "question_type": row["question_type"],
+                    "subject_tags": leaf_paths,
+                    "related_content_labels": json.loads(
+                        row["related_content_labels_json"] or "[]"
+                    ),
+                    "relevancy": row["relevancy"],
+                    "difficulty": row["difficulty"],
+                    "source_reference": {
+                        "origin": row["source_origin"],
+                        "source_name": row["source_name"],
+                        "location": row["source_location"],
+                    },
+                    "prompt": row["prompt"],
+                    "options": json.loads(row["options_json"])
+                    if row["options_json"]
+                    else None,
+                    "answer": json.loads(row["answer_json"])
+                    if row["answer_json"]
+                    else None,
+                    "explanation": row["explanation"],
+                }
+            )
+
+        out = Path(output_path)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(
+            json.dumps(exported, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        return len(exported)
 
     def record_attempt(self, item_id: str, outcome: str) -> dict[str, Any]:
         if outcome not in ("right", "wrong", "skipped"):
@@ -400,10 +567,9 @@ class StudyBankDB:
         mastery = None
         if times_seen >= 5:
             denom = max(1, times_right + times_wrong)
-            acc = times_right / denom
-            conf = 1.0 - math.exp(-times_seen / 10.0)
-            familiarity = round(100.0 * acc * conf, 2)
-            mastery = familiarity
+            familiarity = round(times_right / denom, 4)
+            difficulty_weight = 0.6 + 0.4 * (int(row["difficulty"]) / 5.0)
+            mastery = round(familiarity * difficulty_weight, 4)
 
         with self.conn:
             self.conn.execute(
@@ -439,6 +605,42 @@ class StudyBankDB:
             "mastery_score": mastery,
         }
 
+    def effective_mastery_with_decay(
+        self,
+        item: sqlite3.Row | dict[str, Any] | str,
+        *,
+        now_dt: datetime | None = None,
+    ) -> float | None:
+        if isinstance(item, str):
+            row = self.conn.execute(
+                "SELECT * FROM items WHERE id = ?", (item,)
+            ).fetchone()
+            if not row:
+                raise KeyError(f"Item not found: {item}")
+        else:
+            row = item
+
+        mastery = row["mastery_score"]
+        if mastery is None:
+            return None
+
+        last_seen_str = row["last_seen_at"]
+        if not last_seen_str:
+            return float(mastery)
+
+        last_seen_dt = datetime.fromisoformat(last_seen_str)
+        if last_seen_dt.tzinfo is None:
+            last_seen_dt = last_seen_dt.replace(tzinfo=timezone.utc)
+
+        current_dt = now_dt or datetime.now(timezone.utc)
+        if current_dt.tzinfo is None:
+            current_dt = current_dt.replace(tzinfo=timezone.utc)
+
+        days_elapsed = max(0.0, (current_dt - last_seen_dt).total_seconds() / 86400.0)
+        stability = max(0.1, float(row["stability_days"] or 3.0))
+        decayed = float(mastery) * math.exp(-days_elapsed / stability)
+        return round(decayed, 4)
+
     def refresh_tag_metrics(self) -> None:
         tags = self.conn.execute("SELECT tag_id FROM tags").fetchall()
         with self.conn:
@@ -449,7 +651,7 @@ class StudyBankDB:
                     SELECT i.familiarity_score, i.mastery_score
                     FROM items i
                     JOIN item_tags it ON i.id = it.item_id
-                    WHERE it.tag_id = ? AND i.item_type = 'question'
+                    WHERE it.tag_id = ?
                     """,
                     (tid,),
                 ).fetchall()
@@ -458,10 +660,10 @@ class StudyBankDB:
                 r_count = len(rated)
                 if r_count > 0:
                     avg_fam = round(
-                        sum(float(r["familiarity_score"]) for r in rated) / r_count, 2
+                        sum(float(r["familiarity_score"]) for r in rated) / r_count, 4
                     )
                     avg_mas = round(
-                        sum(float(r["mastery_score"]) for r in rated) / r_count, 2
+                        sum(float(r["mastery_score"]) for r in rated) / r_count, 4
                     )
                 else:
                     avg_fam = None

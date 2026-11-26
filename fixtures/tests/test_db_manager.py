@@ -125,7 +125,7 @@ def test_exact_and_semantic_deduplication(
     sim_path = tmp_path / "similar.json"
     sim_path.write_text(json.dumps(similar_item), encoding="utf-8")
 
-    sim_stats = db.import_json_batch(sim_path, check_semantic=True)
+    sim_stats = db.import_json_batch(sim_path, semantic_threshold=True)
     if sim_stats["similar_flagged"]:
         assert sim_stats["inserted"] == 0
         assert len(sim_stats["similar_flagged"]) == 1

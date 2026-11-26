@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -18,6 +19,12 @@ DEFAULT_DB_PATH = PROJECT_ROOT / "data" / "db" / "study_bank.db"
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 app = FastAPI(title="StudyBank API", version="0.1.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 print(f"[StudyBank] Active DB: {os.environ.get('STUDYBANK_DB_PATH', DEFAULT_DB_PATH)}")
 
 

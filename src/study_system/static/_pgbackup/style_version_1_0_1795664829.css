@@ -1,0 +1,10 @@
+#majorList.pill-group button {
+    border-radius: 0.7rem;
+    height: 6.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    line-height: 1rem;
+    font-size: 0.8rem;
+}

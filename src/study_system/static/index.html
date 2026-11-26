@@ -1,941 +1,185 @@
 <!DOCTYPE html>
 <html lang="pt" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>StudyBank</title>
-
-  <!-- Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <!-- KaTeX -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-  <style>
-    html[data-theme="dark"], body[data-theme="dark"] {
-      --bg-canvas: #121215;
-      --bg-dot: #2F2F37;
-      --bg-card: #1C1C20;
-      --bg-pill-idle: #28282E;
-      --bg-pill-hover: #32323A;
-      --bg-pill-active: #E4E4E7;
-      --text-pill-active: #121215;
-      --bg-option-chosen: #32323B;
-      --border-chosen: #F4F4F5;
-      --text-primary: #F4F4F5;
-      --text-counter: #E4E4EA;
-      --text-secondary: #A1A1AA;
-      --text-muted: #71717A;
-      --border-subtle: #26262C;
-      --correct-fill: #16A34A;
-      --correct-border: #22C55E;
-      --wrong-border: #F87171;
-      --star-active: #D4D4D8;
-      --star-inactive: #3A3A42;
-      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.44);
-    }
-
-    /* +4% Matrix Contrast & Crisp Non-Grey Selection Highlights in Light Mode */
-    html[data-theme="light"], body[data-theme="light"] {
-      --bg-canvas: #E3E3E8;
-      --bg-dot: #B6B6C2;
-      --bg-card: #F2F2F6;
-      --bg-pill-idle: #DDDDE5;
-      --bg-pill-hover: #D2D2DC;
-      --bg-pill-active: #1F1F26;
-      --text-pill-active: #F8F8FA;
-      --bg-option-chosen: #FFFFFF;
-      --border-chosen: #18181B;
-      --text-primary: #18181B;
-      --text-counter: #27272A;
-      --text-secondary: #52525B;
-      --text-muted: #71717A;
-      --border-subtle: #D4D4DC;
-      --correct-fill: #16A34A;
-      --correct-border: #16A34A;
-      --wrong-border: #E11D48;
-      --star-active: #27272A;
-      --star-inactive: #C8C8D2;
-      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.09);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow-x: hidden;
-      transition: background-color 0.16s ease, color 0.16s ease;
-    }
-
-    /* Organic Non-Linear Wave Dot Matrix Canvas */
-    #dotMatrixCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Top Bar */
-    .topbar {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 24px;
-      border-bottom: 1px solid var(--border-subtle);
-      background: var(--bg-canvas);
-      flex-shrink: 0;
-    }
-
-    .brand {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      cursor: pointer;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* Flat, Borderless Tone-Contrast Pills */
-    .pill {
-      border-radius: 9999px;
-      border: 2px solid transparent;
-      background: var(--bg-pill-idle);
-      color: var(--text-primary);
-      padding: 8px 16px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      box-shadow: none;
-      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
-      user-select: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 6px;
-    }
-
-    .pill:hover {
-      background: var(--bg-pill-hover);
-    }
-
-    .pill:active {
-      transform: scale(0.98);
-    }
-
-    .pill.active {
-      background: var(--bg-pill-active);
-      color: var(--text-pill-active);
-      border-color: transparent;
-      font-weight: 600;
-    }
-
-    .pill-sm {
-      padding: 6px 14px;
-      font-size: 12px;
-    }
-
-    /* Exit Session Button */
-    .exit-session-btn {
-      margin-right: 20px;
-      border: none;
-      background: var(--bg-pill-idle);
-      color: var(--text-primary);
-    }
-
-    .exit-session-btn:hover {
-      background: var(--bg-pill-active);
-      color: var(--text-pill-active);
-    }
-
-    .theme-icon {
-      width: 14px;
-      height: 14px;
-      fill: currentColor;
-      flex-shrink: 0;
-    }
-
-    /* Main Workspace Layout */
-    .workspace {
-      position: relative;
-      z-index: 1;
-      flex: 1;
-      display: flex;
-      width: 100%;
-      min-height: 0;
-    }
-
-    /* Compact Left Context Sidebar */
-    .context-sidebar {
-      width: fit-content;
-      max-width: 240px;
-      padding: 20px 14px;
-      border-right: 1px solid var(--border-subtle);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .sidebar-pill {
-      border-radius: 9999px;
-      border: none;
-      background: var(--bg-pill-idle);
-      color: var(--text-secondary);
-      padding: 5px 12px;
-      font-size: 11px;
-      font-weight: 500;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 212px;
-    }
-
-    /* Centered Stage */
-    .stage {
-      flex: 1;
-      padding: 28px 28px 40px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      overflow-y: auto;
-      perspective: 1200px;
-    }
-
-    /* Auto-Resizing Solid Card */
-    .card {
-      width: 100%;
-      max-width: 640px;
-      height: auto;
-      margin: auto;
-      background: var(--bg-card);
-      border: none;
-      border-radius: 26px;
-      padding: 28px 32px 22px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      transform-style: preserve-3d;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
-    }
-
-    /* Card Throw & Slide Animations */
-    .card.throw-left {
-      transform: translate3d(-115%, -14px, 0) rotate(-8deg);
-      opacity: 0;
-    }
-
-    .card.throw-right {
-      transform: translate3d(115%, -14px, 0) rotate(8deg);
-      opacity: 0;
-    }
-
-    .card.enter-from-right {
-      transform: translate3d(65%, 8px, 0) rotate(4deg);
-      opacity: 0;
-      transition: none;
-    }
-
-    .card.enter-from-left {
-      transform: translate3d(-65%, 8px, 0) rotate(-4deg);
-      opacity: 0;
-      transition: none;
-    }
-
-    /* 3D Flip Halfway States */
-    .card.flip-out {
-      transform: rotateY(90deg) scale(0.97);
-      transition: transform 0.15s ease-in;
-    }
-
-    .card.flip-in {
-      transform: rotateY(-90deg) scale(0.97);
-      transition: none;
-    }
-
-    /* Screen 1: Setup Sections */
-    .setup-section {
-      margin-bottom: 20px;
-    }
-
-    .setup-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 9px;
-    }
-
-    .setup-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-    }
-
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .size-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .start-btn {
-      width: 100%;
-      padding: 13px 24px;
-      font-size: 14.5px;
-      font-weight: 600;
-      margin-top: 6px;
-    }
-
-    /* Screen 2: 3-Column Header */
-    .card-top-meta {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .qtype-label {
-      justify-self: start;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--text-muted);
-      letter-spacing: 0.02em;
-    }
-
-    .progress-counter {
-      justify-self: center;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-counter);
-      letter-spacing: 0.02em;
-    }
-
-    .meta-right {
-      justify-self: end;
-      display: flex;
-      align-items: center;
-    }
-
-    .stars {
-      letter-spacing: 1.5px;
-      font-size: 12.5px;
-    }
-
-    .star-on { color: var(--star-active); }
-    .star-off { color: var(--star-inactive); }
-
-    /* Centered Question Prompt */
-    .prompt-body {
-      font-size: 18.5px;
-      font-weight: 500;
-      line-height: 1.48;
-      margin-bottom: 20px;
-      white-space: pre-wrap;
-      overflow-wrap: break-word;
-      color: var(--text-primary);
-      text-align: center;
-    }
-
-    /* Flashcard Direct Container */
-    .flashcard-surface {
-      cursor: pointer;
-      padding: 8px 4px;
-      user-select: none;
-      width: 100%;
-    }
-
-    .flashcard-text {
-      font-size: 16.5px;
-      font-weight: 500;
-      line-height: 1.55;
-      white-space: pre-wrap;
-      overflow-wrap: break-word;
-      color: var(--text-primary);
-      text-align: center;
-    }
-
-    .flip-hint {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 14px;
-    }
-
-    /* Flat Tone-Contrast Option Pills */
-    .options-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin: 0 auto 14px;
-      width: 100%;
-    }
-
-    .option-pill {
-      width: fit-content;
-      min-width: 220px;
-      max-width: 88%;
-      min-height: 40px;
-      border-radius: 9999px;
-      border: 2px solid transparent;
-      background-color: var(--bg-pill-idle);
-      color: var(--text-primary);
-      padding: 10px 24px;
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.35;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
-    }
-
-    .option-pill:hover {
-      background-color: var(--bg-pill-hover);
-    }
-
-    .option-pill:active {
-      transform: scale(0.98);
-    }
-
-    /* State 2: Chosen Pre-Verify (Crisp non-grey surface + distinct border) */
-    .option-pill.state-chosen {
-      background-color: var(--bg-option-chosen);
-      border-color: var(--border-chosen);
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    /* State 3: Chosen & Correct (Solid green fill + crisp white text) */
-    .option-pill.state-chosen-correct {
-      background-color: var(--correct-fill);
-      border-color: var(--correct-fill);
-      color: #FFFFFF;
-      font-weight: 600;
-    }
-
-    /* State 4: Chosen & Wrong (Tone fill + Highlighted pastel red border) */
-    .option-pill.state-chosen-wrong {
-      background-color: var(--bg-pill-idle);
-      border-color: var(--wrong-border);
-      color: var(--text-primary);
-    }
-
-    /* State 5: Unchosen Correct (Tone fill + Highlighted green border) */
-    .option-pill.state-unchosen-correct {
-      background-color: var(--bg-pill-idle);
-      border-color: var(--correct-border);
-      color: var(--text-primary);
-    }
-
-    .verify-row {
-      display: flex;
-      justify-content: center;
-      margin-top: 4px;
-      margin-bottom: 8px;
-    }
-
-    .self-grade-row {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .explanation-box {
-      margin-top: 12px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: var(--bg-pill-idle);
-      font-size: 13px;
-      line-height: 1.45;
-      color: var(--text-secondary);
-      white-space: pre-wrap;
-      text-align: center;
-    }
-
-    /* Flat Tone-Contrast Navigation Buttons */
-    .nav-footer {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 20px;
-      padding-top: 12px;
-    }
-
-    .nav-btn {
-      min-width: 124px;
-      border-radius: 9999px;
-      border: none;
-      background: var(--bg-pill-idle);
-      color: var(--text-primary);
-      padding: 9px 22px;
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      box-shadow: none;
-      text-align: center;
-      transition: background-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
-    }
-
-    .nav-btn:hover {
-      background: var(--bg-pill-hover);
-    }
-
-    .nav-btn:active {
-      transform: scale(0.97);
-    }
-
-    .nav-btn.primary {
-      background: var(--bg-pill-active);
-      color: var(--text-pill-active);
-      font-weight: 600;
-    }
-
-    /* Tiny Tag Bubbles at the Bottom of the Card */
-    .card-bottom-tags {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .tag-bubble {
-      border-radius: 9999px;
-      padding: 2px 9px;
-      font-size: 10.5px;
-      color: var(--text-muted);
-      background: var(--bg-pill-idle);
-    }
-
-    /* Screen 3: Results-First End Screen */
-    .results-hero {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin-bottom: 10px;
-      text-align: center;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 9px;
-      border-radius: 9999px;
-      background: var(--bg-pill-idle);
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--correct-fill);
-      border-radius: 9999px;
-      transition: width 0.3s ease;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    .metric-box {
-      border-radius: 16px;
-      padding: 14px 10px;
-      text-align: center;
-      background: var(--bg-pill-idle);
-    }
-
-    .metric-val {
-      font-size: 24px;
-      font-weight: 700;
-      display: block;
-    }
-
-    .metric-lbl {
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
-
-    .breakdown-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .breakdown-item-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12.5px;
-      margin-bottom: 5px;
-      color: var(--text-secondary);
-    }
-
-    .end-actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .hidden { display: none !important; }
-
-    /* DESKTOP +15% SCALE-UP */
-    @media (min-width: 769px) {
-      .card {
-        max-width: 740px;
-        padding: 34px 38px 26px;
-        border-radius: 30px;
-      }
-      .qtype-label {
-        font-size: 13px;
-      }
-      .progress-counter {
-        font-size: 15px;
-      }
-      .stars {
-        font-size: 14.5px;
-      }
-      .prompt-body {
-        font-size: 21.5px;
-        margin-bottom: 24px;
-      }
-      .flashcard-text {
-        font-size: 18.5px;
-      }
-      .option-pill {
-        min-width: 250px;
-        min-height: 44px;
-        padding: 11px 28px;
-        font-size: 15.5px;
-      }
-      .options-stack {
-        gap: 11px;
-      }
-      .nav-btn {
-        min-width: 140px;
-        padding: 10px 26px;
-        font-size: 15.5px;
-      }
-      .tag-bubble {
-        font-size: 11.5px;
-        padding: 3px 11px;
-      }
-      .explanation-box {
-        font-size: 14.5px;
-      }
-    }
-
-    /* MOBILE UNIFORM OPTIONS, AUTO-HEIGHT CONTAINERS & BOTTOM BREATHING ROOM */
-    @media (max-width: 768px) {
-      .topbar {
-        padding: 10px 16px;
-      }
-      .exit-session-btn {
-        margin-right: 12px;
-      }
-      .context-sidebar {
-        display: none;
-      }
-      .stage {
-        padding: 16px 20px calc(48px + env(safe-area-inset-bottom, 16px));
-        align-items: flex-start;
-      }
-      .card {
-        width: 100%;
-        max-width: calc(100vw - 40px);
-        height: auto;
-        margin: auto;
-        padding: 20px 18px 18px;
-        border-radius: 24px;
-      }
-      .prompt-body {
-        font-size: 16.5px;
-        line-height: 1.42;
-        margin-bottom: 16px;
-      }
-      .flashcard-text {
-        font-size: 15px;
-        line-height: 1.48;
-      }
-      .options-stack {
-        gap: 9px;
-        margin-bottom: 10px;
-      }
-      .option-pill {
-        width: 88%;
-        max-width: 340px;
-        min-width: 200px;
-        min-height: 40px;
-        padding: 10px 20px;
-        font-size: 12.2px;
-        line-height: 1.35;
-      }
-      .nav-footer {
-        margin-top: 16px;
-        padding-top: 10px;
-        gap: 12px;
-      }
-      .nav-btn {
-        min-width: 110px;
-        padding: 8px 18px;
-        font-size: 13px;
-      }
-      .card-bottom-tags {
-        margin-top: 12px;
-        padding-top: 8px;
-      }
-      .size-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
-      }
-      .setup-section {
-        margin-bottom: 18px;
-      }
-      .end-actions {
-        flex-wrap: wrap;
-      }
-      .end-actions .nav-btn {
-        flex: 1;
-        min-width: 95px;
-      }
-    }
-  </style>
-</head>
-<body data-theme="dark">
-
-  <!-- Organic Angled Dot-Matrix Canvas -->
-  <canvas id="dotMatrixCanvas"></canvas>
-
-  <!-- Top Bar -->
-  <header class="topbar">
-    <div class="brand" onclick="abortSession()">StudyBank</div>
-    <div class="topbar-right">
-      <button id="exitSessionBtn" class="pill pill-sm exit-session-btn hidden" onclick="abortSession()">Exit Session</button>
-      <button id="finishInfiniteBtn" class="pill pill-sm exit-session-btn hidden" onclick="finishSession()">Finish & Save</button>
-      <button class="pill pill-sm" id="themeToggleBtn" onclick="toggleTheme()"></button>
-    </div>
-  </header>
-
-  <div class="workspace">
-    <!-- Compact Single-Line Left Context Sidebar -->
-    <aside id="contextSidebar" class="context-sidebar hidden"></aside>
-
-    <!-- Main Centered Stage -->
-    <main class="stage">
-
-      <!-- SCREEN 1: SETUP FLOW -->
-      <section id="screenSetup" class="card">
-        <div class="setup-section">
-          <div class="setup-header">
-            <span class="setup-label">Major</span>
-          </div>
-          <div id="majorList" class="pill-group"></div>
-        </div>
-
-        <div class="setup-section">
-          <div class="setup-header">
-            <span class="setup-label">Course</span>
-          </div>
-          <div id="courseList" class="pill-group"></div>
-        </div>
-
-        <div class="setup-section">
-          <div class="setup-header">
-            <span class="setup-label">Modules</span>
-            <button class="pill pill-sm" onclick="toggleAllModules()">Select All</button>
-          </div>
-          <div id="moduleList" class="pill-group"></div>
-        </div>
-
-        <div class="setup-section">
-          <div class="setup-header">
-            <span class="setup-label">Practice Mode</span>
-          </div>
-          <div class="pill-group" style="margin-bottom: 10px;">
-            <button id="modeQuestionsBtn" class="pill active" onclick="setPracticeMode('question')">Questions</button>
-            <button id="modeFlashcardsBtn" class="pill" onclick="setPracticeMode('content_note')">Content Flashcards</button>
-          </div>
-
-          <div id="questionTypeSection">
-            <div class="setup-header" style="margin-top: 10px;">
-              <span class="setup-label">Question Types</span>
-              <button class="pill pill-sm" onclick="toggleAllQuestionTypes()">Select All</button>
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+        <meta name="apple-mobile-web-app-capable" content="yes"/>
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+        <title>StudyBank</title>
+        <!-- Fonts: Inter & JetBrains Mono -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+        <!-- KaTeX -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+        <style>html[data-theme="dark"], body[data-theme="dark"] { --bg-canvas: #121215; --bg-dot: #2F2F37; --bg-card: #1C1C20; --bg-pill-idle: #28282E; --bg-pill-hover: #32323A; --bg-pill-active: #E4E4E7; --text-pill-active: #121215; --bg-option-chosen: #32323B; --border-chosen: #F4F4F5; --text-primary: #F4F4F5; --text-counter: #E4E4EA; --text-secondary: #A1A1AA; --text-muted: #71717A; --border-subtle: #26262C; --correct-fill: #16A34A; --correct-border: #22C55E; --wrong-border: #F87171; --star-active: #D4D4D8; --star-inactive: #3A3A42; --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.44); } /* +4% Matrix Contrast & Crisp Non-Grey Selection Highlights in Light Mode */html[data-theme="light"], body[data-theme="light"] { --bg-canvas: #f0f0f0; --bg-dot: #B6B6C2; --bg-card: #ededee; --bg-pill-idle: #DDDDE5; --bg-pill-hover: #D2D2DC; --bg-pill-active: #1F1F26; --text-pill-active: #F8F8FA; --bg-option-chosen: #FFFFFF; --border-chosen: #18181B; --text-primary: #18181B; --text-counter: #27272A; --text-secondary: #52525B; --text-muted: #71717A; --border-subtle: #D4D4DC; --correct-fill: #16A34A; --correct-border: #16A34A; --wrong-border: #E11D48; --star-active: #27272A; --star-inactive: #C8C8D2; --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.09); } * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; } body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: var(--bg-canvas); color: var(--text-primary); min-height: 100dvh; display: flex; flex-direction: column; position: relative; overflow-x: hidden; transition: background-color 0.16s ease, color 0.16s ease; } /* Organic Non-Linear Wave Dot Matrix Canvas */#dotMatrixCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; } /* Top Bar */.topbar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; border-bottom: 1px solid var(--border-subtle); background: var(--bg-canvas); flex-shrink: 0; } .brand { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; cursor: pointer; } .topbar-right { display: flex; align-items: center; gap: 10px; } /* Flat, Borderless Tone-Contrast Pills */.pill { border-radius: 9999px; border: 2px solid transparent; background: var(--bg-pill-idle); color: var(--text-primary); padding: 8px 16px; font-size: 13px; font-weight: 500; cursor: pointer; box-shadow: none; transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.08s ease; user-select: none; display: inline-flex; align-items: center; justify-content: center; text-align: center; gap: 6px; } .pill:hover { background: var(--bg-pill-hover); } .pill:active { } .pill.active { background: var(--bg-pill-active); color: var(--text-pill-active); border-color: transparent; font-weight: 600; } .pill-sm { padding: 6px 14px; font-size: 12px; } /* Exit Session Button */.exit-session-btn { margin-right: 20px; border: none; background: var(--bg-pill-idle); color: var(--text-primary); } .exit-session-btn:hover { background: var(--bg-pill-active); color: var(--text-pill-active); } .theme-icon { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; } /* Main Workspace Layout */.workspace { position: relative; z-index: 1; flex: 1; display: flex; width: 100%; min-height: 0; } /* Compact Left Context Sidebar */.context-sidebar { width: fit-content; max-width: 240px; padding: 20px 14px; border-right: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; flex-shrink: 0; } .sidebar-pill { border-radius: 9999px; border: none; background: var(--bg-pill-idle); color: var(--text-secondary); padding: 5px 12px; font-size: 11px; font-weight: 500; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 212px; } /* Centered Stage */.stage { flex: 1; padding: 28px 28px 40px; display: flex; justify-content: center; align-items: flex-start; overflow-y: auto; perspective: 1200px; } /* Auto-Resizing Solid Card */.card { width: 100%; max-width: 640px; height: auto; margin: auto; background: var(--bg-card); border: none; border-radius: 26px; padding: 28px 32px 22px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; transform-style: preserve-3d; transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease; } /* Card Throw & Slide Animations */.card.throw-left { transform: translate3d(-115%, -14px, 0) rotate(-8deg); opacity: 0; } .card.throw-right { transform: translate3d(115%, -14px, 0) rotate(8deg); opacity: 0; } .card.enter-from-right { transform: translate3d(65%, 8px, 0) rotate(4deg); opacity: 0; transition: none; } .card.enter-from-left { transform: translate3d(-65%, 8px, 0) rotate(-4deg); opacity: 0; transition: none; } /* 3D Flip Halfway States */.card.flip-out { transform: rotateY(90deg) scale(0.97); transition: transform 0.15s ease-in; } .card.flip-in { transform: rotateY(-90deg) scale(0.97); transition: none; } /* Screen 1: Setup Sections */.setup-section { margin-bottom: 20px; } .setup-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; } .setup-label { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); } .pill-group { display: flex; flex-wrap: wrap; gap: 8px; } .size-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .start-btn { width: 100%; padding: 13px 24px; font-size: 14.5px; font-weight: 600; margin-top: 6px; } /* Screen 2: 3-Column Header */.card-top-meta { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: 14px; } .qtype-label { justify-self: start; font-size: 11.5px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.02em; } .progress-counter { justify-self: center; font-size: 13px; font-weight: 600; color: var(--text-counter); letter-spacing: 0.02em; } .meta-right { justify-self: end; display: flex; align-items: center; } .stars { letter-spacing: 1.5px; font-size: 12.5px; } .star-on { color: var(--star-active); } .star-off { color: var(--star-inactive); } /* Centered Question Prompt */.prompt-body { font-size: 18.5px; font-weight: 500; line-height: 1.48; margin-bottom: 20px; white-space: pre-wrap; overflow-wrap: break-word; color: var(--text-primary); text-align: center; } /* Flashcard Direct Container */.flashcard-surface { cursor: pointer; padding: 8px 4px; user-select: none; width: 100%; } .flashcard-text { font-size: 16.5px; font-weight: 500; line-height: 1.55; white-space: pre-wrap; overflow-wrap: break-word; color: var(--text-primary); text-align: center; } .flip-hint { text-align: center; font-size: 11.5px; color: var(--text-muted); margin-top: 14px; } /* Flat Tone-Contrast Option Pills */.options-stack { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0 auto 14px; width: 100%; } .option-pill { width: fit-content; min-width: 220px; max-width: 88%; min-height: 40px; border-radius: 9999px; border: 2px solid transparent; background-color: var(--bg-pill-idle); color: var(--text-primary); padding: 10px 24px; font-size: 14px; font-weight: 500; line-height: 1.35; text-align: center; cursor: pointer; box-shadow: none; display: inline-flex; align-items: center; justify-content: center; transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease; } .option-pill:hover { background-color: var(--bg-pill-hover); } .option-pill:active { transform: scale(0.98); } /* State 2: Chosen Pre-Verify (Crisp non-grey surface + distinct border) */.option-pill.state-chosen { background-color: var(--bg-option-chosen); border-color: var(--border-chosen); color: var(--text-primary); font-weight: 600; } /* State 3: Chosen & Correct (Solid green fill + crisp white text) */.option-pill.state-chosen-correct { background-color: var(--correct-fill); border-color: var(--correct-fill); color: #FFFFFF; font-weight: 600; } /* State 4: Chosen & Wrong (Tone fill + Highlighted pastel red border) */.option-pill.state-chosen-wrong { background-color: var(--bg-pill-idle); border-color: var(--wrong-border); color: var(--text-primary); } /* State 5: Unchosen Correct (Tone fill + Highlighted green border) */.option-pill.state-unchosen-correct { background-color: var(--bg-pill-idle); border-color: var(--correct-border); color: var(--text-primary); } .verify-row { display: flex; justify-content: center; margin-top: 4px; margin-bottom: 8px; } .self-grade-row { display: flex; justify-content: center; gap: 12px; margin-top: 14px; } .explanation-box { margin-top: 12px; padding: 12px 16px; border-radius: 14px; background: var(--bg-pill-idle); font-size: 13px; line-height: 1.45; color: var(--text-secondary); white-space: pre-wrap; text-align: center; } /* Flat Tone-Contrast Navigation Buttons */.nav-footer { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 20px; padding-top: 12px; } .nav-btn { min-width: 124px; border-radius: 9999px; border: none; background: var(--bg-pill-idle); color: var(--text-primary); padding: 9px 22px; font-size: 13.5px; font-weight: 500; cursor: pointer; box-shadow: none; text-align: center; transition: background-color 0.14s ease, color 0.14s ease, transform 0.08s ease; } .nav-btn:hover { background: var(--bg-pill-hover); } .nav-btn:active { transform: scale(0.97); } .nav-btn.primary { background: var(--bg-pill-active); color: var(--text-pill-active); font-weight: 600; } /* Tiny Tag Bubbles at the Bottom of the Card */.card-bottom-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border-subtle); } .tag-bubble { border-radius: 9999px; padding: 2px 9px; font-size: 10.5px; color: var(--text-muted); background: var(--bg-pill-idle); } /* Screen 3: Results-First End Screen */.results-hero { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; text-align: center; } .progress-track { width: 100%; height: 9px; border-radius: 9999px; background: var(--bg-pill-idle); overflow: hidden; margin-bottom: 20px; } .progress-fill { height: 100%; background: var(--correct-fill); border-radius: 9999px; transition: width 0.3s ease; } .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; } .metric-box { border-radius: 16px; padding: 14px 10px; text-align: center; background: var(--bg-pill-idle); } .metric-val { font-size: 24px; font-weight: 700; display: block; } .metric-lbl { font-size: 11.5px; color: var(--text-secondary); margin-top: 3px; } .breakdown-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; } .breakdown-item-top { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; color: var(--text-secondary); } .end-actions { display: flex; justify-content: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border-subtle); } .hidden { display: none !important; } /* DESKTOP +15% SCALE-UP */@media (min-width: 769px) { .card {  max-width: 740px;  padding: 34px 38px 26px;  border-radius: 30px; }  .qtype-label {  font-size: 13px; }  .progress-counter {  font-size: 15px; }  .stars {  font-size: 14.5px; }  .prompt-body {  font-size: 21.5px;  margin-bottom: 24px; }  .flashcard-text {  font-size: 18.5px; }  .option-pill {  min-width: 250px;  min-height: 44px;  padding: 11px 28px;  font-size: 15.5px; }  .options-stack {  gap: 11px; }  .nav-btn {  min-width: 140px;  padding: 10px 26px;  font-size: 15.5px; }  .tag-bubble {  font-size: 11.5px;  padding: 3px 11px; }  .explanation-box {  font-size: 14.5px; } } /* MOBILE UNIFORM OPTIONS, AUTO-HEIGHT CONTAINERS & BOTTOM BREATHING ROOM */@media (max-width: 768px) { .topbar {  padding: 10px 16px; }  .exit-session-btn {  margin-right: 12px; }  .context-sidebar {  display: none; }  .stage {  padding: 16px 20px calc(48px + env(safe-area-inset-bottom, 16px));  align-items: flex-start; }  .card {  width: 100%;  max-width: calc(100vw - 40px);  height: auto;  margin: auto;  padding: 20px 18px 18px;  border-radius: 24px; }  .prompt-body {  font-size: 16.5px;  line-height: 1.42;  margin-bottom: 16px; }  .flashcard-text {  font-size: 15px;  line-height: 1.48; }  .options-stack {  gap: 9px;  margin-bottom: 10px; }  .option-pill {  width: 88%;  max-width: 340px;  min-width: 200px;  min-height: 40px;  padding: 10px 20px;  font-size: 12.2px;  line-height: 1.35; }  .nav-footer {  margin-top: 16px;  padding-top: 10px;  gap: 12px; }  .nav-btn {  min-width: 110px;  padding: 8px 18px;  font-size: 13px; }  .card-bottom-tags {  margin-top: 12px;  padding-top: 8px; }  .size-grid {  grid-template-columns: repeat(2, 1fr);  gap: 8px; }  .setup-section {  margin-bottom: 18px; }  .end-actions {  flex-wrap: wrap; }  .end-actions .nav-btn {  flex: 1;  min-width: 95px; } }</style>
+        <link href="style_version_1_0.css" rel="stylesheet" type="text/css">
+    </head>
+    <body data-theme="dark">
+        <!-- Organic Angled Dot-Matrix Canvas -->
+        <canvas id="dotMatrixCanvas"></canvas>
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="brand" onclick="abortSession()">StudyBank</div>
+            <div class="topbar-right">
+                <button id="exitSessionBtn" class="pill pill-sm exit-session-btn hidden" onclick="abortSession()">Exit Session</button>
+                <button id="finishInfiniteBtn" class="pill pill-sm exit-session-btn hidden" onclick="finishSession()">Finish & Save</button>
+                <button class="pill pill-sm" id="themeToggleBtn" onclick="toggleTheme()"></button>
             </div>
-            <div id="questionTypeList" class="pill-group"></div>
-          </div>
-
-          <div id="flashcardStyleSection" class="hidden">
-            <div class="setup-header" style="margin-top: 10px;">
-              <span class="setup-label">Flashcard Style</span>
-            </div>
-            <div class="pill-group">
-              <button id="fcStyleMixedBtn" class="pill active" onclick="setFlashcardStyle('mixed')">2-Sided Practice (Clipped & Blanks)</button>
-              <button id="fcStyleSimpleBtn" class="pill" onclick="setFlashcardStyle('simple')">Simple Flip</button>
-            </div>
-          </div>
+        </header>
+        <div class="workspace">
+            <!-- Compact Single-Line Left Context Sidebar -->
+            <aside id="contextSidebar" class="context-sidebar hidden"></aside>
+            <!-- Main Centered Stage -->
+            <main class="stage">
+                <!-- SCREEN 1: SETUP FLOW -->
+                <section id="screenSetup" class="card">
+                    <div class="setup-section">
+                        <div class="setup-header">
+                            <span class="setup-label">Major</span>
+                        </div>
+                        <div id="majorList" class="pill-group"></div>
+                    </div>
+                    <div class="setup-section">
+                        <div class="setup-header">
+                            <span class="setup-label">Course</span>
+                        </div>
+                        <div id="courseList" class="pill-group"></div>
+                    </div>
+                    <div class="setup-section">
+                        <div class="setup-header">
+                            <span class="setup-label">Modules</span>
+                            <button class="pill pill-sm" onclick="toggleAllModules()">Select All</button>
+                        </div>
+                        <div id="moduleList" class="pill-group"></div>
+                    </div>
+                    <div class="setup-section">
+                        <div class="setup-header">
+                            <span class="setup-label">Practice Mode</span>
+                        </div>
+                        <div class="pill-group" style="margin-bottom: 10px;">
+                            <button id="modeQuestionsBtn" class="pill active" onclick="setPracticeMode('question')">Questions</button>
+                            <button id="modeFlashcardsBtn" class="pill" onclick="setPracticeMode('content_note')">Content Flashcards</button>
+                        </div>
+                        <div id="questionTypeSection">
+                            <div class="setup-header" style="margin-top: 10px;">
+                                <span class="setup-label">Question Types</span>
+                                <button class="pill pill-sm" onclick="toggleAllQuestionTypes()">Select All</button>
+                            </div>
+                            <div id="questionTypeList" class="pill-group" style="justify-content: center;"></div>
+                        </div>
+                        <div id="flashcardStyleSection" class="hidden">
+                            <div class="setup-header" style="margin-top: 10px;">
+                                <span class="setup-label">Flashcard Style</span>
+                            </div>
+                            <div class="pill-group">
+                                <button id="fcStyleMixedBtn" class="pill active" onclick="setFlashcardStyle('mixed')">2-Sided Practice (Clipped & Blanks)</button>
+                                <button id="fcStyleSimpleBtn" class="pill" onclick="setFlashcardStyle('simple')">Simple Flip</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="setup-section">
+                        <div class="setup-header">
+                            <span class="setup-label">Session Size</span>
+                        </div>
+                        <div class="size-grid">
+                            <button class="pill" data-size="13" onclick="setSessionSize(13)">Quick (13)</button>
+                            <button class="pill active" data-size="28" onclick="setSessionSize(28)">Medium (28)</button>
+                            <button class="pill" data-size="44" onclick="setSessionSize(44)">Deep (44)</button>
+                            <button class="pill" data-size="infinite" onclick="setSessionSize('infinite')">Infinite</button>
+                        </div>
+                    </div>
+                    <button class="pill active start-btn" onclick="startNewSession()">Start Practice Session</button>
+                </section>
+                <!-- SCREEN 2A & 2B: ACTIVE PRACTICE CARD -->
+                <section id="screenPractice" class="card hidden" style="border-radius: 3%;">
+                    <div class="card-top-meta">
+                        <span class="qtype-label" id="questionTypeIndicator">Single Choice</span>
+                        <span class="progress-counter" id="progressCounter">1 / 28</span>
+                        <div class="meta-right">
+                            <span class="stars" id="cardDifficultyStars"></span>
+                        </div>
+                    </div>
+                    <!-- Question Mode View -->
+                    <div id="questionView">
+                        <div class="prompt-body" id="questionPrompt"></div>
+                        <div class="options-stack" id="optionsStack"></div>
+                        <div class="verify-row hidden" id="verifyMultiRow">
+                            <button class="pill active pill-sm" onclick="verifyMultipleChoice()">Verify Answer</button>
+                        </div>
+                        <!-- Non-Option Question Flip Zone -->
+                        <div id="openEndedZone" class="hidden">
+                            <div class="flashcard-surface" onclick="triggerCardFlip('question')">
+                                <div id="openEndedFrontText" class="flip-hint">
+                                    Tap card (or press Space) to flip & reveal answer
+</div>
+                                <div id="openEndedBackContent" class="hidden">
+                                    <div id="openEndedAnswerText" class="flashcard-text" style="color: var(--correct-border);"></div>
+                                </div>
+                            </div>
+                            <div id="selfGradeButtons" class="self-grade-row hidden">
+                                <button class="pill pill-sm" style="border-color: var(--wrong-border);" onclick="gradeNonOption('wrong')">Wrong</button>
+                                <button class="pill pill-sm" style="border-color: var(--correct-border);" onclick="gradeNonOption('right')">Right</button>
+                            </div>
+                        </div>
+                        <div style="display:flex; justify-content:center; margin-top: 6px;">
+                            <button id="toggleExpBtn" class="pill pill-sm hidden" onclick="toggleExplanation()">Explanation</button>
+                        </div>
+                        <div id="explanationBox" class="explanation-box hidden"></div>
+                    </div>
+                    <!-- Flashcard Mode View (Screen 2A) -->
+                    <div id="flashcardView" class="hidden">
+                        <div class="flashcard-surface" onclick="triggerCardFlip('flashcard')">
+                            <div class="flashcard-text" id="flashcardBody"></div>
+                            <div class="flip-hint" id="flashcardFlipHint">Tap anywhere on card to flip</div>
+                        </div>
+                        <div id="flashcardGradeRow" class="self-grade-row hidden">
+                            <button class="pill pill-sm" style="border-color: var(--wrong-border);" onclick="gradeNonOption('wrong')">Review Again</button>
+                            <button class="pill pill-sm" style="border-color: var(--correct-border);" onclick="gradeNonOption('right')">Got It</button>
+                        </div>
+                    </div>
+                    <!-- Closer, Uniform Borderless Navigation Buttons -->
+                    <div class="nav-footer">
+                        <button class="nav-btn" onclick="prevCard()">Back</button>
+                        <button class="nav-btn primary" onclick="nextCard()">Next</button>
+                    </div>
+                    <!-- Tiny Related Concept Tag Bubbles at the Bottom of the Card -->
+                    <div class="card-bottom-tags" id="cardTagBubbles"></div>
+                </section>
+                <!-- SCREEN 3: RESULTS-FIRST END OF SESSION -->
+                <section id="screenResults" class="card hidden">
+                    <div class="results-hero" id="resultsAccuracyText">0% Session Accuracy</div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="resultsProgressBar" style="width: 0%;"></div>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-box">
+                            <span class="metric-val" id="resCorrectCount">0</span>
+                            <span class="metric-lbl">Correct</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-val" id="resWrongCount">0</span>
+                            <span class="metric-lbl">To Review</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-val" id="resTotalCount">0</span>
+                            <span class="metric-lbl">Total</span>
+                        </div>
+                    </div>
+                    <div class="setup-label" style="margin-bottom: 10px;">Breakdown by Question Type</div>
+                    <div class="breakdown-list" id="resultsBreakdownList"></div>
+                    <div class="end-actions">
+                        <button class="nav-btn" onclick="repeatSameSession()">Repeat Same</button>
+                        <button class="nav-btn" onclick="retakeMixSession()">Retake Mix</button>
+                        <button class="nav-btn primary" onclick="exitToSetup()">Exit Setup</button>
+                    </div>
+                </section>
+            </main>
         </div>
-
-        <div class="setup-section">
-          <div class="setup-header">
-            <span class="setup-label">Session Size</span>
-          </div>
-          <div class="size-grid">
-            <button class="pill" data-size="13" onclick="setSessionSize(13)">Quick (13)</button>
-            <button class="pill active" data-size="28" onclick="setSessionSize(28)">Medium (28)</button>
-            <button class="pill" data-size="44" onclick="setSessionSize(44)">Deep (44)</button>
-            <button class="pill" data-size="infinite" onclick="setSessionSize('infinite')">Infinite</button>
-          </div>
-        </div>
-
-        <button class="pill active start-btn" onclick="startNewSession()">Start Practice Session</button>
-      </section>
-
-      <!-- SCREEN 2A & 2B: ACTIVE PRACTICE CARD -->
-      <section id="screenPractice" class="card hidden">
-        <div class="card-top-meta">
-          <span class="qtype-label" id="questionTypeIndicator">Single Choice</span>
-          <span class="progress-counter" id="progressCounter">1 / 28</span>
-          <div class="meta-right">
-            <span class="stars" id="cardDifficultyStars"></span>
-          </div>
-        </div>
-
-        <!-- Question Mode View -->
-        <div id="questionView">
-          <div class="prompt-body" id="questionPrompt"></div>
-          <div class="options-stack" id="optionsStack"></div>
-
-          <div class="verify-row hidden" id="verifyMultiRow">
-            <button class="pill active pill-sm" onclick="verifyMultipleChoice()">Verify Answer</button>
-          </div>
-
-          <!-- Non-Option Question Flip Zone -->
-          <div id="openEndedZone" class="hidden">
-            <div class="flashcard-surface" onclick="triggerCardFlip('question')">
-              <div id="openEndedFrontText" class="flip-hint">
-                Tap card (or press Space) to flip & reveal answer
-              </div>
-              <div id="openEndedBackContent" class="hidden">
-                <div id="openEndedAnswerText" class="flashcard-text" style="color: var(--correct-border);"></div>
-              </div>
-            </div>
-            <div id="selfGradeButtons" class="self-grade-row hidden">
-              <button class="pill pill-sm" style="border-color: var(--wrong-border);" onclick="gradeNonOption('wrong')">Wrong</button>
-              <button class="pill pill-sm" style="border-color: var(--correct-border);" onclick="gradeNonOption('right')">Right</button>
-            </div>
-          </div>
-
-          <div style="display:flex; justify-content:center; margin-top: 6px;">
-            <button id="toggleExpBtn" class="pill pill-sm hidden" onclick="toggleExplanation()">Explanation</button>
-          </div>
-          <div id="explanationBox" class="explanation-box hidden"></div>
-        </div>
-
-        <!-- Flashcard Mode View (Screen 2A) -->
-        <div id="flashcardView" class="hidden">
-          <div class="flashcard-surface" onclick="triggerCardFlip('flashcard')">
-            <div class="flashcard-text" id="flashcardBody"></div>
-            <div class="flip-hint" id="flashcardFlipHint">Tap anywhere on card to flip</div>
-          </div>
-          <div id="flashcardGradeRow" class="self-grade-row hidden">
-            <button class="pill pill-sm" style="border-color: var(--wrong-border);" onclick="gradeNonOption('wrong')">Review Again</button>
-            <button class="pill pill-sm" style="border-color: var(--correct-border);" onclick="gradeNonOption('right')">Got It</button>
-          </div>
-        </div>
-
-        <!-- Closer, Uniform Borderless Navigation Buttons -->
-        <div class="nav-footer">
-          <button class="nav-btn" onclick="prevCard()">Back</button>
-          <button class="nav-btn primary" onclick="nextCard()">Next</button>
-        </div>
-
-        <!-- Tiny Related Concept Tag Bubbles at the Bottom of the Card -->
-        <div class="card-bottom-tags" id="cardTagBubbles"></div>
-      </section>
-
-      <!-- SCREEN 3: RESULTS-FIRST END OF SESSION -->
-      <section id="screenResults" class="card hidden">
-        <div class="results-hero" id="resultsAccuracyText">0% Session Accuracy</div>
-        <div class="progress-track">
-          <div class="progress-fill" id="resultsProgressBar" style="width: 0%;"></div>
-        </div>
-
-        <div class="metrics-grid">
-          <div class="metric-box">
-            <span class="metric-val" id="resCorrectCount">0</span>
-            <span class="metric-lbl">Correct</span>
-          </div>
-          <div class="metric-box">
-            <span class="metric-val" id="resWrongCount">0</span>
-            <span class="metric-lbl">To Review</span>
-          </div>
-          <div class="metric-box">
-            <span class="metric-val" id="resTotalCount">0</span>
-            <span class="metric-lbl">Total</span>
-          </div>
-        </div>
-
-        <div class="setup-label" style="margin-bottom: 10px;">Breakdown by Question Type</div>
-        <div class="breakdown-list" id="resultsBreakdownList"></div>
-
-        <div class="end-actions">
-          <button class="nav-btn" onclick="repeatSameSession()">Repeat Same</button>
-          <button class="nav-btn" onclick="retakeMixSession()">Retake Mix</button>
-          <button class="nav-btn primary" onclick="exitToSetup()">Exit Setup</button>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <script>
+        <script>
+    const API_BASE = window.location.port === "8000" ? "" : "http://127.0.0.1:8000";
     const QUESTION_TYPE_LABELS = {
       true_false: "True / False",
       single_choice: "Single Choice",
@@ -1133,7 +377,7 @@
 
     async function loadCatalog() {
       try {
-        const res = await fetch("/api/catalog");
+        const res = await fetch(`${API_BASE}"/api/catalog`);
         if (!res.ok) throw new Error("API offline");
         catalogData = await res.json();
         localStorage.setItem("studybank_offline_catalog", JSON.stringify(catalogData));
@@ -1314,7 +558,7 @@
 
       let rawItems = [];
       try {
-        const res = await fetch("/api/session", {
+        const res = await fetch(`${API_BASE}/api/session`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
@@ -1713,7 +957,7 @@
       const pending = JSON.parse(localStorage.getItem("studybank_pending_telemetry") || "[]");
       if (!pending.length) return;
       try {
-        const res = await fetch("/api/telemetry/batch", {
+        const res = await fetch(`${API_BASE}"/api/telemetry/batch`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ attempts: pending })
@@ -1770,5 +1014,5 @@
     initOrganicDotMatrix();
     loadCatalog();
   </script>
-</body>
+    </body>
 </html>
