@@ -37,6 +37,7 @@ class SessionRequest(BaseModel):
     major: str
     subject: str
     modules: list[str] = Field(default_factory=list)
+    topics: list[str] = Field(default_factory=list)
     item_type: str = "question"  # "question" or "content_note"
     question_types: list[str] = Field(default_factory=list)
     size: int | str = 28  # 13, 28, 44, or "infinite"
@@ -58,14 +59,27 @@ def _parse_item_row(row: Any, tags_by_item: dict[str, list[str]]) -> dict[str, A
     # Extract individual unordered leaf/branch tag labels without full path arrows
     bubble_set: set[str] = set()
     modules: set[str] = set()
+    topics_by_module: dict[str, set[str]] = {}
     for path in full_tags:
         parts = [p.strip() for p in path.split(">") if p.strip()]
         if parts:
-            modules.add(parts[0])
+            mod = parts[0]
+            modules.add(mod)
+            if len(parts) >= 2:
+                topics_by_module.setdefault(mod, set()).add(f"{mod} > {parts[1]}")
             for p in parts[1:]:
                 bubble_set.add(p)
             if len(parts) == 1:
                 bubble_set.add(parts[0])
+
+    # Fallback in case a module has no level-1 child topic, use the module itself
+    topics: set[str] = set()
+    for mod in modules:
+        mod_topics = topics_by_module.get(mod)
+        if mod_topics:
+            topics.update(mod_topics)
+        else:
+            topics.add(mod)
 
     bubbles = list(bubble_set)
     random.shuffle(bubbles)
@@ -87,6 +101,7 @@ def _parse_item_row(row: Any, tags_by_item: dict[str, list[str]]) -> dict[str, A
         "explanation": row["explanation"],
         "times_seen": row["times_seen"],
         "modules": sorted(modules),
+        "topics": sorted(topics),
         "tag_bubbles": bubbles[:4],
     }
 
@@ -139,7 +154,14 @@ def get_catalog() -> dict[str, Any]:
 
             for mod in item["modules"]:
                 mod_info = c_entry["modules"].setdefault(
-                    mod, {"name": mod, "questions": 0, "flashcards": 0, "total": 0}
+                    mod,
+                    {
+                        "name": mod,
+                        "questions": 0,
+                        "flashcards": 0,
+                        "total": 0,
+                        "topics": {},
+                    },
                 )
                 mod_info["total"] += 1
                 if item["item_type"] == "question":
@@ -147,11 +169,38 @@ def get_catalog() -> dict[str, Any]:
                 else:
                     mod_info["flashcards"] += 1
 
+        for topic_path in item["topics"]:
+            parts = [p.strip() for p in topic_path.split(">")]
+            mod = parts[0]
+            topic_name = parts[1] if len(parts) >= 2 else parts[0]
+            mod_info = c_entry["modules"][mod]
+            t_info = mod_info["topics"].setdefault(
+                topic_path,
+                {
+                    "name": topic_name,
+                    "full_path": topic_path,
+                    "questions": 0,
+                    "flashcards": 0,
+                    "total": 0,
+                },
+            )
+            t_info["total"] += 1
+            if item["item_type"] == "question":
+                t_info["questions"] += 1
+            else:
+                t_info["flashcards"] += 1
+
         catalog_list = []
         for major_name, m_data in majors_map.items():
             courses_list = []
             for subj_name, c_data in m_data["courses"].items():
-                c_data["modules"] = list(c_data["modules"].values())
+                modules_list = []
+                for m_obj in c_data["modules"].values():
+                    m_obj["topics"] = sorted(
+                        m_obj["topics"].values(), key=lambda t: t["full_path"]
+                    )
+                    modules_list.append(m_obj)
+                c_data["modules"] = sorted(modules_list, key=lambda m: m["name"])
                 courses_list.append(c_data)
             catalog_list.append({"major": major_name, "courses": courses_list})
 
@@ -172,8 +221,10 @@ def build_session(req: SessionRequest) -> dict[str, Any]:
             and it["subject"] == req.subject
             and it["item_type"] == req.item_type
         ]
-
-        if req.modules:
+        if req.topics:
+            topic_set = set(req.topics)
+            pool = [it for it in pool if topic_set.intersection(it["topics"])]
+        elif req.modules:
             mod_set = set(req.modules)
             pool = [it for it in pool if mod_set.intersection(it["modules"])]
 
