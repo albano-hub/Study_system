@@ -262,4 +262,4 @@ def serve_index() -> FileResponse:
     )
 
 
-app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+app.mount("/", StaticFiles(directory=str(STATIC_DIR), html=True), name="static")
