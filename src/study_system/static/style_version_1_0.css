@@ -810,62 +810,150 @@ body {
     position: relative;
 }
 
-/* --- Sliding Topic Filter Panel --- */
+/* --- Sliding Topic Filter Panel (GPU Transform + Optical Centering) --- */
 .stage {
-  transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: visible;
 }
 
-.stage:has(#screenSetup.has-topics:not(.hidden)) {
-  max-width: 1060px;
-}
-
-.setup-layout:not(.hidden) {
+.setup-layout {
+  --topic-shift: 350px;   /* How far left the main panel glides */
+  --divider-gap: 10px;    /* Space between main panel, divider, and topics */
+  --topic-width: 350px;   /* Width of the transparent topics panel */
+  position: relative;
+  width: 100%;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  width: 100%;
+  align-items: stretch;
+}
+
+.setup-layout.hidden {
+  display: none;
 }
 
 .setup-main {
-  flex: 0 1 680px;
-  min-width: 0;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 100%;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
-.topic-panel {
-  max-width: 0;
-  opacity: 0;
-  margin-left: 0;
-  overflow: hidden;
+.setup-layout.has-topics .setup-main {
+  transform: translate3d(calc(var(--topic-shift) * -1), 0, 0);
+}
+
+/* --- 3.3 Tapered & Faded Vertical Divider (Fixed at Final Position) --- */
+.setup-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% - var(--topic-shift) + var(--divider-gap));
+  width: 4px;
   pointer-events: none;
-  transform: translateX(24px);
+  opacity: 1;
+  transform: scaleY(0.86);
+  transform-origin: center;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.38) 18%,
+    rgba(255, 255, 255, 0.38) 82%,
+    transparent 100%
+  );
+  clip-path: polygon(50% 0%, 100% 16%, 100% 84%, 50% 100%, 0% 84%, 0% 16%);
   transition:
-    max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.35s ease,
-    margin-left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.28s ease-in-out,
+    transform 0.32s ease-in-out;
+  will-change: opacity, transform;
 }
 
-.setup-layout.has-topics .topic-panel {
-  max-width: 320px;
+[data-theme="light"] .setup-divider {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(24, 24, 27, 0.28) 18%,
+    rgba(24, 24, 27, 0.28) 82%,
+    transparent 100%
+  );
+}
+
+.setup-layout.has-topics .setup-divider {
   opacity: 1;
-  margin-left: 22px;
+  transform: scaleY(1);
+  transition:
+    opacity 0.44s cubic-bezier(0.25, 0.8, 0.25, 1) 0.14s,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+/* --- 3.1 Transparent Glass Topics Panel & 3.5 Enter/Exit Animations --- */
+.topic-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% - var(--topic-shift) + (var(--divider-gap) * 2) + 2px);
+  width: var(--topic-width);
+  opacity: 5;
+  pointer-events: none;
+  will-change: transform, opacity, clip-path;
+}
+
+.topic-panel.is-open {
+  opacity: 1;
   pointer-events: auto;
-  transform: translateX(0);
+  transform: translate3d(0, 0, 0);
+  clip-path: inset(0 0 0% 0);
+}
+
+.topic-panel.is-entering {
+  animation: topicPanelRevealDown 0.48s cubic-bezier(0.25, 0.8, 0.25, 1) 0.14s both;
+}
+
+.topic-panel.is-exiting {
+  pointer-events: none;
+  animation: topicPanelPushRightOut 0.34s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes topicPanelRevealDown {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+@keyframes topicPanelPushRightOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(52px, 0, 0);
+  }
 }
 
 .topic-panel-inner {
-  width: 300px;
-  max-height: 72vh;
-  overflow-y: auto;
-  padding: 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .topic-panel-header {
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+  padding: 0 6px;
 }
 
 .topic-count-badge {
@@ -873,69 +961,192 @@ body {
   opacity: 0.65;
 }
 
+/* --- 3.4 Cyclic Scroll Viewport with Soft Blurred Top & Bottom Edges --- */
+.topic-scroll-shell {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.topic-list {
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 4px 2px;
+}
+
+.topic-list::-webkit-scrollbar {
+  display: none;
+}
+
+.topic-scroll-shell.is-scrollable .topic-list {
+  padding: 20px 2px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+}
+
+.topic-edge-blur {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 28px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  transition: opacity 0.2s ease;
+}
+
+.topic-scroll-shell.is-scrollable .topic-edge-blur {
+  opacity: 1;
+}
+
+.topic-edge-blur.top {
+  top: 0;
+  mask-image: linear-gradient(to bottom, black 25%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 25%, transparent 100%);
+}
+
+.topic-edge-blur.bottom {
+  bottom: 0;
+  mask-image: linear-gradient(to top, black 25%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 25%, transparent 100%);
+}
+
+.topic-cycle-chunk {
+  padding-bottom: 12px;
+}
+
 .topic-module-heading {
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   opacity: 0.55;
-  margin: 14px 0 4px;
+  margin: 14px 6px 4px;
 }
 
-.topic-module-heading:first-child {
-  margin-top: 0;
+.topic-cycle-chunk .topic-module-heading:first-child {
+  margin-top: 2px;
 }
 
 .topic-item {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 10px;
+  padding: 7px 8px;
   border-radius: 10px;
   cursor: pointer;
-  font-size: 0.9rem;
-  transition: background-color 0.15s ease;
+  font-size: 0.88rem;
+  line-height: 1.3;
+  transition: background-color 0.16s ease;
 }
 
 .topic-item:hover {
-  background: var(--bg-pill-idle);
+  background: rgba(255, 255, 255, 0.05);
 }
 
+[data-theme="light"] .topic-item:hover {
+  background: rgba(24, 24, 27, 0.05);
+}
+
+/* --- 3.2 Circular Checkboxes (White Border -> Right-Answer Green Fill) --- */
 .topic-item input[type="checkbox"] {
-  accent-color: var(--correct-border, #22c55e);
-  width: 16px;
-  height: 16px;
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  background-color: transparent;
   cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="light"] .topic-item input[type="checkbox"] {
+  border-color: rgba(24, 24, 27, 0.45);
+}
+
+.topic-item input[type="checkbox"]:checked {
+  background-color: var(--correct-border, #22c55e);
+  border-color: var(--correct-border, #22c55e);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.35);
+  transform: scale(1.06);
 }
 
 .topic-empty {
   font-size: 0.85rem;
   opacity: 0.6;
-  padding: 8px 0;
+  padding: 8px 6px;
 }
 
 .topic-guard-hint {
+  flex-shrink: 0;
   min-height: 18px;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--wrong-border, #ef4444);
-  margin: 10px 0 0;
+  margin: 8px 6px 0;
 }
 
-@media (max-width: 900px) {
-  .setup-layout:not(.hidden) {
+/* --- Responsive Fallback for Mobile / Narrow Viewports --- */
+@media (max-width: 1020px) {
+  .setup-layout {
     flex-direction: column;
     align-items: stretch;
   }
-  .setup-main {
-    flex: 1 1 auto;
+  .setup-layout.has-topics .setup-main {
+    transform: none;
   }
-  .setup-layout.has-topics .topic-panel {
-    max-width: 100%;
-    margin-left: 0;
-    margin-top: 16px;
+  .setup-divider {
+    position: static;
+    width: 100%;
+    height: 2px;
+    margin: 14px 0;
+    transform: scaleX(0.85);
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(255, 255, 255, 0.35) 18%,
+      rgba(255, 255, 255, 0.35) 82%,
+      transparent 100%
+    );
+    clip-path: polygon(0% 50%, 16% 0%, 84% 0%, 100% 50%, 84% 100%, 16% 100%);
+  }
+  .setup-layout.has-topics .setup-divider {
+    transform: scaleX(1);
+  }
+  .topic-panel {
+    position: static;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+  }
+  .topic-panel.is-open {
+    max-height: 340px;
   }
   .topic-panel-inner {
-    width: 100%;
-    max-height: 320px;
+    height: auto;
+    max-height: 340px;
   }
 }
