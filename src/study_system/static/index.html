@@ -212,16 +212,23 @@
               Start Practice Session
             </button>
           </div>
-          <!-- Sliding Right Topic Panel -->
+          <!-- Tapered & Faded Vertical Divider -->
+          <div id="setupDivider" class="setup-divider" aria-hidden="true"></div>
+
+          <!-- Transparent Blurred Right Topic Panel -->
           <aside id="topicPanel" class="topic-panel" aria-label="Topic filter">
-            <div class="card topic-panel-inner">
+            <div class="topic-panel-inner">
               <div class="topic-panel-header">
                 <span class="setup-label">Topics</span>
                 <span id="topicCountBadge" class="topic-count-badge"
                   >0 / 0</span
                 >
               </div>
-              <div id="topicList" class="topic-list"></div>
+              <div id="topicScrollShell" class="topic-scroll-shell">
+                <div class="topic-edge-blur top" aria-hidden="true"></div>
+                <div id="topicList" class="topic-list"></div>
+                <div class="topic-edge-blur bottom" aria-hidden="true"></div>
+              </div>
               <p
                 id="topicGuardHint"
                 class="topic-guard-hint"
@@ -645,33 +652,39 @@
         state.major = firstMajor.major;
         state.selectedModules.clear();
         // Auto-select only if there is 1 course; otherwise wait for user click to slide panel in
-        state.subject = firstMajor.courses.length === 1 ? firstMajor.courses[0].subject : "";
+        state.subject =
+          firstMajor.courses.length === 1 ? firstMajor.courses[0].subject : "";
         syncTopicsToVisible(true);
       }
 
       function getCurrentCourseObj() {
-        const m = catalogData.majors.find(x => x.major === state.major);
+        const m = catalogData.majors.find((x) => x.major === state.major);
         if (!m || !state.subject) return null;
-        return m.courses.find(c => c.subject === state.subject) || null;
+        return m.courses.find((c) => c.subject === state.subject) || null;
       }
+
+      let isTopicPanelOpen = false;
+      let topicExitTimer = null;
 
       function getVisibleTopicGroups(cObj) {
         if (!cObj) return [];
-        const mods = state.selectedModules.size === 0
-          ? cObj.modules
-          : cObj.modules.filter(m => state.selectedModules.has(m.name));
+        const mods =
+          state.selectedModules.size === 0
+            ? cObj.modules
+            : cObj.modules.filter((m) => state.selectedModules.has(m.name));
 
         return mods
-          .map(mod => {
+          .map((mod) => {
             const topics = (mod.topics || [])
-              .map(t => ({
+              .map((t) => ({
                 ...t,
-                activeCount: state.itemType === "question" ? t.questions : t.flashcards
+                activeCount:
+                  state.itemType === "question" ? t.questions : t.flashcards,
               }))
-              .filter(t => t.activeCount > 0);
+              .filter((t) => t.activeCount > 0);
             return { moduleName: mod.name, topics };
           })
-          .filter(group => group.topics.length > 0);
+          .filter((group) => group.topics.length > 0);
       }
 
       function syncTopicsToVisible(resetToAll = true) {
@@ -680,14 +693,15 @@
           state.selectedTopics.clear();
           return;
         }
-        const visiblePaths = getVisibleTopicGroups(cObj)
-          .flatMap(g => g.topics.map(t => t.full_path));
+        const visiblePaths = getVisibleTopicGroups(cObj).flatMap((g) =>
+          g.topics.map((t) => t.full_path),
+        );
 
         if (resetToAll) {
           state.selectedTopics = new Set(visiblePaths);
         } else {
           state.selectedTopics = new Set(
-            [...state.selectedTopics].filter(p => visiblePaths.includes(p))
+            [...state.selectedTopics].filter((p) => visiblePaths.includes(p)),
           );
           if (state.selectedTopics.size === 0 && visiblePaths.length > 0) {
             state.selectedTopics = new Set(visiblePaths);
@@ -695,48 +709,26 @@
         }
       }
 
-      function renderTopicsPanel(cObj) {
-        const layout = document.getElementById("screenSetup");
-        const list = document.getElementById("topicList");
-        const badge = document.getElementById("topicCountBadge");
-        const hint = document.getElementById("topicGuardHint");
-
-        if (!cObj) {
-          layout.classList.remove("has-topics");
-          list.innerHTML = "";
-          badge.textContent = "0 / 0";
-          hint.textContent = "";
-          return;
-        }
-
-        const groups = getVisibleTopicGroups(cObj);
-        const totalVisible = groups.reduce((acc, g) => acc + g.topics.length, 0);
-
-        list.innerHTML = "";
-        hint.textContent = "";
-
-        if (totalVisible === 0) {
-          list.innerHTML = `<div class="topic-empty">No items for this practice mode.</div>`;
-          badge.textContent = "0 / 0";
-          layout.classList.add("has-topics");
-          return;
-        }
-
+      function buildTopicChunk(groups, totalVisible, list, badge, hint) {
+        const chunk = document.createElement("div");
+        chunk.className = "topic-cycle-chunk";
         const showModuleHeaders = groups.length > 1;
-        groups.forEach(group => {
+
+        groups.forEach((group) => {
           if (showModuleHeaders) {
             const header = document.createElement("div");
             header.className = "topic-module-heading";
             header.textContent = group.moduleName;
-            list.appendChild(header);
+            chunk.appendChild(header);
           }
 
-          group.topics.forEach(topic => {
+          group.topics.forEach((topic) => {
             const label = document.createElement("label");
             label.className = "topic-item";
 
             const cb = document.createElement("input");
             cb.type = "checkbox";
+            cb.dataset.topicPath = topic.full_path;
             cb.checked = state.selectedTopics.has(topic.full_path);
 
             cb.addEventListener("change", () => {
@@ -751,6 +743,12 @@
               } else {
                 state.selectedTopics.delete(topic.full_path);
               }
+              // Keep cyclic clones synchronized
+              list.querySelectorAll('input[type="checkbox"]').forEach((el) => {
+                if (el.dataset.topicPath === topic.full_path) {
+                  el.checked = cb.checked;
+                }
+              });
               badge.textContent = `${state.selectedTopics.size} / ${totalVisible}`;
             });
 
@@ -759,18 +757,142 @@
 
             label.appendChild(cb);
             label.appendChild(text);
-            list.appendChild(label);
+            chunk.appendChild(label);
           });
         });
 
+        return chunk;
+      }
+
+      function populateTopicList(cObj) {
+        const shell = document.getElementById("topicScrollShell");
+        const list = document.getElementById("topicList");
+        const badge = document.getElementById("topicCountBadge");
+        const hint = document.getElementById("topicGuardHint");
+
+        const groups = getVisibleTopicGroups(cObj);
+        const totalVisible = groups.reduce(
+          (acc, g) => acc + g.topics.length,
+          0,
+        );
+
+        list.onscroll = null;
+        list.innerHTML = "";
+        list.scrollTop = 0;
+        shell.classList.remove("is-scrollable");
+        hint.textContent = "";
+
+        if (totalVisible === 0) {
+          list.innerHTML = `<div class="topic-empty">No items for this practice mode.</div>`;
+          badge.textContent = "0 / 0";
+          return;
+        }
+
+        const mainChunk = buildTopicChunk(
+          groups,
+          totalVisible,
+          list,
+          badge,
+          hint,
+        );
+        list.appendChild(mainChunk);
         badge.textContent = `${state.selectedTopics.size} / ${totalVisible}`;
+
+        // Measure after layout; activate cyclic loop + edge blur only if topics overflow
+        requestAnimationFrame(() => {
+          const cycleHeight = mainChunk.offsetHeight;
+          const viewHeight = list.clientHeight;
+          if (viewHeight > 0 && cycleHeight > viewHeight + 4) {
+            shell.classList.add("is-scrollable");
+            const topClone = buildTopicChunk(
+              groups,
+              totalVisible,
+              list,
+              badge,
+              hint,
+            );
+            const bottomClone = buildTopicChunk(
+              groups,
+              totalVisible,
+              list,
+              badge,
+              hint,
+            );
+            list.insertBefore(topClone, mainChunk);
+            list.appendChild(bottomClone);
+
+            // Start at the top of the middle chunk so both upward & downward scrolling loop
+            list.scrollTop = cycleHeight;
+
+            let isWrapping = false;
+            list.onscroll = () => {
+              if (isWrapping) return;
+              if (list.scrollTop <= 2) {
+                isWrapping = true;
+                list.scrollTop += cycleHeight;
+                requestAnimationFrame(() => {
+                  isWrapping = false;
+                });
+              } else if (list.scrollTop >= cycleHeight * 2 - 2) {
+                isWrapping = true;
+                list.scrollTop -= cycleHeight;
+                requestAnimationFrame(() => {
+                  isWrapping = false;
+                });
+              }
+            };
+          }
+        });
+      }
+
+      function renderTopicsPanel(cObj) {
+        const layout = document.getElementById("screenSetup");
+        const panel = document.getElementById("topicPanel");
+        const list = document.getElementById("topicList");
+        const badge = document.getElementById("topicCountBadge");
+        const hint = document.getElementById("topicGuardHint");
+
+        if (!cObj) {
+          if (!isTopicPanelOpen) {
+            layout.classList.remove("has-topics");
+            panel.classList.remove("is-open", "is-entering", "is-exiting");
+            return;
+          }
+          isTopicPanelOpen = false;
+          layout.classList.remove("has-topics");
+          panel.classList.remove("is-open", "is-entering");
+          panel.classList.add("is-exiting");
+          clearTimeout(topicExitTimer);
+          topicExitTimer = setTimeout(() => {
+            panel.classList.remove("is-exiting");
+            list.innerHTML = "";
+            badge.textContent = "0 / 0";
+            hint.textContent = "";
+          }, 350);
+          return;
+        }
+
+        clearTimeout(topicExitTimer);
+        populateTopicList(cObj);
+
+        // Already open -> snap the list only, no slide/reveal replay
+        if (isTopicPanelOpen) return;
+
+        isTopicPanelOpen = true;
+        panel.classList.remove("is-exiting");
         layout.classList.add("has-topics");
+        panel.classList.add("is-open", "is-entering");
+        panel.addEventListener(
+          "animationend",
+          () => panel.classList.remove("is-entering"),
+          { once: true },
+        );
       }
 
       function renderSetupScreen() {
         const majorEl = document.getElementById("majorList");
         majorEl.innerHTML = "";
-        catalogData.majors.forEach(m => {
+        catalogData.majors.forEach((m) => {
           const btn = document.createElement("button");
           btn.className = `pill ${m.major === state.major ? "active" : ""}`;
           btn.textContent = m.major;
@@ -786,14 +908,14 @@
 
         const courseEl = document.getElementById("courseList");
         courseEl.innerHTML = "";
-        const mObj = catalogData.majors.find(x => x.major === state.major);
+        const mObj = catalogData.majors.find((x) => x.major === state.major);
         if (mObj) {
-          mObj.courses.forEach(c => {
+          mObj.courses.forEach((c) => {
             const btn = document.createElement("button");
             btn.className = `pill ${c.subject === state.subject ? "active" : ""}`;
             btn.textContent = `${c.subject} (${c.total_items})`;
             btn.onclick = () => {
-              state.subject = c.subject;
+              state.subject = state.subject === c.subject ? "" : c.subject;
               state.selectedModules.clear();
               syncTopicsToVisible(true);
               renderSetupScreen();
@@ -806,11 +928,12 @@
         modEl.innerHTML = "";
         const cObj = getCurrentCourseObj();
         if (cObj) {
-          cObj.modules.forEach(mod => {
+          cObj.modules.forEach((mod) => {
             const btn = document.createElement("button");
             const isSel = state.selectedModules.has(mod.name);
             btn.className = `pill ${isSel ? "active" : ""}`;
-            const count = state.itemType === "question" ? mod.questions : mod.flashcards;
+            const count =
+              state.itemType === "question" ? mod.questions : mod.flashcards;
             btn.textContent = `${mod.name} (${count})`;
             btn.onclick = () => {
               if (state.selectedModules.has(mod.name)) {
@@ -833,7 +956,8 @@
           btn.textContent = label;
           btn.onclick = () => {
             if (state.selectedQuestionTypes.has(key)) {
-              if (state.selectedQuestionTypes.size > 1) state.selectedQuestionTypes.delete(key);
+              if (state.selectedQuestionTypes.size > 1)
+                state.selectedQuestionTypes.delete(key);
             } else {
               state.selectedQuestionTypes.add(key);
             }
@@ -852,7 +976,7 @@
           // Return to default: no specific module selected (all topics shown)
           state.selectedModules.clear();
         } else {
-          state.selectedModules = new Set(cObj.modules.map(m => m.name));
+          state.selectedModules = new Set(cObj.modules.map((m) => m.name));
         }
         syncTopicsToVisible(true);
         renderSetupScreen();
@@ -968,7 +1092,7 @@
               it.major === state.major &&
               it.subject === state.subject &&
               it.item_type === state.itemType &&
-              (it.topics || []).some(t => state.selectedTopics.has(t)) &&
+              (it.topics || []).some((t) => state.selectedTopics.has(t)) &&
               (state.itemType !== "question" ||
                 state.selectedQuestionTypes.has(it.question_type)),
           );
@@ -1015,9 +1139,10 @@
         sb.innerHTML = "";
         sb.classList.remove("hidden");
 
-        const modLabels = state.selectedModules.size > 0
-          ? Array.from(state.selectedModules)
-          : ["All Modules"];
+        const modLabels =
+          state.selectedModules.size > 0
+            ? Array.from(state.selectedModules)
+            : ["All Modules"];
         const pills = [state.major, state.subject, ...modLabels];
         pills.forEach((text) => {
           const div = document.createElement("div");
