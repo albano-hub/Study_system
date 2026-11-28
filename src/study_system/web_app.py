@@ -171,26 +171,26 @@ def get_catalog() -> dict[str, Any]:
                 else:
                     mod_info["flashcards"] += 1
 
-        for topic_path in item["topics"]:
-            parts = [p.strip() for p in topic_path.split(">")]
-            mod = parts[0]
-            topic_name = parts[1] if len(parts) >= 2 else parts[0]
-            mod_info = c_entry["modules"][mod]
-            t_info = mod_info["topics"].setdefault(
-                topic_path,
-                {
-                    "name": topic_name,
-                    "full_path": topic_path,
-                    "questions": 0,
-                    "flashcards": 0,
-                    "total": 0,
-                },
-            )
-            t_info["total"] += 1
-            if item["item_type"] == "question":
-                t_info["questions"] += 1
-            else:
-                t_info["flashcards"] += 1
+            for topic_path in item["topics"]:
+                parts = [p.strip() for p in topic_path.split(">")]
+                mod = parts[0]
+                topic_name = parts[1] if len(parts) >= 2 else parts[0]
+                mod_info = c_entry["modules"][mod]
+                t_info = mod_info["topics"].setdefault(
+                    topic_path,
+                    {
+                        "name": topic_name,
+                        "full_path": topic_path,
+                        "questions": 0,
+                        "flashcards": 0,
+                        "total": 0,
+                    },
+                )
+                t_info["total"] += 1
+                if item["item_type"] == "question":
+                    t_info["questions"] += 1
+                else:
+                    t_info["flashcards"] += 1
 
         catalog_list = []
         for major_name, m_data in majors_map.items():
@@ -237,7 +237,7 @@ def build_session(req: SessionRequest) -> dict[str, Any]:
         if not pool:
             raise HTTPException(
                 status_code=404,
-                detail="No items match the selected filters.",
+                detail="No topics available.",
             )
 
         wrong_set = set(req.previous_wrong_ids)
