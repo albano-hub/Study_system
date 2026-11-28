@@ -102,14 +102,18 @@
               </div>
               <div id="courseList" class="pill-group"></div>
             </div>
-            <div class="setup-section">
-              <div class="setup-header">
-                <span class="setup-label">Modules</span>
-                <button class="pill pill-sm" onclick="toggleAllModules()">
-                  Select All
-                </button>
+            <div id="modulesCollapse" class="collapsible-section">
+              <div class="collapsible-inner">
+                <div class="setup-section">
+                  <div class="setup-header">
+                    <span class="setup-label">Modules</span>
+                    <button class="pill pill-sm" onclick="toggleAllModules()">
+                      Select All
+                    </button>
+                  </div>
+                  <div id="moduleList" class="pill-group"></div>
+                </div>
               </div>
-              <div id="moduleList" class="pill-group"></div>
             </div>
             <div class="setup-section">
               <div class="setup-header">
@@ -665,6 +669,7 @@
 
       let isTopicPanelOpen = false;
       let topicExitTimer = null;
+      let modulesCollapseTimer = null;
 
       function getVisibleTopicGroups(cObj) {
         if (!cObj) return [];
@@ -783,7 +788,7 @@
         hint.textContent = "";
 
         if (totalVisible === 0) {
-          list.innerHTML = `<div class="topic-empty">No items for this practice mode.</div>`;
+          list.innerHTML = `<div class="topic-empty">No topics available.</div>`;
           badge.textContent = "0 / 0";
           return;
         }
@@ -925,9 +930,12 @@
         }
 
         const modEl = document.getElementById("moduleList");
-        modEl.innerHTML = "";
+        const modCollapse = document.getElementById("modulesCollapse");
         const cObj = getCurrentCourseObj();
-        if (cObj) {
+
+        if (cObj && cObj.modules.length > 0) {
+          clearTimeout(modulesCollapseTimer);
+          modEl.innerHTML = "";
           cObj.modules.forEach((mod) => {
             const btn = document.createElement("button");
             const isSel = state.selectedModules.has(mod.name);
@@ -946,6 +954,16 @@
             };
             modEl.appendChild(btn);
           });
+          void modCollapse.offsetHeight; // Forces browser to register new pills before expanding
+          modCollapse.classList.add("is-expanded");
+        } else {
+          modCollapse.classList.remove("is-expanded");
+          clearTimeout(modulesCollapseTimer);
+          modulesCollapseTimer = setTimeout(() => {
+            if (!getCurrentCourseObj()) {
+              modEl.innerHTML = "";
+            }
+          }, 430);
         }
 
         const qtEl = document.getElementById("questionTypeList");
@@ -1060,8 +1078,14 @@
       }
 
       async function startNewSession(useRetakeWeights = false) {
-        if (!state.subject || state.selectedTopics.size === 0) {
-          alert("Select a course and at least one topic first.");
+        const cObj = getCurrentCourseObj();
+        const hasVisibleTopics = getVisibleTopicGroups(cObj).length > 0;
+        if (!state.subject) {
+          alert("Select a course first.");
+          return;
+        }
+        if (hasVisibleTopics && state.selectedTopics.size === 0) {
+          alert("Select at least one topic first.");
           return;
         }
         const payload = {
@@ -1092,7 +1116,10 @@
               it.major === state.major &&
               it.subject === state.subject &&
               it.item_type === state.itemType &&
-              (it.topics || []).some((t) => state.selectedTopics.has(t)) &&
+              (state.selectedTopics.size > 0
+                ? (it.topics || []).some((t) => state.selectedTopics.has(t))
+                : state.selectedModules.size === 0 ||
+                  it.modules.some((m) => state.selectedModules.has(m))) &&
               (state.itemType !== "question" ||
                 state.selectedQuestionTypes.has(it.question_type)),
           );
