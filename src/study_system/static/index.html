@@ -1,958 +1,1391 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt" data-theme="dark">
-    <head>
-        <meta charset="UTF-8"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-        <meta name="apple-mobile-web-app-capable" content="yes"/>
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-        <title>StudyBank</title>
-        <!-- Fonts: Inter & JetBrains Mono -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-        <!-- KaTeX -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-        <script>
-          const t = localStorage.getItem("studybank_theme") ||
-            (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-          document.documentElement.setAttribute("data-theme", t);
-        </script>
-        <link rel="stylesheet" href="style_version_1_0.css">
-        <link rel="icon" type="image/svg+xml" href="images/favicon-light.svg" media="(prefers-color-scheme: light)">
-        <link rel="icon" type="image/svg+xml" href="images/favicon-dark.svg" media="(prefers-color-scheme: dark)">
-        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-        <link href="style_version_1_0.css" rel="stylesheet" type="text/css">
-    </head>
-    <body data-theme="dark">
-        <!-- Organic Angled Dot-Matrix Canvas -->
-        <canvas id="dotMatrixCanvas"></canvas>
-        <!-- Top Bar -->
-        <header class="topbar">
-            <div class="brand" onclick="abortSession()">StudyBank</div>
-            <div class="topbar-right">
-                <button id="exitSessionBtn" class="pill pill-sm exit-session-btn hidden" onclick="abortSession()">Exit Session</button>
-                <button id="finishInfiniteBtn" class="pill pill-sm exit-session-btn hidden" onclick="finishSession()">Finish & Save</button>
-                <button class="pill pill-sm" id="themeToggleBtn" onclick="toggleTheme()"></button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <title>StudyBank</title>
+    <!-- Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- KaTeX -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    />
+    <script>
+      const t =
+        localStorage.getItem("studybank_theme") ||
+        (window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark");
+      document.documentElement.setAttribute("data-theme", t);
+    </script>
+    <link rel="stylesheet" href="style_version_1_0.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="images/favicon-light.svg"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="images/favicon-dark.svg"
+      media="(prefers-color-scheme: dark)"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    ></script>
+  </head>
+  <body data-theme="dark">
+    <!-- Organic Angled Dot-Matrix Canvas -->
+    <canvas id="dotMatrixCanvas"></canvas>
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand" onclick="abortSession()">StudyBank</div>
+      <div class="topbar-right">
+        <button
+          id="exitSessionBtn"
+          class="pill pill-sm exit-session-btn hidden"
+          onclick="abortSession()"
+        >
+          Exit Session
+        </button>
+        <button
+          id="finishInfiniteBtn"
+          class="pill pill-sm exit-session-btn hidden"
+          onclick="finishSession()"
+        >
+          Finish & Save
+        </button>
+        <button
+          class="pill pill-sm"
+          id="themeToggleBtn"
+          onclick="toggleTheme()"
+        ></button>
+      </div>
+    </header>
+    <div class="workspace">
+      <!-- Compact Single-Line Left Context Sidebar -->
+      <aside id="contextSidebar" class="context-sidebar hidden"></aside>
+      <!-- Main Centered Stage -->
+      <main class="stage">
+        <!-- SCREEN 1: SETUP FLOW -->
+        <section id="screenSetup" class="setup-layout">
+          <div class="card setup-main">
+            <div class="setup-section">
+              <div class="setup-header">
+                <span class="setup-label">Major</span>
+              </div>
+              <div id="majorList" class="pill-group"></div>
             </div>
-        </header>
-        <div class="workspace">
-            <!-- Compact Single-Line Left Context Sidebar -->
-            <aside id="contextSidebar" class="context-sidebar hidden"></aside>
-            <!-- Main Centered Stage -->
-            <main class="stage">
-                <!-- SCREEN 1: SETUP FLOW -->
-                <section id="screenSetup" class="card">
-                    <div class="setup-section">
-                        <div class="setup-header">
-                            <span class="setup-label">Major</span>
-                        </div>
-                        <div id="majorList" class="pill-group"></div>
-                    </div>
-                    <div class="setup-section">
-                        <div class="setup-header">
-                            <span class="setup-label">Course</span>
-                        </div>
-                        <div id="courseList" class="pill-group"></div>
-                    </div>
-                    <div class="setup-section">
-                        <div class="setup-header">
-                            <span class="setup-label">Modules</span>
-                            <button class="pill pill-sm" onclick="toggleAllModules()">Select All</button>
-                        </div>
-                        <div id="moduleList" class="pill-group"></div>
-                    </div>
-                    <div class="setup-section">
-                        <div class="setup-header">
-                            <span class="setup-label">Practice Mode</span>
-                        </div>
-                        <div class="pill-group" style="margin-bottom: 10px;">
-                            <button id="modeQuestionsBtn" class="pill active" onclick="setPracticeMode('question')">Questions</button>
-                            <button id="modeFlashcardsBtn" class="pill" onclick="setPracticeMode('content_note')">Content Flashcards</button>
-                        </div>
-                        <div id="questionTypeSection">
-                            <div class="setup-header" style="margin-top: 10px;">
-                                <span class="setup-label">Question Types</span>
-                                <button class="pill pill-sm" onclick="toggleAllQuestionTypes()">Select All</button>
-                            </div>
-                            <div id="questionTypeList" class="pill-group question-type" style="justify-content: center;width: fit-content;font-size: 1.2em;"></div>
-                        </div>
-                        <div id="flashcardStyleSection" class="hidden">
-                            <div class="setup-header" style="margin-top: 10px;">
-                                <span class="setup-label">Flashcard Style</span>
-                            </div>
-                            <div class="pill-group">
-                                <button id="fcStyleMixedBtn" class="pill active" onclick="setFlashcardStyle('mixed')">2-Sided Practice (Clipped & Blanks)</button>
-                                <button id="fcStyleSimpleBtn" class="pill" onclick="setFlashcardStyle('simple')">Simple Flip</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="setup-section">
-                        <div class="setup-header">
-                            <span class="setup-label">Session Size</span>
-                        </div>
-                        <div class="size-grid">
-                            <button class="pill" data-size="13" onclick="setSessionSize(13)">Quick (13)</button>
-                            <button class="pill active" data-size="28" onclick="setSessionSize(28)">Medium (28)</button>
-                            <button class="pill" data-size="44" onclick="setSessionSize(44)">Deep (44)</button>
-                            <button class="pill" data-size="infinite" onclick="setSessionSize('infinite')">Infinite</button>
-                        </div>
-                    </div>
-                    <button class="pill active start-btn" onclick="startNewSession()">Start Practice Session</button>
-                </section>
-                <!-- SCREEN 2A & 2B: ACTIVE PRACTICE CARD -->
-                <section id="screenPractice" class="card hidden" style="border-radius: 3%;">
-                    <div class="card-top-meta">
-                        <span class="qtype-label" id="questionTypeIndicator">Single Choice</span>
-                        <span class="progress-counter" id="progressCounter">1 / 28</span>
-                        <div class="meta-right">
-                            <span class="stars" id="cardDifficultyStars"></span>
-                        </div>
-                    </div>
-                    <!-- Question Mode View -->
-                    <div id="questionView">
-                        <div class="prompt-body" id="questionPrompt"></div>
-                        <div class="options-stack" id="optionsStack"></div>
-                        <div class="verify-row hidden" id="verifyMultiRow">
-                            <button class="pill active pill-sm" onclick="verifyMultipleChoice()">Verify Answer</button>
-                        </div>
-                        <!-- Non-Option Question Flip Zone -->
-                        <div id="openEndedZone" class="hidden">
-                            <div class="flashcard-surface" onclick="triggerCardFlip('question')">
-                                <div id="openEndedFrontText" class="flip-hint">
-                                    Tap card (or press Space) to flip & reveal answer
-</div>
-                                <div id="openEndedBackContent" class="hidden">
-                                    <div id="openEndedAnswerText" class="flashcard-text" style="color: var(--correct-border);"></div>
-                                </div>
-                            </div>
-                            <div id="selfGradeButtons" class="self-grade-row hidden">
-                                <button class="pill pill-sm" style="border-color: var(--wrong-border);" onclick="gradeNonOption('wrong')">Wrong</button>
-                                <button class="pill pill-sm" style="border-color: var(--correct-border);" onclick="gradeNonOption('right')">Right</button>
-                            </div>
-                        </div>
-                        <div style="display:flex; justify-content:center; margin-top: 6px;">
-                            <button id="toggleExpBtn" class="pill pill-sm hidden" onclick="toggleExplanation()">Explanation</button>
-                        </div>
-                        <div id="explanationBox" class="explanation-box hidden"></div>
-                    </div>
-                    <!-- Flashcard Mode View (Screen 2A) -->
-                    <div id="flashcardView" class="hidden">
-                        <div class="flashcard-surface" onclick="triggerCardFlip('flashcard')">
-                            <div class="flashcard-text" id="flashcardBody"></div>
-                            <div class="flip-hint" id="flashcardFlipHint">Tap anywhere on card to flip</div>
-                        </div>
-                        <div id="flashcardGradeRow" class="self-grade-row hidden">
-                            <button class="pill pill-sm" style="border-color: var(--wrong-border);" onclick="gradeNonOption('wrong')">Review Again</button>
-                            <button class="pill pill-sm" style="border-color: var(--correct-border);" onclick="gradeNonOption('right')">Got It</button>
-                        </div>
-                    </div>
-                    <!-- Closer, Uniform Borderless Navigation Buttons -->
-                    <div class="nav-footer">
-                        <button class="nav-btn" onclick="prevCard()">Back</button>
-                        <button class="nav-btn primary" onclick="nextCard()">Next</button>
-                    </div>
-                    <!-- Tiny Related Concept Tag Bubbles at the Bottom of the Card -->
-                    <div class="card-bottom-tags" id="cardTagBubbles"></div>
-                </section>
-                <!-- SCREEN 3: RESULTS-FIRST END OF SESSION -->
-                <section id="screenResults" class="card hidden">
-                    <div class="results-hero" id="resultsAccuracyText">0% Session Accuracy</div>
-                    <div class="progress-track">
-                        <div class="progress-fill" id="resultsProgressBar" style="width: 0%;"></div>
-                    </div>
-                    <div class="metrics-grid">
-                        <div class="metric-box">
-                            <span class="metric-val" id="resCorrectCount">0</span>
-                            <span class="metric-lbl">Correct</span>
-                        </div>
-                        <div class="metric-box">
-                            <span class="metric-val" id="resWrongCount">0</span>
-                            <span class="metric-lbl">To Review</span>
-                        </div>
-                        <div class="metric-box">
-                            <span class="metric-val" id="resTotalCount">0</span>
-                            <span class="metric-lbl">Total</span>
-                        </div>
-                    </div>
-                    <div class="setup-label" style="margin-bottom: 10px;">Breakdown by Question Type</div>
-                    <div class="breakdown-list" id="resultsBreakdownList"></div>
-                    <div class="end-actions">
-                        <button class="nav-btn" onclick="repeatSameSession()">Repeat Same</button>
-                        <button class="nav-btn" onclick="retakeMixSession()">Retake Mix</button>
-                        <button class="nav-btn primary" onclick="exitToSetup()">Exit Setup</button>
-                    </div>
-                </section>
-            </main>
-        </div>
-        <script>
-    const API_BASE = window.location.port === "8000" ? "" : "http://127.0.0.1:8000";
-    const QUESTION_TYPE_LABELS = {
-      true_false: "True / False",
-      single_choice: "Single Choice",
-      multiple_choice: "Multiple Choice",
-      short_answer: "Short Answer",
-      open_ended: "Open Ended",
-      calculation: "Calculation"
-    };
+            <div class="setup-section">
+              <div class="setup-header">
+                <span class="setup-label">Course</span>
+              </div>
+              <div id="courseList" class="pill-group"></div>
+            </div>
+            <div class="setup-section">
+              <div class="setup-header">
+                <span class="setup-label">Modules</span>
+                <button class="pill pill-sm" onclick="toggleAllModules()">
+                  Select All
+                </button>
+              </div>
+              <div id="moduleList" class="pill-group"></div>
+            </div>
+            <div class="setup-section">
+              <div class="setup-header">
+                <span class="setup-label">Practice Mode</span>
+              </div>
+              <div class="pill-group" style="margin-bottom: 10px">
+                <button
+                  id="modeQuestionsBtn"
+                  class="pill active"
+                  onclick="setPracticeMode('question')"
+                >
+                  Questions
+                </button>
+                <button
+                  id="modeFlashcardsBtn"
+                  class="pill"
+                  onclick="setPracticeMode('content_note')"
+                >
+                  Content Flashcards
+                </button>
+              </div>
+              <div id="questionTypeSection">
+                <div class="setup-header" style="margin-top: 10px">
+                  <span class="setup-label">Question Types</span>
+                  <button
+                    class="pill pill-sm"
+                    onclick="toggleAllQuestionTypes()"
+                  >
+                    Select All
+                  </button>
+                </div>
+                <div
+                  id="questionTypeList"
+                  class="pill-group question-type"
+                  style="
+                    justify-content: center;
+                    width: fit-content;
+                    font-size: 1.2em;
+                  "
+                ></div>
+              </div>
+              <div id="flashcardStyleSection" class="hidden">
+                <div class="setup-header" style="margin-top: 10px">
+                  <span class="setup-label">Flashcard Style</span>
+                </div>
+                <div class="pill-group">
+                  <button
+                    id="fcStyleMixedBtn"
+                    class="pill active"
+                    onclick="setFlashcardStyle('mixed')"
+                  >
+                    2-Sided Practice (Clipped & Blanks)
+                  </button>
+                  <button
+                    id="fcStyleSimpleBtn"
+                    class="pill"
+                    onclick="setFlashcardStyle('simple')"
+                  >
+                    Simple Flip
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="setup-section">
+              <div class="setup-header">
+                <span class="setup-label">Session Size</span>
+              </div>
+              <div class="size-grid">
+                <button
+                  class="pill"
+                  data-size="13"
+                  onclick="setSessionSize(13)"
+                >
+                  Quick (13)
+                </button>
+                <button
+                  class="pill active"
+                  data-size="28"
+                  onclick="setSessionSize(28)"
+                >
+                  Medium (28)
+                </button>
+                <button
+                  class="pill"
+                  data-size="44"
+                  onclick="setSessionSize(44)"
+                >
+                  Deep (44)
+                </button>
+                <button
+                  class="pill"
+                  data-size="infinite"
+                  onclick="setSessionSize('infinite')"
+                >
+                  Infinite
+                </button>
+              </div>
+            </div>
+            <button class="pill active start-btn" onclick="startNewSession()">
+              Start Practice Session
+            </button>
+          </div>
+          <!-- Sliding Right Topic Panel -->
+          <aside id="topicPanel" class="topic-panel" aria-label="Topic filter">
+            <div class="card topic-panel-inner">
+              <div class="topic-panel-header">
+                <span class="setup-label">Topics</span>
+                <span id="topicCountBadge" class="topic-count-badge"
+                  >0 / 0</span
+                >
+              </div>
+              <div id="topicList" class="topic-list"></div>
+              <p
+                id="topicGuardHint"
+                class="topic-guard-hint"
+                aria-live="polite"
+              ></p>
+            </div>
+          </aside>
+        </section>
+        <!-- SCREEN 2A & 2B: ACTIVE PRACTICE CARD -->
+        <section
+          id="screenPractice"
+          class="card hidden"
+          style="border-radius: 3%"
+        >
+          <div class="card-top-meta">
+            <span class="qtype-label" id="questionTypeIndicator"
+              >Single Choice</span
+            >
+            <span class="progress-counter" id="progressCounter">1 / 28</span>
+            <div class="meta-right">
+              <span class="stars" id="cardDifficultyStars"></span>
+            </div>
+          </div>
+          <!-- Question Mode View -->
+          <div id="questionView">
+            <div class="prompt-body" id="questionPrompt"></div>
+            <div class="options-stack" id="optionsStack"></div>
+            <div class="verify-row hidden" id="verifyMultiRow">
+              <button
+                class="pill active pill-sm"
+                onclick="verifyMultipleChoice()"
+              >
+                Verify Answer
+              </button>
+            </div>
+            <!-- Non-Option Question Flip Zone -->
+            <div id="openEndedZone" class="hidden">
+              <div
+                class="flashcard-surface"
+                onclick="triggerCardFlip('question')"
+              >
+                <div id="openEndedFrontText" class="flip-hint">
+                  Tap card (or press Space) to flip & reveal answer
+                </div>
+                <div id="openEndedBackContent" class="hidden">
+                  <div
+                    id="openEndedAnswerText"
+                    class="flashcard-text"
+                    style="color: var(--correct-border)"
+                  ></div>
+                </div>
+              </div>
+              <div id="selfGradeButtons" class="self-grade-row hidden">
+                <button
+                  class="pill pill-sm"
+                  style="border-color: var(--wrong-border)"
+                  onclick="gradeNonOption('wrong')"
+                >
+                  Wrong
+                </button>
+                <button
+                  class="pill pill-sm"
+                  style="border-color: var(--correct-border)"
+                  onclick="gradeNonOption('right')"
+                >
+                  Right
+                </button>
+              </div>
+            </div>
+            <div
+              style="display: flex; justify-content: center; margin-top: 6px"
+            >
+              <button
+                id="toggleExpBtn"
+                class="pill pill-sm hidden"
+                onclick="toggleExplanation()"
+              >
+                Explanation
+              </button>
+            </div>
+            <div id="explanationBox" class="explanation-box hidden"></div>
+          </div>
+          <!-- Flashcard Mode View (Screen 2A) -->
+          <div id="flashcardView" class="hidden">
+            <div
+              class="flashcard-surface"
+              onclick="triggerCardFlip('flashcard')"
+            >
+              <div class="flashcard-text" id="flashcardBody"></div>
+              <div class="flip-hint" id="flashcardFlipHint">
+                Tap anywhere on card to flip
+              </div>
+            </div>
+            <div id="flashcardGradeRow" class="self-grade-row hidden">
+              <button
+                class="pill pill-sm"
+                style="border-color: var(--wrong-border)"
+                onclick="gradeNonOption('wrong')"
+              >
+                Review Again
+              </button>
+              <button
+                class="pill pill-sm"
+                style="border-color: var(--correct-border)"
+                onclick="gradeNonOption('right')"
+              >
+                Got It
+              </button>
+            </div>
+          </div>
+          <!-- Closer, Uniform Borderless Navigation Buttons -->
+          <div class="nav-footer">
+            <button class="nav-btn" onclick="prevCard()">Back</button>
+            <button class="nav-btn primary" onclick="nextCard()">Next</button>
+          </div>
+          <!-- Tiny Related Concept Tag Bubbles at the Bottom of the Card -->
+          <div class="card-bottom-tags" id="cardTagBubbles"></div>
+        </section>
+        <!-- SCREEN 3: RESULTS-FIRST END OF SESSION -->
+        <section id="screenResults" class="card hidden">
+          <div class="results-hero" id="resultsAccuracyText">
+            0% Session Accuracy
+          </div>
+          <div class="progress-track">
+            <div
+              class="progress-fill"
+              id="resultsProgressBar"
+              style="width: 0%"
+            ></div>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <span class="metric-val" id="resCorrectCount">0</span>
+              <span class="metric-lbl">Correct</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-val" id="resWrongCount">0</span>
+              <span class="metric-lbl">To Review</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-val" id="resTotalCount">0</span>
+              <span class="metric-lbl">Total</span>
+            </div>
+          </div>
+          <div class="setup-label" style="margin-bottom: 10px">
+            Breakdown by Question Type
+          </div>
+          <div class="breakdown-list" id="resultsBreakdownList"></div>
+          <div class="end-actions">
+            <button class="nav-btn" onclick="repeatSameSession()">
+              Repeat Same
+            </button>
+            <button class="nav-btn" onclick="retakeMixSession()">
+              Retake Mix
+            </button>
+            <button class="nav-btn primary" onclick="exitToSetup()">
+              Exit Setup
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      const API_BASE =
+        window.location.port === "8000" ? "" : "http://127.0.0.1:8000";
+      const QUESTION_TYPE_LABELS = {
+        true_false: "True / False",
+        single_choice: "Single Choice",
+        multiple_choice: "Multiple Choice",
+        short_answer: "Short Answer",
+        open_ended: "Open Ended",
+        calculation: "Calculation",
+      };
 
-    const SUN_SVG = `<svg class="theme-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg><span>Light</span>`;
-    const MOON_SVG = `<svg class="theme-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Dark</span>`;
+      const SUN_SVG = `<svg class="theme-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg><span>Light</span>`;
+      const MOON_SVG = `<svg class="theme-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Dark</span>`;
 
-    let catalogData = { majors: [], all_items: [] };
-    let isAnimatingCard = false;
-    let currentDotColor = "#2F2F37";
+      let catalogData = { majors: [], all_items: [] };
+      let isAnimatingCard = false;
+      let currentDotColor = "#2F2F37";
 
-    let state = {
-      major: "",
-      subject: "",
-      selectedModules: new Set(),
-      itemType: "question",
-      selectedQuestionTypes: new Set(Object.keys(QUESTION_TYPE_LABELS)),
-      flashcardStyle: "mixed",
-      sessionSize: 28,
-      sessionDeck: [],
-      currentIndex: 0,
-      cardStates: {},
-      sessionTelemetry: [],
-      lastWrongIds: [],
-      lastRightIds: []
-    };
+      let state = {
+        major: "",
+        subject: "",
+        selectedModules: new Set(),
+        selectedTopics: new Set(),
+        itemType: "question",
+        selectedQuestionTypes: new Set(Object.keys(QUESTION_TYPE_LABELS)),
+        flashcardStyle: "mixed",
+        sessionSize: 28,
+        sessionDeck: [],
+        currentIndex: 0,
+        cardStates: {},
+        sessionTelemetry: [],
+        lastWrongIds: [],
+        lastRightIds: [],
+      };
 
-    /* Organic Non-Continuous, Non-Linear Wave Dot-Matrix Renderer (±9% Size) */
-    function initOrganicDotMatrix() {
-      const canvas = document.getElementById("dotMatrixCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      let width = 0;
-      let height = 0;
-      let dpr = 1;
-      let points = [];
+      /* Organic Non-Continuous, Non-Linear Wave Dot-Matrix Renderer (±9% Size) */
+      function initOrganicDotMatrix() {
+        const canvas = document.getElementById("dotMatrixCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let points = [];
 
-      const spacing = 22;
-      const baseRadius = 1.5;
-      const maxModulation = 0.4; // ±40% radius modulation
-      const angle = -32 * (Math.PI / 180);
-      const cosA = Math.cos(angle);
-      const sinA = Math.sin(angle);
+        const spacing = 22;
+        const baseRadius = 1.5;
+        const maxModulation = 0.4; // ±40% radius modulation
+        const angle = -32 * (Math.PI / 180);
+        const cosA = Math.cos(angle);
+        const sinA = Math.sin(angle);
 
-      function rebuildGrid() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        function rebuildGrid() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        points = [];
-        const diag = Math.hypot(width, height);
-        const halfSpan = Math.ceil(diag / spacing) + 2;
-        const cx = width / 2;
-        const cy = height / 2;
+          points = [];
+          const diag = Math.hypot(width, height);
+          const halfSpan = Math.ceil(diag / spacing) + 2;
+          const cx = width / 2;
+          const cy = height / 2;
 
-        for (let gx = -halfSpan; gx <= halfSpan; gx++) {
-          for (let gy = -halfSpan; gy <= halfSpan; gy++) {
-            const rx = gx * spacing;
-            const ry = gy * spacing;
-            const sx = cx + rx * cosA - ry * sinA;
-            const sy = cy + rx * sinA + ry * cosA;
-            if (sx >= -15 && sx <= width + 15 && sy >= -15 && sy <= height + 15) {
-              points.push({ sx, sy, gx, gy });
+          for (let gx = -halfSpan; gx <= halfSpan; gx++) {
+            for (let gy = -halfSpan; gy <= halfSpan; gy++) {
+              const rx = gx * spacing;
+              const ry = gy * spacing;
+              const sx = cx + rx * cosA - ry * sinA;
+              const sy = cy + rx * sinA + ry * cosA;
+              if (
+                sx >= -15 &&
+                sx <= width + 15 &&
+                sy >= -15 &&
+                sy <= height + 15
+              ) {
+                points.push({ sx, sy, gx, gy });
+              }
             }
           }
         }
-      }
 
-      window.addEventListener("resize", rebuildGrid);
-      rebuildGrid();
+        window.addEventListener("resize", rebuildGrid);
+        rebuildGrid();
 
-      // 7 discrete radius buckets across [-9%, +9%] for ultra-fast batched path rendering
-      const bucketCount = 9;
-      const bucketRadii = [];
-      for (let b = 0; b < bucketCount; b++) {
-        const norm = (b / (bucketCount - 1)) * 2 - 1; // -1 to +1
-        bucketRadii.push(baseRadius * (1 + maxModulation * norm));
-      }
-
-      function renderWaveFrame(ts) {
-        const t = ts * 0.0014; // Slow, organic temporal drift
-        ctx.clearRect(0, 0, width, height);
-        ctx.fillStyle = currentDotColor;
-
-        const buckets = Array.from({ length: bucketCount }, () => []);
-
-        // Non-periodic wandering wave packets for non-continuous, non-linear ripples
-        const pulseGate = Math.max(0, Math.sin(t * 0.82) + 0.35 * Math.cos(t * 1.71));
-
-        for (let i = 0; i < points.length; i++) {
-          const p = points[i];
-          // Superposition of two incommensurate warped wave fronts
-          const warp = Math.sin(p.gx * 0.14 - p.gy * 0.11 + t * 0.8);
-          const w1 = Math.sin(p.gx * 0.21 + p.gy * 0.09 - t * 1.4 + warp * 0.9);
-          const w2 = Math.cos(p.gx * 0.08 - p.gy * 0.24 + t * 1.05 - warp * 0.7);
-          const raw = (w1 * w2 + 0.45 * Math.sin(w1 - w2 + t)) / 1.45;
-
-          // Non-linear cubic deadband so most dots rest calmly while localized waves swell ±40%
-          const nonLinear = Math.pow(raw, 1) * (0.41 + 0.59 * pulseGate);
-          const clamped = Math.max(-1, Math.min(1, nonLinear * 1.65));
-
-          const bIdx = Math.round(((clamped + 1) * 0.5) * (bucketCount - 1));
-          buckets[bIdx].push(p);
+        // 7 discrete radius buckets across [-9%, +9%] for ultra-fast batched path rendering
+        const bucketCount = 9;
+        const bucketRadii = [];
+        for (let b = 0; b < bucketCount; b++) {
+          const norm = (b / (bucketCount - 1)) * 2 - 1; // -1 to +1
+          bucketRadii.push(baseRadius * (1 + maxModulation * norm));
         }
 
-        for (let b = 0; b < bucketCount; b++) {
-          const list = buckets[b];
-          if (!list.length) continue;
-          const r = bucketRadii[b];
-          ctx.beginPath();
-          for (let j = 0; j < list.length; j++) {
-            const pt = list[j];
-            ctx.moveTo(pt.sx + r, pt.sy);
-            ctx.arc(pt.sx, pt.sy, r, 0, Math.PI * 2);
+        function renderWaveFrame(ts) {
+          const t = ts * 0.0014; // Slow, organic temporal drift
+          ctx.clearRect(0, 0, width, height);
+          ctx.fillStyle = currentDotColor;
+
+          const buckets = Array.from({ length: bucketCount }, () => []);
+
+          // Non-periodic wandering wave packets for non-continuous, non-linear ripples
+          const pulseGate = Math.max(
+            0,
+            Math.sin(t * 0.82) + 0.35 * Math.cos(t * 1.71),
+          );
+
+          for (let i = 0; i < points.length; i++) {
+            const p = points[i];
+            // Superposition of two incommensurate warped wave fronts
+            const warp = Math.sin(p.gx * 0.14 - p.gy * 0.11 + t * 0.8);
+            const w1 = Math.sin(
+              p.gx * 0.21 + p.gy * 0.09 - t * 1.4 + warp * 0.9,
+            );
+            const w2 = Math.cos(
+              p.gx * 0.08 - p.gy * 0.24 + t * 1.05 - warp * 0.7,
+            );
+            const raw = (w1 * w2 + 0.45 * Math.sin(w1 - w2 + t)) / 1.45;
+
+            // Non-linear cubic deadband so most dots rest calmly while localized waves swell ±40%
+            const nonLinear = Math.pow(raw, 1) * (0.41 + 0.59 * pulseGate);
+            const clamped = Math.max(-1, Math.min(1, nonLinear * 1.65));
+
+            const bIdx = Math.round((clamped + 1) * 0.5 * (bucketCount - 1));
+            buckets[bIdx].push(p);
           }
-          ctx.fill();
+
+          for (let b = 0; b < bucketCount; b++) {
+            const list = buckets[b];
+            if (!list.length) continue;
+            const r = bucketRadii[b];
+            ctx.beginPath();
+            for (let j = 0; j < list.length; j++) {
+              const pt = list[j];
+              ctx.moveTo(pt.sx + r, pt.sy);
+              ctx.arc(pt.sx, pt.sy, r, 0, Math.PI * 2);
+            }
+            ctx.fill();
+          }
+
+          requestAnimationFrame(renderWaveFrame);
         }
 
         requestAnimationFrame(renderWaveFrame);
       }
 
-      requestAnimationFrame(renderWaveFrame);
-    }
-
-    function applyTheme(theme, save=false) {
-      document.documentElement.setAttribute("data-theme", theme);
-      document.body.setAttribute("data-theme", theme);
-      const btn = document.getElementById("themeToggleBtn");
-      if (btn) {
-        btn.innerHTML = theme === "dark" ? SUN_SVG : MOON_SVG;
-      }
-      currentDotColor = theme === "dark" ? "#2F2F37" : "#B6B6C2";
-      if (save){
-        localStorage.setItem("studybank_theme", theme);
-      }
-    }
-
-    function getSystemTheme() {
-      return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-    }
-
-    function initTheme() {
-      const saved = localStorage.getItem("studybank_theme");
-      applyTheme(saved || getSystemTheme(), false);
-      window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
-        if (!localStorage.getItem("studybank_theme")) {
-          applyTheme(e.matches ? "light" : "dark", false);
+      function applyTheme(theme, save = false) {
+        document.documentElement.setAttribute("data-theme", theme);
+        document.body.setAttribute("data-theme", theme);
+        const btn = document.getElementById("themeToggleBtn");
+        if (btn) {
+          btn.innerHTML = theme === "dark" ? SUN_SVG : MOON_SVG;
         }
-      });
-    }
-
-    function toggleTheme() {
-      document.documentElement.classList.add("theme-transitioning");
-      const cur = document.body.getAttribute("data-theme") || "dark";
-      applyTheme(cur === "dark" ? "light" : "dark", true);
-      setTimeout(() => {
-        document.documentElement.classList.remove("theme-transitioning");
-      }, 380);
-    }
-
-    function renderMath(el) {
-      if (window.renderMathInElement && el) {
-        window.renderMathInElement(el, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "$", right: "$", display: false }
-          ],
-          throwOnError: false
-        });
-      }
-    }
-
-    function normalizeAndShuffleOptions(item) {
-      if (!Array.isArray(item.options)) return [];
-      const correctSet = new Set(
-        Array.isArray(item.answer) ? item.answer.map(String) : [String(item.answer)]
-      );
-
-      const normalized = item.options.map(opt => {
-        if (Array.isArray(opt) && opt.length >= 2) {
-          const cleanText = String(opt[0]).replace(/^([A-E]|Option\s+[A-E]):\s*/i, "").trim();
-          return { text: cleanText, isCorrect: Boolean(opt[1]) };
-        }
-        const rawStr = String(opt);
-        const match = rawStr.match(/^([A-E]):\s*(.*)$/i);
-        if (match) {
-          const key = match[1].toUpperCase();
-          const cleanText = match[2].trim();
-          return { text: cleanText, isCorrect: correctSet.has(key) || correctSet.has(rawStr) };
-        }
-        return { text: rawStr, isCorrect: correctSet.has(rawStr) };
-      });
-
-      if (item.question_type !== "true_false") {
-        for (let i = normalized.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [normalized[i], normalized[j]] = [normalized[j], normalized[i]];
+        currentDotColor = theme === "dark" ? "#2F2F37" : "#B6B6C2";
+        if (save) {
+          localStorage.setItem("studybank_theme", theme);
         }
       }
-      return normalized;
-    }
 
-    async function loadCatalog() {
-      try {
-        const res = await fetch(`${API_BASE}/api/catalog`);
-        if (!res.ok) throw new Error("API offline");
-        catalogData = await res.json();
-        localStorage.setItem("studybank_offline_catalog", JSON.stringify(catalogData));
-        flushPendingTelemetry();
-      } catch (err) {
-        const cached = localStorage.getItem("studybank_offline_catalog");
-        if (cached) catalogData = JSON.parse(cached);
-      }
-      initDefaultSelections();
-      renderSetupScreen();
-    }
-
-    function initDefaultSelections() {
-      if (!catalogData.majors.length) return;
-      const firstMajor = catalogData.majors[0];
-      state.major = firstMajor.major;
-      if (firstMajor.courses.length) {
-        const firstCourse = firstMajor.courses[0];
-        state.subject = firstCourse.subject;
-        state.selectedModules = new Set(firstCourse.modules.map(m => m.name));
-      }
-    }
-
-    function getCurrentCourseObj() {
-      const m = catalogData.majors.find(x => x.major === state.major);
-      if (!m) return null;
-      return m.courses.find(c => c.subject === state.subject) || m.courses[0] || null;
-    }
-
-    function renderSetupScreen() {
-      const majorEl = document.getElementById("majorList");
-      majorEl.innerHTML = "";
-      catalogData.majors.forEach(m => {
-        const btn = document.createElement("button");
-        btn.className = `pill ${m.major === state.major ? "active" : ""}`;
-        btn.textContent = m.major;
-        btn.onclick = () => {
-          state.major = m.major;
-          if (m.courses.length === 1) state.subject = m.courses[0].subject;
-          const c = getCurrentCourseObj();
-          if (c) state.selectedModules = new Set(c.modules.map(mod => mod.name));
-          renderSetupScreen();
-        };
-        majorEl.appendChild(btn);
-      });
-
-      const courseEl = document.getElementById("courseList");
-      courseEl.innerHTML = "";
-      const mObj = catalogData.majors.find(x => x.major === state.major);
-      if (mObj) {
-        mObj.courses.forEach(c => {
-          const btn = document.createElement("button");
-          btn.className = `pill ${c.subject === state.subject ? "active" : ""}`;
-          btn.textContent = `${c.subject} (${c.total_items})`;
-          btn.onclick = () => {
-            state.subject = c.subject;
-            state.selectedModules = new Set(c.modules.map(mod => mod.name));
-            renderSetupScreen();
-          };
-          courseEl.appendChild(btn);
-        });
+      function getSystemTheme() {
+        return window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark";
       }
 
-      const modEl = document.getElementById("moduleList");
-      modEl.innerHTML = "";
-      const cObj = getCurrentCourseObj();
-      if (cObj) {
-        cObj.modules.forEach(mod => {
-          const btn = document.createElement("button");
-          const isSel = state.selectedModules.has(mod.name);
-          btn.className = `pill ${isSel ? "active" : ""}`;
-          const count = state.itemType === "question" ? mod.questions : mod.flashcards;
-          btn.textContent = `${mod.name} (${count})`;
-          btn.onclick = () => {
-            if (state.selectedModules.has(mod.name)) {
-              if (state.selectedModules.size > 1) state.selectedModules.delete(mod.name);
-            } else {
-              state.selectedModules.add(mod.name);
+      function initTheme() {
+        const saved = localStorage.getItem("studybank_theme");
+        applyTheme(saved || getSystemTheme(), false);
+        window
+          .matchMedia("(prefers-color-scheme: light)")
+          .addEventListener("change", (e) => {
+            if (!localStorage.getItem("studybank_theme")) {
+              applyTheme(e.matches ? "light" : "dark", false);
             }
-            renderSetupScreen();
-          };
-          modEl.appendChild(btn);
-        });
+          });
       }
 
-      const qtEl = document.getElementById("questionTypeList");
-      qtEl.innerHTML = "";
-      Object.entries(QUESTION_TYPE_LABELS).forEach(([key, label]) => {
-        const btn = document.createElement("button");
-        btn.className = `pill ${state.selectedQuestionTypes.has(key) ? "active" : ""}`;
-        btn.textContent = label;
-        btn.onclick = () => {
-          if (state.selectedQuestionTypes.has(key)) {
-            if (state.selectedQuestionTypes.size > 1) state.selectedQuestionTypes.delete(key);
-          } else {
-            state.selectedQuestionTypes.add(key);
-          }
-          renderSetupScreen();
-        };
-        qtEl.appendChild(btn);
-      });
-    }
-
-    function toggleAllModules() {
-      const cObj = getCurrentCourseObj();
-      if (!cObj) return;
-      if (state.selectedModules.size === cObj.modules.length) {
-        state.selectedModules = new Set([cObj.modules[0].name]);
-      } else {
-        state.selectedModules = new Set(cObj.modules.map(m => m.name));
+      function toggleTheme() {
+        document.documentElement.classList.add("theme-transitioning");
+        const cur = document.body.getAttribute("data-theme") || "dark";
+        applyTheme(cur === "dark" ? "light" : "dark", true);
+        setTimeout(() => {
+          document.documentElement.classList.remove("theme-transitioning");
+        }, 380);
       }
-      renderSetupScreen();
-    }
 
-    function toggleAllQuestionTypes() {
-      const allKeys = Object.keys(QUESTION_TYPE_LABELS);
-      if (state.selectedQuestionTypes.size === allKeys.length) {
-        state.selectedQuestionTypes = new Set(["single_choice"]);
-      } else {
-        state.selectedQuestionTypes = new Set(allKeys);
-      }
-      renderSetupScreen();
-    }
-
-    function setPracticeMode(mode) {
-      state.itemType = mode;
-      document.getElementById("modeQuestionsBtn").classList.toggle("active", mode === "question");
-      document.getElementById("modeFlashcardsBtn").classList.toggle("active", mode === "content_note");
-      document.getElementById("questionTypeSection").classList.toggle("hidden", mode !== "question");
-      document.getElementById("flashcardStyleSection").classList.toggle("hidden", mode !== "content_note");
-      renderSetupScreen();
-    }
-
-    function setFlashcardStyle(style) {
-      state.flashcardStyle = style;
-      document.getElementById("fcStyleMixedBtn").classList.toggle("active", style === "mixed");
-      document.getElementById("fcStyleSimpleBtn").classList.toggle("active", style === "simple");
-    }
-
-    function setSessionSize(size) {
-      state.sessionSize = size;
-      document.querySelectorAll("[data-size]").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-size") === String(size));
-      });
-    }
-
-    function prepareFlashcardDeck(rawItems, targetSize) {
-      const modes = ["clipped", "blanks"];
-      const deck = [];
-      for (let i = 0; i < rawItems.length; i++) {
-        const chosenMode = state.flashcardStyle === "simple"
-          ? "simple"
-          : modes[Math.floor(Math.random() * modes.length)];
-        deck.push({ ...rawItems[i], fcMode: chosenMode });
-
-        if (state.flashcardStyle === "mixed" && i > 1 && Math.random() < 0.22) {
-          const prevIdx = Math.floor(Math.random() * i);
-          const prevCard = deck[prevIdx];
-          const oppositeMode = prevCard.fcMode === "clipped" ? "blanks" : "clipped";
-          deck.push({ ...rawItems[prevIdx], fcMode: oppositeMode });
+      function renderMath(el) {
+        if (window.renderMathInElement && el) {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+            ],
+            throwOnError: false,
+          });
         }
       }
-      const limit = targetSize === "infinite" ? deck.length : Math.min(Number(targetSize), deck.length);
-      return deck.slice(0, limit);
-    }
 
-    async function startNewSession(useRetakeWeights = false) {
-      const payload = {
-        major: state.major,
-        subject: state.subject,
-        modules: Array.from(state.selectedModules),
-        item_type: state.itemType,
-        question_types: Array.from(state.selectedQuestionTypes),
-        size: state.sessionSize,
-        previous_wrong_ids: useRetakeWeights ? state.lastWrongIds : [],
-        previous_right_ids: useRetakeWeights ? state.lastRightIds : []
-      };
-
-      let rawItems = [];
-      try {
-        const res = await fetch(`${API_BASE}/api/session`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error("Fallback to offline pool");
-        const data = await res.json();
-        rawItems = data.session_items;
-      } catch (err) {
-        let pool = catalogData.all_items.filter(it =>
-          it.major === state.major &&
-          it.subject === state.subject &&
-          it.item_type === state.itemType &&
-          it.modules.some(m => state.selectedModules.has(m)) &&
-          (state.itemType !== "question" || state.selectedQuestionTypes.has(it.question_type))
+      function normalizeAndShuffleOptions(item) {
+        if (!Array.isArray(item.options)) return [];
+        const correctSet = new Set(
+          Array.isArray(item.answer)
+            ? item.answer.map(String)
+            : [String(item.answer)],
         );
-        pool.sort(() => Math.random() - 0.5);
-        const limit = state.sessionSize === "infinite" ? pool.length : Math.min(Number(state.sessionSize), pool.length);
-        rawItems = pool.slice(0, limit);
-      }
 
-      if (!rawItems.length) {
-        alert("Nenhum item encontrado para os filtros selecionados.");
-        return;
-      }
-
-      state.sessionDeck = state.itemType === "content_note"
-        ? prepareFlashcardDeck(rawItems, state.sessionSize)
-        : rawItems;
-
-      launchDeck();
-    }
-
-    function launchDeck() {
-      state.currentIndex = 0;
-      state.cardStates = {};
-      state.sessionTelemetry = [];
-
-      document.getElementById("screenSetup").classList.add("hidden");
-      document.getElementById("screenResults").classList.add("hidden");
-      document.getElementById("screenPractice").classList.remove("hidden");
-      document.getElementById("exitSessionBtn").classList.remove("hidden");
-      document.getElementById("finishInfiniteBtn").classList.toggle("hidden", state.sessionSize !== "infinite");
-
-      renderSidebar();
-      renderCurrentCard();
-    }
-
-    function renderSidebar() {
-      const sb = document.getElementById("contextSidebar");
-      sb.innerHTML = "";
-      sb.classList.remove("hidden");
-
-      const pills = [state.major, state.subject, ...Array.from(state.selectedModules)];
-      pills.forEach(text => {
-        const div = document.createElement("div");
-        div.className = "sidebar-pill";
-        div.title = text;
-        div.textContent = text;
-        sb.appendChild(div);
-      });
-    }
-
-    function transformFlashcardFront(promptText, mode) {
-      if (mode === "simple") return promptText;
-      if (mode === "clipped") {
-        return promptText.split("\n").map((line, idx) => {
-          if (idx === 0) return line;
-          const colonIdx = line.indexOf(":");
-          if (colonIdx !== -1) {
-            return line.slice(0, colonIdx + 1) + "  [ ... ]";
+        const normalized = item.options.map((opt) => {
+          if (Array.isArray(opt) && opt.length >= 2) {
+            const cleanText = String(opt[0])
+              .replace(/^([A-E]|Option\s+[A-E]):\s*/i, "")
+              .trim();
+            return { text: cleanText, isCorrect: Boolean(opt[1]) };
           }
-          return line;
-        }).join("\n");
-      }
-      const tokens = promptText.split(/(\s+)/);
-      return tokens.map((tok, i) => {
-        const clean = tok.replace(/[.,;()]/g, "");
-        if (clean.length >= 5 && (i % 7 === 3 || /\d/.test(clean))) {
-          return "[ _____ ]";
+          const rawStr = String(opt);
+          const match = rawStr.match(/^([A-E]):\s*(.*)$/i);
+          if (match) {
+            const key = match[1].toUpperCase();
+            const cleanText = match[2].trim();
+            return {
+              text: cleanText,
+              isCorrect: correctSet.has(key) || correctSet.has(rawStr),
+            };
+          }
+          return { text: rawStr, isCorrect: correctSet.has(rawStr) };
+        });
+
+        if (item.question_type !== "true_false") {
+          for (let i = normalized.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [normalized[i], normalized[j]] = [normalized[j], normalized[i]];
+          }
         }
-        return tok;
-      }).join("");
-    }
-
-    function renderCurrentCard() {
-      const item = state.sessionDeck[state.currentIndex];
-      if (!state.cardStates[state.currentIndex]) {
-        state.cardStates[state.currentIndex] = {
-          answered: false,
-          outcome: null,
-          chosenIndices: new Set(),
-          shuffledOptions: normalizeAndShuffleOptions(item),
-          flipped: false,
-          showExp: false
-        };
+        return normalized;
       }
-      const cState = state.cardStates[state.currentIndex];
 
-      const typeLabel = state.itemType === "content_note"
-        ? "Content Flashcard"
-        : (QUESTION_TYPE_LABELS[item.question_type] || "Question");
-      document.getElementById("questionTypeIndicator").textContent = typeLabel;
+      async function loadCatalog() {
+        try {
+          const res = await fetch(`${API_BASE}/api/catalog`);
+          if (!res.ok) throw new Error("API offline");
+          catalogData = await res.json();
+          localStorage.setItem(
+            "studybank_offline_catalog",
+            JSON.stringify(catalogData),
+          );
+          flushPendingTelemetry();
+        } catch (err) {
+          const cached = localStorage.getItem("studybank_offline_catalog");
+          if (cached) catalogData = JSON.parse(cached);
+        }
+        initDefaultSelections();
+        renderSetupScreen();
+      }
 
-      const totalLabel = state.sessionSize === "infinite" ? "∞" : state.sessionDeck.length;
-      document.getElementById("progressCounter").textContent = `${state.currentIndex + 1} / ${totalLabel}`;
+      function initDefaultSelections() {
+        if (!catalogData.majors.length) return;
+        const firstMajor = catalogData.majors[0];
+        state.major = firstMajor.major;
+        state.selectedModules.clear();
+        // Auto-select only if there is 1 course; otherwise wait for user click to slide panel in
+        state.subject = firstMajor.courses.length === 1 ? firstMajor.courses[0].subject : "";
+        syncTopicsToVisible(true);
+      }
 
-      const diff = item.difficulty || 1;
-      document.getElementById("cardDifficultyStars").innerHTML =
-        `<span class="star-on">${"★".repeat(diff)}</span>` +
-        `<span class="star-off">${"★".repeat(5 - diff)}</span>`;
+      function getCurrentCourseObj() {
+        const m = catalogData.majors.find(x => x.major === state.major);
+        if (!m || !state.subject) return null;
+        return m.courses.find(c => c.subject === state.subject) || null;
+      }
 
-      const bubblesEl = document.getElementById("cardTagBubbles");
-      bubblesEl.innerHTML = "";
-      (item.tag_bubbles || []).forEach(b => {
-        const span = document.createElement("span");
-        span.className = "tag-bubble";
-        span.textContent = b;
-        bubblesEl.appendChild(span);
-      });
+      function getVisibleTopicGroups(cObj) {
+        if (!cObj) return [];
+        const mods = state.selectedModules.size === 0
+          ? cObj.modules
+          : cObj.modules.filter(m => state.selectedModules.has(m.name));
 
-      if (state.itemType === "content_note") {
-        document.getElementById("questionView").classList.add("hidden");
-        document.getElementById("flashcardView").classList.remove("hidden");
-        const bodyEl = document.getElementById("flashcardBody");
-        const hintEl = document.getElementById("flashcardFlipHint");
-        const gradeRow = document.getElementById("flashcardGradeRow");
+        return mods
+          .map(mod => {
+            const topics = (mod.topics || [])
+              .map(t => ({
+                ...t,
+                activeCount: state.itemType === "question" ? t.questions : t.flashcards
+              }))
+              .filter(t => t.activeCount > 0);
+            return { moduleName: mod.name, topics };
+          })
+          .filter(group => group.topics.length > 0);
+      }
 
-        if (cState.flipped || item.fcMode === "simple") {
-          bodyEl.textContent = item.prompt;
-          hintEl.textContent = item.fcMode === "simple" ? "Tap card to flip" : "Full note revealed (tap to flip back)";
-          gradeRow.classList.toggle("hidden", cState.answered);
+      function syncTopicsToVisible(resetToAll = true) {
+        const cObj = getCurrentCourseObj();
+        if (!cObj) {
+          state.selectedTopics.clear();
+          return;
+        }
+        const visiblePaths = getVisibleTopicGroups(cObj)
+          .flatMap(g => g.topics.map(t => t.full_path));
+
+        if (resetToAll) {
+          state.selectedTopics = new Set(visiblePaths);
         } else {
-          bodyEl.textContent = transformFlashcardFront(item.prompt, item.fcMode);
-          hintEl.textContent = "Tap anywhere on card (or Space) to flip";
-          gradeRow.classList.add("hidden");
+          state.selectedTopics = new Set(
+            [...state.selectedTopics].filter(p => visiblePaths.includes(p))
+          );
+          if (state.selectedTopics.size === 0 && visiblePaths.length > 0) {
+            state.selectedTopics = new Set(visiblePaths);
+          }
         }
-        renderMath(bodyEl);
-        return;
       }
 
-      // Question Mode
-      document.getElementById("flashcardView").classList.add("hidden");
-      document.getElementById("questionView").classList.remove("hidden");
+      function renderTopicsPanel(cObj) {
+        const layout = document.getElementById("screenSetup");
+        const list = document.getElementById("topicList");
+        const badge = document.getElementById("topicCountBadge");
+        const hint = document.getElementById("topicGuardHint");
 
-      const promptEl = document.getElementById("questionPrompt");
-      promptEl.textContent = item.prompt;
-      renderMath(promptEl);
+        if (!cObj) {
+          layout.classList.remove("has-topics");
+          list.innerHTML = "";
+          badge.textContent = "0 / 0";
+          hint.textContent = "";
+          return;
+        }
 
-      const isOptionType = ["true_false", "single_choice", "multiple_choice"].includes(item.question_type);
-      const stackEl = document.getElementById("optionsStack");
-      const verifyRow = document.getElementById("verifyMultiRow");
-      const openZone = document.getElementById("openEndedZone");
+        const groups = getVisibleTopicGroups(cObj);
+        const totalVisible = groups.reduce((acc, g) => acc + g.topics.length, 0);
 
-      stackEl.innerHTML = "";
+        list.innerHTML = "";
+        hint.textContent = "";
 
-      if (isOptionType && cState.shuffledOptions.length > 0) {
-        openZone.classList.add("hidden");
+        if (totalVisible === 0) {
+          list.innerHTML = `<div class="topic-empty">No items for this practice mode.</div>`;
+          badge.textContent = "0 / 0";
+          layout.classList.add("has-topics");
+          return;
+        }
 
-        cState.shuffledOptions.forEach((optObj, idx) => {
-          const btn = document.createElement("button");
-          btn.className = "option-pill";
-
-          if (!cState.answered) {
-            if (cState.chosenIndices.has(idx)) {
-              btn.classList.add("state-chosen");
-            }
-            btn.onclick = () => handleOptionClick(idx, item);
-          } else {
-            const wasChosen = cState.chosenIndices.has(idx);
-            const isCorrect = optObj.isCorrect;
-            if (wasChosen && isCorrect) {
-              btn.classList.add("state-chosen-correct");
-            } else if (wasChosen && !isCorrect) {
-              btn.classList.add("state-chosen-wrong");
-            } else if (!wasChosen && isCorrect) {
-              btn.classList.add("state-unchosen-correct");
-            }
+        const showModuleHeaders = groups.length > 1;
+        groups.forEach(group => {
+          if (showModuleHeaders) {
+            const header = document.createElement("div");
+            header.className = "topic-module-heading";
+            header.textContent = group.moduleName;
+            list.appendChild(header);
           }
 
-          btn.textContent = optObj.text;
-          stackEl.appendChild(btn);
-          renderMath(btn);
+          group.topics.forEach(topic => {
+            const label = document.createElement("label");
+            label.className = "topic-item";
+
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = state.selectedTopics.has(topic.full_path);
+
+            cb.addEventListener("change", () => {
+              if (!cb.checked && state.selectedTopics.size <= 1) {
+                cb.checked = true;
+                hint.textContent = "At least one topic must remain selected.";
+                return;
+              }
+              hint.textContent = "";
+              if (cb.checked) {
+                state.selectedTopics.add(topic.full_path);
+              } else {
+                state.selectedTopics.delete(topic.full_path);
+              }
+              badge.textContent = `${state.selectedTopics.size} / ${totalVisible}`;
+            });
+
+            const text = document.createElement("span");
+            text.textContent = `${topic.name} (${topic.activeCount})`;
+
+            label.appendChild(cb);
+            label.appendChild(text);
+            list.appendChild(label);
+          });
         });
 
-        verifyRow.classList.toggle(
-          "hidden",
-          item.question_type !== "multiple_choice" || cState.answered || cState.chosenIndices.size === 0
-        );
-      } else {
-        verifyRow.classList.add("hidden");
-        openZone.classList.remove("hidden");
-        document.getElementById("openEndedFrontText").classList.toggle("hidden", cState.flipped);
-        document.getElementById("openEndedBackContent").classList.toggle("hidden", !cState.flipped);
-        const ansEl = document.getElementById("openEndedAnswerText");
-        ansEl.textContent = typeof item.answer === "string" ? item.answer : JSON.stringify(item.answer);
-        renderMath(ansEl);
-        document.getElementById("selfGradeButtons").classList.toggle("hidden", !cState.flipped || cState.answered);
+        badge.textContent = `${state.selectedTopics.size} / ${totalVisible}`;
+        layout.classList.add("has-topics");
       }
 
-      const expBtn = document.getElementById("toggleExpBtn");
-      const expBox = document.getElementById("explanationBox");
-      expBtn.classList.toggle("hidden", !cState.answered || !item.explanation);
-      expBox.classList.toggle("hidden", !cState.showExp);
-      expBox.textContent = item.explanation || "";
-      renderMath(expBox);
-    }
+      function renderSetupScreen() {
+        const majorEl = document.getElementById("majorList");
+        majorEl.innerHTML = "";
+        catalogData.majors.forEach(m => {
+          const btn = document.createElement("button");
+          btn.className = `pill ${m.major === state.major ? "active" : ""}`;
+          btn.textContent = m.major;
+          btn.onclick = () => {
+            state.major = m.major;
+            state.subject = m.courses.length === 1 ? m.courses[0].subject : "";
+            state.selectedModules.clear();
+            syncTopicsToVisible(true);
+            renderSetupScreen();
+          };
+          majorEl.appendChild(btn);
+        });
 
-    function handleOptionClick(optIdx, item) {
-      const cState = state.cardStates[state.currentIndex];
-      if (cState.answered) return;
+        const courseEl = document.getElementById("courseList");
+        courseEl.innerHTML = "";
+        const mObj = catalogData.majors.find(x => x.major === state.major);
+        if (mObj) {
+          mObj.courses.forEach(c => {
+            const btn = document.createElement("button");
+            btn.className = `pill ${c.subject === state.subject ? "active" : ""}`;
+            btn.textContent = `${c.subject} (${c.total_items})`;
+            btn.onclick = () => {
+              state.subject = c.subject;
+              state.selectedModules.clear();
+              syncTopicsToVisible(true);
+              renderSetupScreen();
+            };
+            courseEl.appendChild(btn);
+          });
+        }
 
-      if (item.question_type === "multiple_choice") {
-        if (cState.chosenIndices.has(optIdx)) {
-          cState.chosenIndices.delete(optIdx);
+        const modEl = document.getElementById("moduleList");
+        modEl.innerHTML = "";
+        const cObj = getCurrentCourseObj();
+        if (cObj) {
+          cObj.modules.forEach(mod => {
+            const btn = document.createElement("button");
+            const isSel = state.selectedModules.has(mod.name);
+            btn.className = `pill ${isSel ? "active" : ""}`;
+            const count = state.itemType === "question" ? mod.questions : mod.flashcards;
+            btn.textContent = `${mod.name} (${count})`;
+            btn.onclick = () => {
+              if (state.selectedModules.has(mod.name)) {
+                state.selectedModules.delete(mod.name);
+              } else {
+                state.selectedModules.add(mod.name);
+              }
+              syncTopicsToVisible(true);
+              renderSetupScreen();
+            };
+            modEl.appendChild(btn);
+          });
+        }
+
+        const qtEl = document.getElementById("questionTypeList");
+        qtEl.innerHTML = "";
+        Object.entries(QUESTION_TYPE_LABELS).forEach(([key, label]) => {
+          const btn = document.createElement("button");
+          btn.className = `pill ${state.selectedQuestionTypes.has(key) ? "active" : ""}`;
+          btn.textContent = label;
+          btn.onclick = () => {
+            if (state.selectedQuestionTypes.has(key)) {
+              if (state.selectedQuestionTypes.size > 1) state.selectedQuestionTypes.delete(key);
+            } else {
+              state.selectedQuestionTypes.add(key);
+            }
+            renderSetupScreen();
+          };
+          qtEl.appendChild(btn);
+        });
+
+        renderTopicsPanel(cObj);
+      }
+
+      function toggleAllModules() {
+        const cObj = getCurrentCourseObj();
+        if (!cObj) return;
+        if (state.selectedModules.size > 0) {
+          // Return to default: no specific module selected (all topics shown)
+          state.selectedModules.clear();
+        } else {
+          state.selectedModules = new Set(cObj.modules.map(m => m.name));
+        }
+        syncTopicsToVisible(true);
+        renderSetupScreen();
+      }
+
+      function toggleAllQuestionTypes() {
+        const allKeys = Object.keys(QUESTION_TYPE_LABELS);
+        if (state.selectedQuestionTypes.size === allKeys.length) {
+          state.selectedQuestionTypes = new Set(["single_choice"]);
+        } else {
+          state.selectedQuestionTypes = new Set(allKeys);
+        }
+        renderSetupScreen();
+      }
+
+      function setPracticeMode(mode) {
+        state.itemType = mode;
+        document
+          .getElementById("modeQuestionsBtn")
+          .classList.toggle("active", mode === "question");
+        document
+          .getElementById("modeFlashcardsBtn")
+          .classList.toggle("active", mode === "content_note");
+        document
+          .getElementById("questionTypeSection")
+          .classList.toggle("hidden", mode !== "question");
+        document
+          .getElementById("flashcardStyleSection")
+          .classList.toggle("hidden", mode !== "content_note");
+        syncTopicsToVisible(true);
+        renderSetupScreen();
+      }
+
+      function setFlashcardStyle(style) {
+        state.flashcardStyle = style;
+        document
+          .getElementById("fcStyleMixedBtn")
+          .classList.toggle("active", style === "mixed");
+        document
+          .getElementById("fcStyleSimpleBtn")
+          .classList.toggle("active", style === "simple");
+      }
+
+      function setSessionSize(size) {
+        state.sessionSize = size;
+        document.querySelectorAll("[data-size]").forEach((btn) => {
+          btn.classList.toggle(
+            "active",
+            btn.getAttribute("data-size") === String(size),
+          );
+        });
+      }
+
+      function prepareFlashcardDeck(rawItems, targetSize) {
+        const modes = ["clipped", "blanks"];
+        const deck = [];
+        for (let i = 0; i < rawItems.length; i++) {
+          const chosenMode =
+            state.flashcardStyle === "simple"
+              ? "simple"
+              : modes[Math.floor(Math.random() * modes.length)];
+          deck.push({ ...rawItems[i], fcMode: chosenMode });
+
+          if (
+            state.flashcardStyle === "mixed" &&
+            i > 1 &&
+            Math.random() < 0.22
+          ) {
+            const prevIdx = Math.floor(Math.random() * i);
+            const prevCard = deck[prevIdx];
+            const oppositeMode =
+              prevCard.fcMode === "clipped" ? "blanks" : "clipped";
+            deck.push({ ...rawItems[prevIdx], fcMode: oppositeMode });
+          }
+        }
+        const limit =
+          targetSize === "infinite"
+            ? deck.length
+            : Math.min(Number(targetSize), deck.length);
+        return deck.slice(0, limit);
+      }
+
+      async function startNewSession(useRetakeWeights = false) {
+        if (!state.subject || state.selectedTopics.size === 0) {
+          alert("Select a course and at least one topic first.");
+          return;
+        }
+        const payload = {
+          major: state.major,
+          subject: state.subject,
+          modules: Array.from(state.selectedModules),
+          topics: Array.from(state.selectedTopics),
+          item_type: state.itemType,
+          question_types: Array.from(state.selectedQuestionTypes),
+          size: state.sessionSize,
+          previous_wrong_ids: useRetakeWeights ? state.lastWrongIds : [],
+          previous_right_ids: useRetakeWeights ? state.lastRightIds : [],
+        };
+
+        let rawItems = [];
+        try {
+          const res = await fetch(`${API_BASE}/api/session`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error("Fallback to offline pool");
+          const data = await res.json();
+          rawItems = data.session_items;
+        } catch (err) {
+          let pool = catalogData.all_items.filter(
+            (it) =>
+              it.major === state.major &&
+              it.subject === state.subject &&
+              it.item_type === state.itemType &&
+              (it.topics || []).some(t => state.selectedTopics.has(t)) &&
+              (state.itemType !== "question" ||
+                state.selectedQuestionTypes.has(it.question_type)),
+          );
+          pool.sort(() => Math.random() - 0.5);
+          const limit =
+            state.sessionSize === "infinite"
+              ? pool.length
+              : Math.min(Number(state.sessionSize), pool.length);
+          rawItems = pool.slice(0, limit);
+        }
+
+        if (!rawItems.length) {
+          alert("Nenhum item encontrado para os filtros selecionados.");
+          return;
+        }
+
+        state.sessionDeck =
+          state.itemType === "content_note"
+            ? prepareFlashcardDeck(rawItems, state.sessionSize)
+            : rawItems;
+
+        launchDeck();
+      }
+
+      function launchDeck() {
+        state.currentIndex = 0;
+        state.cardStates = {};
+        state.sessionTelemetry = [];
+
+        document.getElementById("screenSetup").classList.add("hidden");
+        document.getElementById("screenResults").classList.add("hidden");
+        document.getElementById("screenPractice").classList.remove("hidden");
+        document.getElementById("exitSessionBtn").classList.remove("hidden");
+        document
+          .getElementById("finishInfiniteBtn")
+          .classList.toggle("hidden", state.sessionSize !== "infinite");
+
+        renderSidebar();
+        renderCurrentCard();
+      }
+
+      function renderSidebar() {
+        const sb = document.getElementById("contextSidebar");
+        sb.innerHTML = "";
+        sb.classList.remove("hidden");
+
+        const pills = [
+          state.major,
+          state.subject,
+          ...Array.from(state.selectedModules),
+        ];
+        pills.forEach((text) => {
+          const div = document.createElement("div");
+          div.className = "sidebar-pill";
+          div.title = text;
+          div.textContent = text;
+          sb.appendChild(div);
+        });
+      }
+
+      function transformFlashcardFront(promptText, mode) {
+        if (mode === "simple") return promptText;
+        if (mode === "clipped") {
+          return promptText
+            .split("\n")
+            .map((line, idx) => {
+              if (idx === 0) return line;
+              const colonIdx = line.indexOf(":");
+              if (colonIdx !== -1) {
+                return line.slice(0, colonIdx + 1) + "  [ ... ]";
+              }
+              return line;
+            })
+            .join("\n");
+        }
+        const tokens = promptText.split(/(\s+)/);
+        return tokens
+          .map((tok, i) => {
+            const clean = tok.replace(/[.,;()]/g, "");
+            if (clean.length >= 5 && (i % 7 === 3 || /\d/.test(clean))) {
+              return "[ _____ ]";
+            }
+            return tok;
+          })
+          .join("");
+      }
+
+      function renderCurrentCard() {
+        const item = state.sessionDeck[state.currentIndex];
+        if (!state.cardStates[state.currentIndex]) {
+          state.cardStates[state.currentIndex] = {
+            answered: false,
+            outcome: null,
+            chosenIndices: new Set(),
+            shuffledOptions: normalizeAndShuffleOptions(item),
+            flipped: false,
+            showExp: false,
+          };
+        }
+        const cState = state.cardStates[state.currentIndex];
+
+        const typeLabel =
+          state.itemType === "content_note"
+            ? "Content Flashcard"
+            : QUESTION_TYPE_LABELS[item.question_type] || "Question";
+        document.getElementById("questionTypeIndicator").textContent =
+          typeLabel;
+
+        const totalLabel =
+          state.sessionSize === "infinite" ? "∞" : state.sessionDeck.length;
+        document.getElementById("progressCounter").textContent =
+          `${state.currentIndex + 1} / ${totalLabel}`;
+
+        const diff = item.difficulty || 1;
+        document.getElementById("cardDifficultyStars").innerHTML =
+          `<span class="star-on">${"★".repeat(diff)}</span>` +
+          `<span class="star-off">${"★".repeat(5 - diff)}</span>`;
+
+        const bubblesEl = document.getElementById("cardTagBubbles");
+        bubblesEl.innerHTML = "";
+        (item.tag_bubbles || []).forEach((b) => {
+          const span = document.createElement("span");
+          span.className = "tag-bubble";
+          span.textContent = b;
+          bubblesEl.appendChild(span);
+        });
+
+        if (state.itemType === "content_note") {
+          document.getElementById("questionView").classList.add("hidden");
+          document.getElementById("flashcardView").classList.remove("hidden");
+          const bodyEl = document.getElementById("flashcardBody");
+          const hintEl = document.getElementById("flashcardFlipHint");
+          const gradeRow = document.getElementById("flashcardGradeRow");
+
+          if (cState.flipped || item.fcMode === "simple") {
+            bodyEl.textContent = item.prompt;
+            hintEl.textContent =
+              item.fcMode === "simple"
+                ? "Tap card to flip"
+                : "Full note revealed (tap to flip back)";
+            gradeRow.classList.toggle("hidden", cState.answered);
+          } else {
+            bodyEl.textContent = transformFlashcardFront(
+              item.prompt,
+              item.fcMode,
+            );
+            hintEl.textContent = "Tap anywhere on card (or Space) to flip";
+            gradeRow.classList.add("hidden");
+          }
+          renderMath(bodyEl);
+          return;
+        }
+
+        // Question Mode
+        document.getElementById("flashcardView").classList.add("hidden");
+        document.getElementById("questionView").classList.remove("hidden");
+
+        const promptEl = document.getElementById("questionPrompt");
+        promptEl.textContent = item.prompt;
+        renderMath(promptEl);
+
+        const isOptionType = [
+          "true_false",
+          "single_choice",
+          "multiple_choice",
+        ].includes(item.question_type);
+        const stackEl = document.getElementById("optionsStack");
+        const verifyRow = document.getElementById("verifyMultiRow");
+        const openZone = document.getElementById("openEndedZone");
+
+        stackEl.innerHTML = "";
+
+        if (isOptionType && cState.shuffledOptions.length > 0) {
+          openZone.classList.add("hidden");
+
+          cState.shuffledOptions.forEach((optObj, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "option-pill";
+
+            if (!cState.answered) {
+              if (cState.chosenIndices.has(idx)) {
+                btn.classList.add("state-chosen");
+              }
+              btn.onclick = () => handleOptionClick(idx, item);
+            } else {
+              const wasChosen = cState.chosenIndices.has(idx);
+              const isCorrect = optObj.isCorrect;
+              if (wasChosen && isCorrect) {
+                btn.classList.add("state-chosen-correct");
+              } else if (wasChosen && !isCorrect) {
+                btn.classList.add("state-chosen-wrong");
+              } else if (!wasChosen && isCorrect) {
+                btn.classList.add("state-unchosen-correct");
+              }
+            }
+
+            btn.textContent = optObj.text;
+            stackEl.appendChild(btn);
+            renderMath(btn);
+          });
+
+          verifyRow.classList.toggle(
+            "hidden",
+            item.question_type !== "multiple_choice" ||
+              cState.answered ||
+              cState.chosenIndices.size === 0,
+          );
+        } else {
+          verifyRow.classList.add("hidden");
+          openZone.classList.remove("hidden");
+          document
+            .getElementById("openEndedFrontText")
+            .classList.toggle("hidden", cState.flipped);
+          document
+            .getElementById("openEndedBackContent")
+            .classList.toggle("hidden", !cState.flipped);
+          const ansEl = document.getElementById("openEndedAnswerText");
+          ansEl.textContent =
+            typeof item.answer === "string"
+              ? item.answer
+              : JSON.stringify(item.answer);
+          renderMath(ansEl);
+          document
+            .getElementById("selfGradeButtons")
+            .classList.toggle("hidden", !cState.flipped || cState.answered);
+        }
+
+        const expBtn = document.getElementById("toggleExpBtn");
+        const expBox = document.getElementById("explanationBox");
+        expBtn.classList.toggle(
+          "hidden",
+          !cState.answered || !item.explanation,
+        );
+        expBox.classList.toggle("hidden", !cState.showExp);
+        expBox.textContent = item.explanation || "";
+        renderMath(expBox);
+      }
+
+      function handleOptionClick(optIdx, item) {
+        const cState = state.cardStates[state.currentIndex];
+        if (cState.answered) return;
+
+        if (item.question_type === "multiple_choice") {
+          if (cState.chosenIndices.has(optIdx)) {
+            cState.chosenIndices.delete(optIdx);
+          } else {
+            cState.chosenIndices.add(optIdx);
+          }
+          renderCurrentCard();
         } else {
           cState.chosenIndices.add(optIdx);
+          cState.answered = true;
+          const isRight = Boolean(cState.shuffledOptions[optIdx].isCorrect);
+          cState.outcome = isRight ? "right" : "wrong";
+          logSessionAttempt(item.id, cState.outcome, item.question_type);
+          renderCurrentCard();
         }
-        renderCurrentCard();
-      } else {
-        cState.chosenIndices.add(optIdx);
+      }
+
+      function verifyMultipleChoice() {
+        const item = state.sessionDeck[state.currentIndex];
+        const cState = state.cardStates[state.currentIndex];
+        if (cState.answered || !cState.chosenIndices.size) return;
+
+        const isExactMatch = cState.shuffledOptions.every(
+          (opt, idx) => opt.isCorrect === cState.chosenIndices.has(idx),
+        );
+
         cState.answered = true;
-        const isRight = Boolean(cState.shuffledOptions[optIdx].isCorrect);
-        cState.outcome = isRight ? "right" : "wrong";
+        cState.outcome = isExactMatch ? "right" : "wrong";
         logSessionAttempt(item.id, cState.outcome, item.question_type);
         renderCurrentCard();
       }
-    }
 
-    function verifyMultipleChoice() {
-      const item = state.sessionDeck[state.currentIndex];
-      const cState = state.cardStates[state.currentIndex];
-      if (cState.answered || !cState.chosenIndices.size) return;
+      function triggerCardFlip() {
+        if (isAnimatingCard) return;
+        isAnimatingCard = true;
+        const cardEl = document.getElementById("screenPractice");
+        const cState = state.cardStates[state.currentIndex];
 
-      const isExactMatch = cState.shuffledOptions.every((opt, idx) =>
-        opt.isCorrect === cState.chosenIndices.has(idx)
-      );
-
-      cState.answered = true;
-      cState.outcome = isExactMatch ? "right" : "wrong";
-      logSessionAttempt(item.id, cState.outcome, item.question_type);
-      renderCurrentCard();
-    }
-
-    function triggerCardFlip() {
-      if (isAnimatingCard) return;
-      isAnimatingCard = true;
-      const cardEl = document.getElementById("screenPractice");
-      const cState = state.cardStates[state.currentIndex];
-
-      cardEl.classList.add("flip-out");
-      setTimeout(() => {
-        cState.flipped = !cState.flipped;
-        renderCurrentCard();
-        cardEl.classList.remove("flip-out");
-        cardEl.classList.add("flip-in");
-        requestAnimationFrame(() => {
+        cardEl.classList.add("flip-out");
+        setTimeout(() => {
+          cState.flipped = !cState.flipped;
+          renderCurrentCard();
+          cardEl.classList.remove("flip-out");
+          cardEl.classList.add("flip-in");
           requestAnimationFrame(() => {
-            cardEl.classList.remove("flip-in");
-            setTimeout(() => { isAnimatingCard = false; }, 160);
+            requestAnimationFrame(() => {
+              cardEl.classList.remove("flip-in");
+              setTimeout(() => {
+                isAnimatingCard = false;
+              }, 160);
+            });
           });
-        });
-      }, 145);
-    }
+        }, 145);
+      }
 
-    function gradeNonOption(outcome) {
-      const item = state.sessionDeck[state.currentIndex];
-      const cState = state.cardStates[state.currentIndex];
-      cState.answered = true;
-      cState.outcome = outcome;
-      logSessionAttempt(item.id, outcome, item.question_type || "flashcard");
-      renderCurrentCard();
-    }
-
-    function toggleExplanation() {
-      const cState = state.cardStates[state.currentIndex];
-      cState.showExp = !cState.showExp;
-      renderCurrentCard();
-    }
-
-    function logSessionAttempt(itemId, outcome, qType) {
-      state.sessionTelemetry.push({
-        item_id: itemId,
-        outcome: outcome,
-        question_type: qType || "flashcard"
-      });
-    }
-
-    function animateCardSlide(direction, updateIndexCallback) {
-      if (isAnimatingCard) return;
-      isAnimatingCard = true;
-      const cardEl = document.getElementById("screenPractice");
-      const outClass = direction === "next" ? "throw-left" : "throw-right";
-      const inClass = direction === "next" ? "enter-from-right" : "enter-from-left";
-
-      cardEl.classList.add(outClass);
-      setTimeout(() => {
-        updateIndexCallback();
+      function gradeNonOption(outcome) {
+        const item = state.sessionDeck[state.currentIndex];
+        const cState = state.cardStates[state.currentIndex];
+        cState.answered = true;
+        cState.outcome = outcome;
+        logSessionAttempt(item.id, outcome, item.question_type || "flashcard");
         renderCurrentCard();
-        cardEl.classList.remove(outClass);
-        cardEl.classList.add(inClass);
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            cardEl.classList.remove(inClass);
-            setTimeout(() => { isAnimatingCard = false; }, 220);
-          });
-        });
-      }, 190);
-    }
+      }
 
-    function prevCard() {
-      if (state.currentIndex > 0) {
-        animateCardSlide("prev", () => {
-          state.currentIndex--;
+      function toggleExplanation() {
+        const cState = state.cardStates[state.currentIndex];
+        cState.showExp = !cState.showExp;
+        renderCurrentCard();
+      }
+
+      function logSessionAttempt(itemId, outcome, qType) {
+        state.sessionTelemetry.push({
+          item_id: itemId,
+          outcome: outcome,
+          question_type: qType || "flashcard",
         });
       }
-    }
 
-    function nextCard() {
-      if (state.currentIndex < state.sessionDeck.length - 1) {
-        animateCardSlide("next", () => {
-          state.currentIndex++;
-        });
-      } else if (state.sessionSize === "infinite") {
-        animateCardSlide("next", () => {
-          state.sessionDeck.sort(() => Math.random() - 0.5);
-          state.currentIndex = 0;
-          state.cardStates = {};
-        });
-      } else {
-        finishSession();
+      function animateCardSlide(direction, updateIndexCallback) {
+        if (isAnimatingCard) return;
+        isAnimatingCard = true;
+        const cardEl = document.getElementById("screenPractice");
+        const outClass = direction === "next" ? "throw-left" : "throw-right";
+        const inClass =
+          direction === "next" ? "enter-from-right" : "enter-from-left";
+
+        cardEl.classList.add(outClass);
+        setTimeout(() => {
+          updateIndexCallback();
+          renderCurrentCard();
+          cardEl.classList.remove(outClass);
+          cardEl.classList.add(inClass);
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              cardEl.classList.remove(inClass);
+              setTimeout(() => {
+                isAnimatingCard = false;
+              }, 220);
+            });
+          });
+        }, 190);
       }
-    }
 
-    function abortSession() {
-      state.sessionTelemetry = [];
-      exitToSetup();
-    }
+      function prevCard() {
+        if (state.currentIndex > 0) {
+          animateCardSlide("prev", () => {
+            state.currentIndex--;
+          });
+        }
+      }
 
-    function finishSession() {
-      document.getElementById("screenPractice").classList.add("hidden");
-      document.getElementById("exitSessionBtn").classList.add("hidden");
-      document.getElementById("finishInfiniteBtn").classList.add("hidden");
-      document.getElementById("screenResults").classList.remove("hidden");
+      function nextCard() {
+        if (state.currentIndex < state.sessionDeck.length - 1) {
+          animateCardSlide("next", () => {
+            state.currentIndex++;
+          });
+        } else if (state.sessionSize === "infinite") {
+          animateCardSlide("next", () => {
+            state.sessionDeck.sort(() => Math.random() - 0.5);
+            state.currentIndex = 0;
+            state.cardStates = {};
+          });
+        } else {
+          finishSession();
+        }
+      }
 
-      const total = state.sessionTelemetry.length;
-      const right = state.sessionTelemetry.filter(x => x.outcome === "right").length;
-      const wrong = state.sessionTelemetry.filter(x => x.outcome === "wrong").length;
-      const pct = total > 0 ? Math.round((right / total) * 100) : 0;
+      function abortSession() {
+        state.sessionTelemetry = [];
+        exitToSetup();
+      }
 
-      state.lastWrongIds = state.sessionTelemetry.filter(x => x.outcome === "wrong").map(x => x.item_id);
-      state.lastRightIds = state.sessionTelemetry.filter(x => x.outcome === "right").map(x => x.item_id);
+      function finishSession() {
+        document.getElementById("screenPractice").classList.add("hidden");
+        document.getElementById("exitSessionBtn").classList.add("hidden");
+        document.getElementById("finishInfiniteBtn").classList.add("hidden");
+        document.getElementById("screenResults").classList.remove("hidden");
 
-      document.getElementById("resultsAccuracyText").textContent = `${pct}% Session Accuracy`;
-      document.getElementById("resultsProgressBar").style.width = `${pct}%`;
-      document.getElementById("resCorrectCount").textContent = right;
-      document.getElementById("resWrongCount").textContent = wrong;
-      document.getElementById("resTotalCount").textContent = total;
+        const total = state.sessionTelemetry.length;
+        const right = state.sessionTelemetry.filter(
+          (x) => x.outcome === "right",
+        ).length;
+        const wrong = state.sessionTelemetry.filter(
+          (x) => x.outcome === "wrong",
+        ).length;
+        const pct = total > 0 ? Math.round((right / total) * 100) : 0;
 
-      const byType = {};
-      state.sessionTelemetry.forEach(t => {
-        const key = QUESTION_TYPE_LABELS[t.question_type] || "Flashcard";
-        if (!byType[key]) byType[key] = { right: 0, total: 0 };
-        byType[key].total++;
-        if (t.outcome === "right") byType[key].right++;
-      });
+        state.lastWrongIds = state.sessionTelemetry
+          .filter((x) => x.outcome === "wrong")
+          .map((x) => x.item_id);
+        state.lastRightIds = state.sessionTelemetry
+          .filter((x) => x.outcome === "right")
+          .map((x) => x.item_id);
 
-      const bList = document.getElementById("resultsBreakdownList");
-      bList.innerHTML = "";
-      Object.entries(byType).forEach(([label, stats]) => {
-        const bPct = Math.round((stats.right / stats.total) * 100);
-        const row = document.createElement("div");
-        row.innerHTML = `
+        document.getElementById("resultsAccuracyText").textContent =
+          `${pct}% Session Accuracy`;
+        document.getElementById("resultsProgressBar").style.width = `${pct}%`;
+        document.getElementById("resCorrectCount").textContent = right;
+        document.getElementById("resWrongCount").textContent = wrong;
+        document.getElementById("resTotalCount").textContent = total;
+
+        const byType = {};
+        state.sessionTelemetry.forEach((t) => {
+          const key = QUESTION_TYPE_LABELS[t.question_type] || "Flashcard";
+          if (!byType[key]) byType[key] = { right: 0, total: 0 };
+          byType[key].total++;
+          if (t.outcome === "right") byType[key].right++;
+        });
+
+        const bList = document.getElementById("resultsBreakdownList");
+        bList.innerHTML = "";
+        Object.entries(byType).forEach(([label, stats]) => {
+          const bPct = Math.round((stats.right / stats.total) * 100);
+          const row = document.createElement("div");
+          row.innerHTML = `
           <div class="breakdown-item-top">
             <span>${label}</span>
             <span>${stats.right}/${stats.total}</span>
@@ -961,80 +1394,105 @@
             <div class="progress-fill" style="width: ${bPct}%; background: var(--bg-pill-active);"></div>
           </div>
         `;
-        bList.appendChild(row);
+          bList.appendChild(row);
+        });
+
+        queueAndFlushTelemetry(state.sessionTelemetry);
+      }
+
+      async function queueAndFlushTelemetry(attempts) {
+        if (!attempts || !attempts.length) return;
+        const pending = JSON.parse(
+          localStorage.getItem("studybank_pending_telemetry") || "[]",
+        );
+        const merged = pending.concat(
+          attempts.map((a) => ({ item_id: a.item_id, outcome: a.outcome })),
+        );
+        localStorage.setItem(
+          "studybank_pending_telemetry",
+          JSON.stringify(merged),
+        );
+        await flushPendingTelemetry();
+      }
+
+      async function flushPendingTelemetry() {
+        const pending = JSON.parse(
+          localStorage.getItem("studybank_pending_telemetry") || "[]",
+        );
+        if (!pending.length) return;
+        try {
+          const res = await fetch(`${API_BASE}/api/telemetry/batch`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ attempts: pending }),
+          });
+          if (res.ok) {
+            localStorage.removeItem("studybank_pending_telemetry");
+          }
+        } catch (e) {}
+      }
+
+      function repeatSameSession() {
+        launchDeck();
+      }
+
+      function retakeMixSession() {
+        startNewSession(true);
+      }
+
+      function exitToSetup() {
+        document.getElementById("screenPractice").classList.add("hidden");
+        document.getElementById("screenResults").classList.add("hidden");
+        document.getElementById("contextSidebar").classList.add("hidden");
+        document.getElementById("exitSessionBtn").classList.add("hidden");
+        document.getElementById("finishInfiniteBtn").classList.add("hidden");
+        document.getElementById("screenSetup").classList.remove("hidden");
+        renderSetupScreen();
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (
+          document.getElementById("screenPractice").classList.contains("hidden")
+        )
+          return;
+        if (e.key === "ArrowRight") nextCard();
+        if (e.key === "ArrowLeft") prevCard();
+        if (e.key === " ") {
+          e.preventDefault();
+          triggerCardFlip();
+        }
       });
 
-      queueAndFlushTelemetry(state.sessionTelemetry);
-    }
+      let touchStartX = 0;
+      document.addEventListener(
+        "touchstart",
+        (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        },
+        { passive: true },
+      );
 
-    async function queueAndFlushTelemetry(attempts) {
-      if (!attempts || !attempts.length) return;
-      const pending = JSON.parse(localStorage.getItem("studybank_pending_telemetry") || "[]");
-      const merged = pending.concat(attempts.map(a => ({ item_id: a.item_id, outcome: a.outcome })));
-      localStorage.setItem("studybank_pending_telemetry", JSON.stringify(merged));
-      await flushPendingTelemetry();
-    }
+      document.addEventListener(
+        "touchend",
+        (e) => {
+          if (
+            document
+              .getElementById("screenPractice")
+              .classList.contains("hidden")
+          )
+            return;
+          const dx = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(dx) > 65) {
+            if (dx < 0) nextCard();
+            else prevCard();
+          }
+        },
+        { passive: true },
+      );
 
-    async function flushPendingTelemetry() {
-      const pending = JSON.parse(localStorage.getItem("studybank_pending_telemetry") || "[]");
-      if (!pending.length) return;
-      try {
-        const res = await fetch(`${API_BASE}/api/telemetry/batch`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ attempts: pending })
-        });
-        if (res.ok) {
-          localStorage.removeItem("studybank_pending_telemetry");
-        }
-      } catch (e) {}
-    }
-
-    function repeatSameSession() {
-      launchDeck();
-    }
-
-    function retakeMixSession() {
-      startNewSession(true);
-    }
-
-    function exitToSetup() {
-      document.getElementById("screenPractice").classList.add("hidden");
-      document.getElementById("screenResults").classList.add("hidden");
-      document.getElementById("contextSidebar").classList.add("hidden");
-      document.getElementById("exitSessionBtn").classList.add("hidden");
-      document.getElementById("finishInfiniteBtn").classList.add("hidden");
-      document.getElementById("screenSetup").classList.remove("hidden");
-      renderSetupScreen();
-    }
-
-    document.addEventListener("keydown", e => {
-      if (document.getElementById("screenPractice").classList.contains("hidden")) return;
-      if (e.key === "ArrowRight") nextCard();
-      if (e.key === "ArrowLeft") prevCard();
-      if (e.key === " ") {
-        e.preventDefault();
-        triggerCardFlip();
-      }
-    });
-
-    let touchStartX = 0;
-    document.addEventListener("touchstart", e => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
-    document.addEventListener("touchend", e => {
-      if (document.getElementById("screenPractice").classList.contains("hidden")) return;
-      const dx = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(dx) > 65) {
-        if (dx < 0) nextCard();
-        else prevCard();
-      }
-    }, { passive: true });
-
-    initTheme();
-    initOrganicDotMatrix();
-    loadCatalog();
-  </script>
-    </body>
+      initTheme();
+      initOrganicDotMatrix();
+      loadCatalog();
+    </script>
+  </body>
 </html>
