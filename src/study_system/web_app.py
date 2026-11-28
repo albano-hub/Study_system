@@ -25,11 +25,13 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-print(f"[StudyBank] Active DB: {os.environ.get('STUDYBANK_DB_PATH', DEFAULT_DB_PATH)}")
+print(
+    f"[StudyBank] Active DB: {os.environ.get('STUDYBANK_DB_PATH') or DEFAULT_DB_PATH}"
+)
 
 
 def get_db() -> StudyBankDB:
-    db_path = Path(os.environ.get("STUDYBANK_DB_PATH", DEFAULT_DB_PATH))
+    db_path = Path(os.environ.get("STUDYBANK_DB_PATH") or DEFAULT_DB_PATH)
     return StudyBankDB(db_path=db_path)
 
 
