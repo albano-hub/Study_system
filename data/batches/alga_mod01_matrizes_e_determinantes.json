@@ -1,0 +1,2137 @@
+[
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Corpo dos Reais > Axiomas e Propriedades de Corpo"
+      ],
+      "related_content_labels": [
+        "operacao_binaria",
+        "axiomas_de_corpo",
+        "conjuntos_numericos"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides002_ALGA I_26.27_Matrizes e Operações.pdf",
+        "location": "Aula 01, Slides 4-6"
+      },
+      "prompt": "Noção de Corpo $(\\mathbb{F}, +, \\times)$:\n- Operação binária em $\\mathbb{X} \\neq \\emptyset$: $\\forall a, b \\in \\mathbb{X}$, $a * b \\in \\mathbb{X}$ (fecho).\n- Axiomas da Adição (+): (1) Associatividade; (2) Elemento neutro aditivo $e_+ = 0$; (3) Existência de simétrico $-a$ para todo $a$; (4) Comutatividade.\n- Axiomas da Multiplicação ($\\times$): (5) Associatividade; (6) Distributividade de $\\times$ relativamente a $+$; (7) Elemento neutro multiplicativo $e_\\times = 1$; (8) Comutatividade; (9) Existência de inverso multiplicativo $a^{-1}$ para todo $a \\neq 0$.\n- Exemplos clássicos: $\\mathbb{N}$ falha (2, 3, 9) e $\\mathbb{Z}$ falha (9), logo não são corpos; $\\mathbb{Q}$ e $\\mathbb{R}$ satisfazem os 9 axiomas, sendo corpos.",
+      "options": null,
+      "answer": null,
+      "explanation": "Resumo dos 9 axiomas que definem um corpo e da comparação entre N, Z, Q e R apresentada na Aula 01."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Definição, Tipos, Submatrizes e Igualdade"
+      ],
+      "related_content_labels": [
+        "classificacao_matrizes",
+        "traco_matriz",
+        "matriz_triangular"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides002_ALGA I_26.27_Matrizes e Operações.pdf",
+        "location": "Aula 01, Slides 8-19"
+      },
+      "prompt": "Tipos Fundamentais de Matrizes Reais $A = [a_{ij}]_{m \\times n} \\in \\mathbb{R}^{m \\times n}$:\n- Forma: matriz linha ($m=1$), matriz coluna ($n=1$), retangular ($m \\neq n$), quadrada de ordem $n$ ($m=n$), matriz nula ($0_{m \\times n}$ ou $0_n$).\n- Elementos de matriz quadrada: diagonal principal ($a_{11}, a_{22}, \\dots, a_{nn}$) e traço $\\operatorname{tr}(A) = \\sum_{i=1}^{n} a_{ii}$.\n- Diagonal: $a_{ij} = 0$ sempre que $i \\neq j$ (as entradas da diagonal podem ser zero).\n- Escalar: matriz diagonal com $a_{11} = a_{22} = \\dots = a_{nn}$ (inclui a matriz nula $0_n$).\n- Identidade $I_n$: matriz escalar com entradas diagonais iguais a $1$.\n- Triangular superior: $a_{ij} = 0$ sempre que $i > j$ (zeros abaixo da diagonal).\n- Triangular inferior: $a_{ij} = 0$ sempre que $i < j$ (zeros acima da diagonal).\n- Nota: toda a matriz diagonal é simultaneamente triangular superior e triangular inferior.",
+      "options": null,
+      "answer": null,
+      "explanation": "Classificação completa de matrizes reais e casos particulares destacados na Aula 01."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Definição, Tipos, Submatrizes e Igualdade"
+      ],
+      "related_content_labels": [
+        "submatrizes",
+        "notacao_colchetes_parenteses"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides002_ALGA I_26.27_Matrizes e Operações.pdf",
+        "location": "Aula 01, Slides 13-14"
+      },
+      "prompt": "Notação de Submatrizes (Distinção Crítica para Testes):\n- Seleção por parênteses retos $A[i_1, \\dots, i_p \\mid j_1, \\dots, j_q]$: submatriz $p \\times q$ formada pelos elementos na interseção das linhas $i_1, \\dots, i_p$ e colunas $j_1, \\dots, j_q$ (mantém os índices indicados).\n- Eliminação por parênteses curvos $A(i_1, \\dots, i_p \\mid j_1, \\dots, j_q)$: submatriz obtida suprimindo as linhas $i_1, \\dots, i_p$ e as colunas $j_1, \\dots, j_q$ (remove os índices indicados).\n- Aplicação direta: no Teorema de Laplace, o menor complementar usa $A(i \\mid j)$, obtida eliminando a linha $i$ e a coluna $j$.",
+      "options": null,
+      "answer": null,
+      "explanation": "Distinção rigorosa entre as duas notações de submatrizes frequentemente cobradas em conjunto nos testes da Uni-CV."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Soma, Produto por Escalar, Multiplicação, Transposta e Potências"
+      ],
+      "related_content_labels": [
+        "transposta",
+        "matriz_simetrica",
+        "matriz_antisimetrica",
+        "decomposicao_simetrica"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides002_ALGA I_26.27_Matrizes e Operações.pdf",
+        "location": "Aula 01, Slides 21, 24, 27-28, 34 e Ficha 1 Ex. 20"
+      },
+      "prompt": "Transposição, Matrizes Simétricas e Anti-Simétricas:\n- Propriedades da transposta: $(A^t)^t = A$; $(A \\pm B)^t = A^t \\pm B^t$; $(\\lambda A)^t = \\lambda A^t$; $(AB)^t = B^t A^t$ (inverte a ordem).\n- Simétrica ($A^t = A$): diagonal principal arbitrária e $a_{ij} = a_{ji}$. Se $A, B$ são simétricas, então $A^t$, $A \\pm B$ e $\\lambda A$ são simétricas; porém, $AB$ só é simétrica se $AB = BA$.\n- Anti-simétrica / hemi-simétrica ($A^t = -A$): entradas da diagonal principal obrigatoriamente nulas ($a_{ii} = 0$) e $a_{ij} = -a_{ji}$.\n- Proposição 2.2: para qualquer $A \\in \\mathbb{R}^{m \\times n}$, os produtos $AA^t$ e $A^tA$ são sempre matrizes simétricas.\n- Decomposição única: toda a matriz quadrada $A$ escreve-se de modo único como $A = B + C$, com $B = \\frac{1}{2}(A + A^t)$ (simétrica) e $C = \\frac{1}{2}(A - A^t)$ (anti-simétrica).",
+      "options": null,
+      "answer": null,
+      "explanation": "Reúne os Teoremas 2.2, 2.3 e 2.4, a Proposição 2.2 e a decomposição simétrica/anti-simétrica da Ficha 1 e do Teste 1 (2020)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Soma, Produto por Escalar, Multiplicação, Transposta e Potências"
+      ],
+      "related_content_labels": [
+        "produto_matrizes",
+        "matrizes_comutaveis",
+        "propriedades_algebricas"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides002_ALGA I_26.27_Matrizes e Operações.pdf",
+        "location": "Aula 01, Slides 25, 31-35 e Ficha 1 Ex. 18-19"
+      },
+      "prompt": "Multiplicação de Matrizes e Armadilhas Algébricas (Teorema 2.4):\n- Condição de existência: $A_{m \\times n} B_{n \\times p} = C_{m \\times p}$, com $c_{ij} = \\sum_{k=1}^{n} a_{ik} b_{kj}$.\n- Propriedades válidas: associatividade $(AB)C = A(BC)$; distributividades à esquerda e à direita; $\\alpha(AB) = (\\alpha A)B = A(\\alpha B)$; elementos neutros $I_m A = A = A I_n$; elementos absorventes $0_{p \\times m} A = 0_{p \\times n}$ e $A 0_{n \\times p} = 0_{m \\times p}$.\n- Falhas face aos números reais: (1) não comutatividade ($AB$ pode existir sem $BA$ existir, ou $AB \\neq BA$); (2) divisores de zero ($AB = 0$ não implica $A = 0$ ou $B = 0$); (3) sem lei do cancelamento geral ($AB = AC$ com $A \\neq 0$ não implica $B = C$, salvo se $A$ for regular).\n- Matrizes comutáveis: $AB = BA$ exige que $A$ e $B$ sejam quadradas da mesma ordem; além disso, $(A-B)(A+B) = A^2 - B^2 \\Leftrightarrow AB = BA$.",
+      "options": null,
+      "answer": null,
+      "explanation": "Consolida as propriedades da multiplicação e as diferenças críticas face à aritmética de escalares reais."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Polinómios de Matrizes e Classes Especiais"
+      ],
+      "related_content_labels": [
+        "matriz_idempotente",
+        "matriz_involutoria",
+        "matriz_nilpotente",
+        "polinomio_matriz"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 1.pdf",
+        "location": "Exercícios 7, 12, 15, 16 e 17"
+      },
+      "prompt": "Polinómios de Matrizes e Classes Especiais (Ficha Prática N.º 1):\n- Polinómio matricial: para $f(x) = a_n x^n + \\dots + a_1 x + a_0$ e $A \\in \\mathbb{R}^{n \\times n}$, define-se $f(A) = a_n A^n + \\dots + a_1 A + a_0 I_n$ (o termo independente multiplica por $I_n$!). Diz-se que $A$ é zero de $f$ se $f(A) = 0_n$.\n- Potência de matriz diagonal: se $D = \\operatorname{diag}(d_1, \\dots, d_n)$, então $D^k = \\operatorname{diag}(d_1^k, \\dots, d_n^k)$ para todo $k \\in \\mathbb{N}$.\n- Idempotente: $E^2 = E$. Propriedades: $I - E$ e $E^t$ são também idempotentes; se $BA = I$, então $AB$ é idempotente.\n- Involuntória (involutiva): $A^2 = I_n$ (logo é sempre invertível com $A^{-1} = A$ e $|A| = \\pm 1$).\n- Nilpotente de ordem $p$: existe um menor inteiro $p \\in \\mathbb{N}$ tal que $A^p = 0_n$ (e $A^{p-1} \\neq 0_n$); toda a matriz nilpotente tem $|A| = 0$ (singular).",
+      "options": null,
+      "answer": null,
+      "explanation": "Resumo das famílias especiais de matrizes quadradas trabalhadas na Ficha 1 e frequentemente usadas em testes de determinantes e inversas."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Escalonamento e Característica > Operações Elementares e Forma de Escada"
+      ],
+      "related_content_labels": [
+        "operacoes_elementares",
+        "forma_escalonada",
+        "forma_escalonada_reduzida",
+        "unicidade"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides003_ALGA I_26.27_Escalonada.pdf",
+        "location": "Aula 02, Slides 3-4, 9-12"
+      },
+      "prompt": "Operações Elementares sobre Linhas, Forma Escalonada e Unicidade:\n- Operações Elementares (OE): OE1: $L_i \\leftrightarrow L_k$ (troca de linhas); OE2: $L_i \\leftarrow \\lambda L_i$ com $\\lambda \\neq 0$; OE3: $L_i \\leftarrow L_i + \\lambda L_k$ ($i \\neq k$, $\\lambda \\in \\mathbb{R}$).\n- Forma escalonada (forma de escada): (i) linhas nulas surgem abaixo das não nulas; (ii) o primeiro elemento não nulo de cada linha (pivô) situa-se numa coluna estritamente mais à esquerda que os pivôs das linhas seguintes.\n- Forma escalonada reduzida: além de escalonada, cada pivô é igual a $1$ e é a única entrada não nula da sua coluna.\n- Casos especiais: qualquer matriz nula está na forma escalonada e escalonada reduzida; qualquer matriz linha está na forma escalonada (e na reduzida sse o pivô for $1$ ou for nula).\n- Unicidade (Nota 2.1): a forma escalonada de uma matriz NÃO é única, mas a forma escalonada reduzida É ÚNICA.",
+      "options": null,
+      "answer": null,
+      "explanation": "Critérios exatos de reconhecimento da forma escalonada vs. reduzida e a propriedade de unicidade cobrada na Ficha 2."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Escalonamento e Característica > Característica, Propriedades e Discussão com Parâmetros"
+      ],
+      "related_content_labels": [
+        "caracteristica_matriz",
+        "propriedades_c1_c4",
+        "invariancia_caracteristica"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides003_ALGA I_26.27_Escalonada.pdf",
+        "location": "Aula 02, Slides 14-16 e Ficha 2 Ex. 5"
+      },
+      "prompt": "Característica de uma Matriz $c(A)$ e Propriedades (Teorema 3.2):\n- Definição: $c(A)$ (ou $r(A)$) é o número de linhas não nulas (equivalente ao número de pivôs) de qualquer forma escalonada equivalente a $A$. Pelo Teorema 3.1, este número é invariante face à sequência de operações elementares.\n- Propriedades (para $A \\in \\mathbb{R}^{m \\times n}$, $B \\in \\mathbb{R}^{n \\times p}$ e $\\lambda \\in \\mathbb{R} \\setminus \\{0\\}$):\n  (C1) $c(A) \\le m$ e $c(A) \\le n$, isto é, $c(A) \\le \\min(m, n)$.\n  (C2) $c(\\lambda A) = c(A)$ (exige $\\lambda \\neq 0$; para $\\lambda = 0$, $c(0A) = 0$).\n  (C3) $c(AB) \\le c(A)$ e $c(AB) \\le c(B)$, isto é, $c(AB) \\le \\min(c(A), c(B))$.\n  (C4) $c(A^t) = c(A)$.\n- Atenção: em geral, $c(A + B) \\neq c(A) + c(B)$ (vale apenas $c(A+B) \\le c(A) + c(B)$). Se todas as entradas de $A \\neq 0$ são iguais, então $c(A) = 1$.",
+      "options": null,
+      "answer": null,
+      "explanation": "Reúne as propriedades C1 a C4 da Aula 02 e os resultados teóricos da Ficha 2."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Definição, Propriedades e Equações Matriciais"
+      ],
+      "related_content_labels": [
+        "matriz_regular",
+        "unicidade_inversa",
+        "propriedades_p1_p7"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slide004_Matrizes_Regulares_v2.pdf",
+        "location": "Aula 04, Slides 5-13"
+      },
+      "prompt": "Matrizes Invertíveis (Regulares) e Propriedades P1-P7 (Teorema 2.1):\n- Definição: $A \\in \\mathbb{R}^{n \\times n}$ é regular (invertível) se existe $B \\in \\mathbb{R}^{n \\times n}$ tal que $AB = BA = I_n$. Matrizes retangulares nunca são invertíveis; se não existir $B$, $A$ diz-se singular.\n- Unicidade e suficiência unilateral: se $A$ é quadrada de ordem $n$, $A^{-1}$ é única e $AB = I_n \\Leftrightarrow BA = I_n$ (basta verificar um dos produtos).\n- Propriedades (P1-P7):\n  P1) $(A^{-1})^{-1} = A$.\n  P2) $(AB)^{-1} = B^{-1} A^{-1}$ (a ordem troca!).\n  P3) $(A^t)^{-1} = (A^{-1})^t$.\n  P4) $I_n^{-1} = I_n$.\n  P5) $(\\lambda A)^{-1} = \\frac{1}{\\lambda} A^{-1}$ ($\\lambda \\neq 0$).\n  P6) $(A_1 A_2 \\cdots A_k)^{-1} = A_k^{-1} \\cdots A_2^{-1} A_1^{-1}$.\n  P7) $(A^k)^{-1} = (A^{-1})^k$ ($k \\in \\mathbb{N}$).\n- Erros a evitar: $(A+B)^{-1} \\neq A^{-1} + B^{-1}$ e não existe divisão de matrizes ($B/A$).",
+      "options": null,
+      "answer": null,
+      "explanation": "Checklist completa dos teoremas e propriedades P1-P7 da Aula 04."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Definição, Propriedades e Equações Matriciais"
+      ],
+      "related_content_labels": [
+        "equacoes_matriciais",
+        "inversa_2x2",
+        "polinomio_anulador_inversa"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slide004_Matrizes_Regulares_v2.pdf",
+        "location": "Aula 04, Slides 8, 14 e Ficha 4 Ex. 6d-6g"
+      },
+      "prompt": "Equações Matriciais, Fórmula $2 \\times 2$ e Inversão Algébrica:\n- Fórmula $2 \\times 2$: para $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$, $A$ é regular sse $ad - bc \\neq 0$, e $A^{-1} = \\frac{1}{ad-bc} \\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$.\n- Equações matriciais (com $A, B$ regulares): multiplica-se sempre do lado correto!\n  - $AX = C \\Rightarrow X = A^{-1} C$ (à esquerda).\n  - $XA = C \\Rightarrow X = C A^{-1}$ (à direita).\n  - $AXB = C \\Rightarrow X = A^{-1} C B^{-1}$.\n  - $(AX)^t = B \\Rightarrow AX = B^t \\Rightarrow X = A^{-1} B^t$.\n- Estratégia de inversão via polinómio anulador: se $A^2 - A - 2I = 0$, isola-se $I$: $A(A - I) = 2I \\Rightarrow A \\left[\\frac{1}{2}(A - I)\\right] = I$, provando que $A^{-1} = \\frac{1}{2}(A - I)$.",
+      "options": null,
+      "answer": null,
+      "explanation": "Técnicas essenciais para resolver equações matriciais e provar invertibilidade algebricamente (Ficha 4 e Testes 2020-2023)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Critérios de Invertibilidade, Gauss-Jordan e Matriz Adjunta"
+      ],
+      "related_content_labels": [
+        "criterios_matriz_regular",
+        "gauss_jordan_inversa",
+        "teorema_invertibilidade"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 04 Slides 16, 21 e Aula 05 Slide 28"
+      },
+      "prompt": "Critérios Equivalentes de Matriz Regular e Método de Gauss-Jordan:\n- Teorema (Critérios de Matriz Regular): para $A \\in \\mathbb{R}^{n \\times n}$, são equivalentes:\n  (1) $A$ é regular (invertível);\n  (2) $c(A) = n$;\n  (3) A forma escalonada reduzida de $A$ é $I_n$;\n  (4) $\\det(A) \\neq 0$;\n  (5) O sistema homogéneo $AX = 0$ admite apenas a solução trivial;\n  (6) $AX = B$ é possível determinado (SPD) para toda a matriz coluna $B$, sendo $X = A^{-1}B$.\n- Algoritmo de Gauss-Jordan: aplica-se operações elementares sobre linhas a $[A \\mid I_n]$ até à forma escalonada reduzida. Se surgir $[I_n \\mid B]$, então $B = A^{-1}$; se surgir uma linha nula no bloco esquerdo, $c(A) < n$ e $A$ é singular (pára-se logo).",
+      "options": null,
+      "answer": null,
+      "explanation": "Unifica os Teoremas 4.1 (Aula 04) e 5.1 (Aula 05) sobre equivalências de invertibilidade e o algoritmo de Gauss-Jordan."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Definição, Sarrus, Teorema de Laplace e Operações Elementares"
+      ],
+      "related_content_labels": [
+        "regra_sarrus",
+        "cofator",
+        "teorema_laplace",
+        "matriz_triangular_det"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slides 6-16"
+      },
+      "prompt": "Cálculo de Determinantes: Sarrus, Cofatores e Teorema de Laplace:\n- Ordem 1, 2 e 3: $|[a_{11}]| = a_{11}$; ordem 2: $a_{11}a_{22} - a_{12}a_{21}$; ordem 3: Regra de Sarrus (SÓ serve para ordem 3!).\n- Cofator (complemento algébrico) de $a_{ij}$: $A_{ij} = (-1)^{i+j} |A(i \\mid j)|$. O sinal segue o tabuleiro de xadrez (diagonal principal sempre positiva).\n- Teorema de Laplace: para qualquer linha $l$ ou coluna $c$, $|A| = \\sum_{j=1}^{n} a_{lj} A_{lj} = \\sum_{i=1}^{n} a_{ic} A_{ic}$. Estratégia: escolher a fila com mais zeros.\n- Consequências (Teorema 2.2):\n  (1) Se $A$ é triangular (superior, inferior ou diagonal), $|A| = a_{11} a_{22} \\cdots a_{nn}$.\n  (2) Se $A$ possui uma linha ou coluna de zeros, $|A| = 0$.",
+      "options": null,
+      "answer": null,
+      "explanation": "Base operacional do cálculo de determinantes segundo a Aula 05."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Definição, Sarrus, Teorema de Laplace e Operações Elementares"
+      ],
+      "related_content_labels": [
+        "determinante_operacoes_elementares",
+        "operacoes_colunas",
+        "triangularizacao"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slides 18-21"
+      },
+      "prompt": "Efeito das Operações Elementares (Linhas OU Colunas) no Determinante (Teorema 3.1):\nSeja $B$ obtida de $A \\in \\mathbb{R}^{n \\times n}$ por uma única operação elementar sobre linhas ou colunas:\n- Troca ($L_i \\leftrightarrow L_k$ ou $C_j \\leftrightarrow C_l$): $|B| = -|A|$, ou seja, $|A| = -|B|$.\n- Multiplicação por escalar ($L_i \\leftarrow \\lambda L_i$ ou $C_j \\leftarrow \\lambda C_j$, $\\lambda \\neq 0$): $|B| = \\lambda |A|$, ou seja, $|A| = \\frac{1}{\\lambda} |B|$ (ao pôr um fator comum de UMA fila em evidência, o fator sai uma única vez para fora do determinante).\n- Combinação linear ($L_i \\leftarrow L_i + \\lambda L_k$ ou $C_j \\leftarrow C_j + \\lambda C_l$, $i \\neq k$): $|B| = |A|$ (NÃO altera o determinante!).\n- Nota prática: ao contrário da resolução de SEL e inversão por Gauss-Jordan, no cálculo de determinantes podem misturar-se operações sobre linhas e colunas.",
+      "options": null,
+      "answer": null,
+      "explanation": "Regras exatas do Teorema 3.1 da Aula 05 para triangularizar matrizes de ordem maior ou igual a 4 sem erros de sinal ou fator."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "propriedades_d1_d7",
+        "determinante_produto",
+        "determinante_inversa"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slides 23-27"
+      },
+      "prompt": "Propriedades Fundamentais dos Determinantes D1-D7 e Inversa (Teoremas 4.1 e 4.2):\nPara matrizes quadradas de ordem $n$:\n- D1) $|\\lambda A| = \\lambda^n |A|$, $\\forall \\lambda \\in \\mathbb{R}$ (atenção ao expoente $n$!).\n- D2) $|A^t| = |A|$.\n- D3) Duas linhas (ou colunas) iguais ou proporcionais $\\Rightarrow |A| = 0$.\n- D4) Multilinearidade: decomposição em soma de determinantes aplica-se a UMA fila de cada vez (mantendo as restantes fixas).\n- D5) $|AB| = |A| \\cdot |B|$ (logo $|AB| = |BA|$ mesmo quando $AB \\neq BA$).\n- D6) $|A_1 A_2 \\cdots A_k| = |A_1| \\cdot |A_2| \\cdots |A_k|$.\n- D7) $|A^k| = |A|^k$, $\\forall k \\in \\mathbb{N}$.\n- Relação com a inversa: $A$ é invertível $\\Leftrightarrow |A| \\neq 0$, e nesse caso $|A^{-1}| = \\frac{1}{|A|}$.\n- Armadilha clássica: em geral $|A + B| \\neq |A| + |B|$ (ex.: $A = B = I_2 \\Rightarrow |2I_2| = 4 \\neq 1 + 1 = 2$).",
+      "options": null,
+      "answer": null,
+      "explanation": "Núcleo teórico das propriedades D1-D7, base da maioria das questões V/F e de manipulação algébrica nos testes."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Critérios de Invertibilidade, Gauss-Jordan e Matriz Adjunta"
+      ],
+      "related_content_labels": [
+        "matriz_adjunta",
+        "matriz_complementar",
+        "entrada_inversa",
+        "determinante_adjunta"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slides 30-32, Ficha 5 Ex. 11a e Teste (M) 2022 Q2"
+      },
+      "prompt": "Matriz Complementar, Matriz Adjunta e Fórmulas Associadas:\n- Matriz complementar (dos cofatores): $C(A) = [A_{ij}]$.\n- Matriz adjunta: $\\operatorname{Adj}(A) = (C(A))^t$, logo a entrada $(i, j)$ de $\\operatorname{Adj}(A)$ é o cofator $A_{ji}$ (índices trocados!).\n- Teorema 5.2: (1) $A \\cdot \\operatorname{Adj}(A) = \\operatorname{Adj}(A) \\cdot A = |A| I_n$ (válido para qualquer matriz quadrada, mesmo singular!); (2) se $|A| \\neq 0$, então $A^{-1} = \\frac{1}{|A|} \\operatorname{Adj}(A)$.\n- Entrada isolada de $A^{-1}$: $(A^{-1})_{ij} = \\frac{1}{|A|} A_{ji}$ (evita calcular toda a inversa).\n- Identidades de exame (para $A$ regular de ordem $n \\ge 2$):\n  - $|\\operatorname{Adj}(A)| = |A|^{n-1}$.\n  - $\\operatorname{Adj}(\\operatorname{Adj}(A)) = |A|^{n-2} A$.",
+      "options": null,
+      "answer": null,
+      "explanation": "Reúne a definição de matriz adjunta, a fórmula da entrada (i, j) da inversa e as duas propriedades avançadas cobradas na Ficha 5 e no Teste de 2022."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Corpo dos Reais > Axiomas e Propriedades de Corpo"
+      ],
+      "related_content_labels": [
+        "axiomas_de_corpo",
+        "conjunto_inteiros"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides002_ALGA I_26.27_Matrizes e Operações.pdf",
+        "location": "Aula 01, Slide 6"
+      },
+      "prompt": "O conjunto dos números inteiros $(\\mathbb{Z}, +, \\times)$ com as operações usuais de adição e multiplicação constitui um corpo.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "Em $\\mathbb{Z}$ falha o axioma da existência de inverso multiplicativo para elementos não nulos: por exemplo, $2 \\in \\mathbb{Z} \\setminus \\{0\\}$, mas o seu inverso $\\frac{1}{2} \\notin \\mathbb{Z}$. Apenas $\\mathbb{Q}$ e $\\mathbb{R}$ (entre $\\mathbb{N}, \\mathbb{Z}, \\mathbb{Q}, \\mathbb{R}$) são corpos."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Definição, Tipos, Submatrizes e Igualdade"
+      ],
+      "related_content_labels": [
+        "matriz_escalar",
+        "matriz_nula",
+        "matriz_triangular"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides002_ALGA I_26.27_Matrizes e Operações.pdf",
+        "location": "Aula 01, Slides 16-19"
+      },
+      "prompt": "A matriz nula quadrada $0_n$ é simultaneamente uma matriz diagonal, uma matriz escalar, uma matriz triangular superior e uma matriz triangular inferior.",
+      "options": [
+        ["Verdadeiro", true],
+        ["Falso", false]
+      ],
+      "answer": "Verdadeiro",
+      "explanation": "Em $0_n$, todas as entradas fora da diagonal são zero (diagonal), todas as entradas da diagonal principal são iguais entre si a $0$ (escalar), e satisfaz $a_{ij} = 0$ tanto para $i > j$ como para $i < j$ (triangular superior e inferior)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Soma, Produto por Escalar, Multiplicação, Transposta e Potências"
+      ],
+      "related_content_labels": [
+        "matriz_simetrica",
+        "produto_matrizes"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides002_ALGA I_26.27_Matrizes e Operações.pdf",
+        "location": "Aula 01, Slide 28 e Ficha 1 Ex. 14"
+      },
+      "prompt": "Se $A$ e $B$ são matrizes quadradas simétricas da mesma ordem, então o produto $AB$ é necessariamente uma matriz simétrica.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "Pela propriedade da transposta do produto, $(AB)^t = B^t A^t = BA$. Assim, $AB$ só é simétrica se $AB = BA$ (ou seja, se $A$ e $B$ forem comutáveis). Contraexemplo: $A = \\begin{bmatrix} 1 & 1 \\\\ 1 & 0 \\end{bmatrix}$ e $B = \\begin{bmatrix} 1 & 0 \\\\ 0 & 2 \\end{bmatrix}$ são simétricas, mas $AB = \\begin{bmatrix} 1 & 2 \\\\ 1 & 0 \\end{bmatrix}$ não é simétrica."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Soma, Produto por Escalar, Multiplicação, Transposta e Potências"
+      ],
+      "related_content_labels": [
+        "matriz_simetrica",
+        "proposicao_2_2"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides002_ALGA I_26.27_Matrizes e Operações.pdf",
+        "location": "Aula 01, Slide 34 (Proposição 2.2)"
+      },
+      "prompt": "Para qualquer matriz real $A \\in \\mathbb{R}^{m \\times n}$ (mesmo que seja retangular), os produtos $AA^t$ e $A^tA$ estão sempre bem definidos e são ambos matrizes simétricas.",
+      "options": [
+        ["Verdadeiro", true],
+        ["Falso", false]
+      ],
+      "answer": "Verdadeiro",
+      "explanation": "Como $A$ é $m \\times n$ e $A^t$ é $n \\times m$, $AA^t \\in \\mathbb{R}^{m \\times m}$ e $A^tA \\in \\mathbb{R}^{n \\times n}$ existem sempre. Além disso, $(AA^t)^t = (A^t)^t A^t = AA^t$ e $(A^tA)^t = A^t (A^t)^t = A^tA$ (Proposição 2.2)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Soma, Produto por Escalar, Multiplicação, Transposta e Potências"
+      ],
+      "related_content_labels": [
+        "matriz_antisimetrica",
+        "diagonal_principal"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides002_ALGA I_26.27_Matrizes e Operações.pdf",
+        "location": "Aula 01, Slide 24"
+      },
+      "prompt": "Numa matriz real anti-simétrica ($A^t = -A$), o traço $\\operatorname{tr}(A)$ é obrigatoriamente igual a zero.",
+      "options": [
+        ["Verdadeiro", true],
+        ["Falso", false]
+      ],
+      "answer": "Verdadeiro",
+      "explanation": "Se $A^t = -A$, então para cada entrada diagonal tem-se $a_{ii} = -a_{ii} \\Rightarrow 2a_{ii} = 0 \\Rightarrow a_{ii} = 0$. Como todas as entradas da diagonal principal são nulas, o traço $\\operatorname{tr}(A) = \\sum a_{ii} = 0$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Soma, Produto por Escalar, Multiplicação, Transposta e Potências"
+      ],
+      "related_content_labels": [
+        "matrizes_comutaveis",
+        "identidade_diferenca_quadrados"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 1.pdf",
+        "location": "Exercício 19"
+      },
+      "prompt": "Para quaisquer matrizes quadradas $A, B \\in \\mathbb{R}^{n \\times n}$, a igualdade $(A - B)(A + B) = A^2 - B^2$ é sempre válida.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "Expandindo pela distributividade, $(A - B)(A + B) = A^2 + AB - BA - B^2$. Esta expressão só coincide com $A^2 - B^2$ quando $AB - BA = 0_n$, isto é, se e só se $A$ e $B$ forem comutáveis ($AB = BA$)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Escalonamento e Característica > Operações Elementares e Forma de Escada"
+      ],
+      "related_content_labels": [
+        "forma_escalonada",
+        "unicidade"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 2.pdf",
+        "location": "Exercício 5(d) e Aula 02 Slide 12"
+      },
+      "prompt": "A forma escalonada de uma matriz real $A \\in \\mathbb{R}^{m \\times n}$ é única, independentemente da sequência de operações elementares sobre linhas aplicadas.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "Dependendo das operações elementares efetuadas (por exemplo, multiplicar uma linha por um escalar não nulo), uma matriz pode ser reduzida a infinitas formas escalonadas distintas. Apenas a forma escalonada REDUZIDA é única (Nota 2.1 da Aula 02)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Escalonamento e Característica > Característica, Propriedades e Discussão com Parâmetros"
+      ],
+      "related_content_labels": [
+        "caracteristica_soma",
+        "propriedades_caracteristica"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 2.pdf",
+        "location": "Exercício 5(c)"
+      },
+      "prompt": "Se $A$ e $B$ são matrizes reais do mesmo tipo $m \\times n$, então $c(A + B) = c(A) + c(B)$.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "Contraexemplo simples: tomando $A = I_2$ e $B = -I_2$, tem-se $c(A + B) = c(0_2) = 0$, mas $c(A) + c(B) = 2 + 2 = 4$. Também com $A = B = I_2$ tem-se $c(2I_2) = 2 \\neq 2 + 2$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Escalonamento e Característica > Característica, Propriedades e Discussão com Parâmetros"
+      ],
+      "related_content_labels": [
+        "caracteristica_entradas_iguais",
+        "propriedades_caracteristica"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 2.pdf",
+        "location": "Exercício 5(f)"
+      },
+      "prompt": "Se todas as entradas de uma matriz real não nula $A \\in \\mathbb{R}^{m \\times n}$ são iguais entre si, então $c(A) = 1$.",
+      "options": [
+        ["Verdadeiro", true],
+        ["Falso", false]
+      ],
+      "answer": "Verdadeiro",
+      "explanation": "Se todas as entradas são iguais a um número $k \\neq 0$, todas as linhas são idênticas à primeira. Subtraindo $L_1$ a cada uma das restantes linhas ($L_i \\leftarrow L_i - L_1$, $i \\ge 2$), anulam-se todas as linhas exceto $L_1$, restando exatamente 1 linha não nula, logo $c(A) = 1$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Definição, Propriedades e Equações Matriciais"
+      ],
+      "related_content_labels": [
+        "inversa_soma",
+        "erros_frequentes"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 4.pdf",
+        "location": "Exercício 9(a) e Aula 04 Slide 23"
+      },
+      "prompt": "Se $A$ e $B$ são matrizes quadradas regulares de ordem $n$, então a soma $A + B$ é sempre uma matriz regular.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "Contraexemplo imediato: $A = I_n$ e $B = -I_n$ são ambas regulares, mas $A + B = 0_n$ é a matriz nula, que é singular. Além disso, mesmo quando $A+B$ é regular, em geral $(A+B)^{-1} \\neq A^{-1} + B^{-1}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Definição, Propriedades e Equações Matriciais"
+      ],
+      "related_content_labels": [
+        "inversa_produto",
+        "propriedade_p2",
+        "propriedade_p3"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 4.pdf",
+        "location": "Exercício 9(b)"
+      },
+      "prompt": "Se $A \\in \\mathbb{R}^{n \\times n}$ é uma matriz regular, então o produto $AA^t$ é também uma matriz regular.",
+      "options": [
+        ["Verdadeiro", true],
+        ["Falso", false]
+      ],
+      "answer": "Verdadeiro",
+      "explanation": "Por P3 (Aula 04), se $A$ é regular, $A^t$ também é regular; por P2, o produto de duas matrizes regulares da mesma ordem é regular, com $(AA^t)^{-1} = (A^t)^{-1} A^{-1} = (A^{-1})^t A^{-1}$. Alternativamente, $|AA^t| = |A||A^t| = |A|^2 \\neq 0$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Definição, Propriedades e Equações Matriciais"
+      ],
+      "related_content_labels": [
+        "cancelamento_matricial",
+        "matriz_regular"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 4.pdf",
+        "location": "Exercício 9(d)"
+      },
+      "prompt": "Se $A, B, C \\in \\mathbb{R}^{n \\times n}$ verificam $AB = AC$ e a matriz $A$ é regular, então $B = C$.",
+      "options": [
+        ["Verdadeiro", true],
+        ["Falso", false]
+      ],
+      "answer": "Verdadeiro",
+      "explanation": "Como $A$ é regular, existe $A^{-1}$. Multiplicando ambos os membros à esquerda por $A^{-1}$ obtém-se $A^{-1}(AB) = A^{-1}(AC) \\Rightarrow I_n B = I_n C \\Rightarrow B = C$. (Atenção: se $A$ fosse apenas não nula e singular, a afirmação seria falsa.)"
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Critérios de Invertibilidade, Gauss-Jordan e Matriz Adjunta"
+      ],
+      "related_content_labels": [
+        "criterios_matriz_regular",
+        "sistema_homogeneo"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slide004_Matrizes_Regulares_v2.pdf",
+        "location": "Aula 04, Slide 23 e Ficha 4 Ex. 9(c)"
+      },
+      "prompt": "Se o sistema homogéneo $AX = 0$, com $A \\in \\mathbb{R}^{n \\times n}$, admite pelo menos uma solução não nula, então a matriz $A$ é singular.",
+      "options": [
+        ["Verdadeiro", true],
+        ["Falso", false]
+      ],
+      "answer": "Verdadeiro",
+      "explanation": "Pelo critério 4 do Teorema 4.1 (Aula 04), $A$ é regular sse $AX = 0$ tem apenas a solução trivial $X = 0$. Logo, havendo uma solução não nula, $A$ não pode ser regular, sendo necessariamente singular (e $|A| = 0$)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "propriedade_d1",
+        "determinante_escalar"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slides 23 e 37"
+      },
+      "prompt": "Se $A$ é uma matriz quadrada real de ordem $3$, então $|2A| = 2|A|$.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "Pela propriedade D1, $|\\lambda A| = \\lambda^n |A|$. Como $A$ é de ordem $n = 3$, cada uma das 3 linhas fica multiplicada por $2$, donde $|2A| = 2^3 |A| = 8|A|$ (e não $2|A|$, exceto se $|A|=0$)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "determinante_soma",
+        "propriedade_d4"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slides 24-25 e 37"
+      },
+      "prompt": "Para quaisquer matrizes quadradas $A, B \\in \\mathbb{R}^{n \\times n}$, verifica-se sempre que $|A + B| = |A| + |B|$.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "A propriedade D4 só permite separar somas numa única linha (ou coluna) de cada vez. Contraexemplo da Aula 05: para $A = B = I_2$, $|A + B| = |2I_2| = 4$, enquanto $|A| + |B| = 1 + 1 = 2$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "determinante_produto",
+        "propriedade_d5"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slide 25"
+      },
+      "prompt": "Para quaisquer duas matrizes quadradas $A, B \\in \\mathbb{R}^{n \\times n}$, tem-se sempre $|AB| = |BA|$, mesmo quando $AB \\neq BA$.",
+      "options": [
+        ["Verdadeiro", true],
+        ["Falso", false]
+      ],
+      "answer": "Verdadeiro",
+      "explanation": "Pela propriedade D5, $|AB| = |A| \\cdot |B|$ e $|BA| = |B| \\cdot |A|$. Como $|A|$ e $|B|$ são números reais e a multiplicação em $\\mathbb{R}$ é comutativa, $|AB| = |BA|$ vale sempre, independentemente de $A$ e $B$ comutarem."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "determinante_nulo",
+        "classificacao_sel"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slide 37"
+      },
+      "prompt": "Se $A \\in \\mathbb{R}^{n \\times n}$ tem $|A| = 0$, então o sistema de equações lineares $AX = B$ é necessariamente impossível.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "Quando $|A| = 0$, o sistema não é possível determinado (não é sistema de Cramer), mas pode ser possível indeterminado (SPI) ou impossível (SI). Por exemplo, se $B = 0$, o sistema homogéneo $AX = 0$ é sempre possível (e neste caso SPI)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Definição, Sarrus, Teorema de Laplace e Operações Elementares"
+      ],
+      "related_content_labels": [
+        "operacoes_elementares_colunas",
+        "determinante_sinal"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slides 18 e 37"
+      },
+      "prompt": "Trocar entre si duas colunas de uma matriz quadrada $A$ muda o sinal do seu determinante, enquanto somar a uma coluna um múltiplo de outra coluna não altera o determinante.",
+      "options": [
+        ["Verdadeiro", true],
+        ["Falso", false]
+      ],
+      "answer": "Verdadeiro",
+      "explanation": "Pelo Teorema 3.1 (Aula 05), as operações elementares sobre colunas têm exatamente o mesmo efeito no determinante que as operações sobre linhas (o que também decorre de $|A^t| = |A|$): troca inverte o sinal; combinação $C_j \\leftarrow C_j + \\lambda C_l$ ($j \\neq l$) preserva o determinante."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Definição, Tipos, Submatrizes e Igualdade"
+      ],
+      "related_content_labels": [
+        "submatrizes",
+        "notacao_parenteses"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 1.pdf",
+        "location": "Exercício 4"
+      },
+      "prompt": "Considere a matriz $M = \\begin{bmatrix} 1 & a & -a & -1 & 0 \\\\ 2 & b & -b & -2 & 1 \\\\ 3 & c & -c & -3 & 3 \\\\ 4 & d & -d & -4 & 5 \\end{bmatrix}$. Qual das seguintes expressões representa corretamente a submatriz $M(1,3 \\mid 2,4,5)$?",
+      "options": [
+        ["$\\begin{bmatrix} 2 & -b \\\\ 4 & -d \\end{bmatrix}$", true],
+        ["$\\begin{bmatrix} a & -1 & 0 \\\\ c & -3 & 3 \\end{bmatrix}$", false],
+        ["$\\begin{bmatrix} 1 & -a \\\\ 3 & -c \\end{bmatrix}$", false],
+        ["$\\begin{bmatrix} 2 & b \\\\ 4 & d \\end{bmatrix}$", false]
+      ],
+      "answer": "$\\begin{bmatrix} 2 & -b \\\\ 4 & -d \\end{bmatrix}$",
+      "explanation": "Os parênteses curvos $M(1,3 \\mid 2,4,5)$ indicam a ELIMINAÇÃO das linhas 1 e 3 (restam as linhas 2 e 4) e a ELIMINAÇÃO das colunas 2, 4 e 5 (restam as colunas 1 e 3). A interseção dessas filas fornece $\\begin{bmatrix} 2 & -b \\\\ 4 & -d \\end{bmatrix}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Soma, Produto por Escalar, Multiplicação, Transposta e Potências"
+      ],
+      "related_content_labels": [
+        "produto_matrizes",
+        "dimensao_matriz"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 1.pdf",
+        "location": "Exercício 3(a)"
+      },
+      "prompt": "Sejam $A \\in \\mathbb{R}^{4 \\times 3}$ e $B, C \\in \\mathbb{R}^{3 \\times 3}$. Qual das seguintes expressões matriciais NÃO está bem definida?",
+      "options": [
+        ["$(B - C)A$", true],
+        ["$A(B - C)$", false],
+        ["$C^3 A^t$", false],
+        ["$I_4 A$", false]
+      ],
+      "answer": "$(B - C)A$",
+      "explanation": "A matriz $B - C$ é do tipo $3 \\times 3$ e $A$ é do tipo $4 \\times 3$. Como o número de colunas de $B - C$ ($3$) difere do número de linhas de $A$ ($4$), o produto $(B - C)A$ não está definido. Note que $A^t C^3$ ($3 \\times 4$ vezes $3 \\times 3$?) — atenção: $A^t$ é $3 \\times 4$ e $C^3$ é $3 \\times 3$, logo $A^t C^3$ também falha; no enunciado correto desta questão de revisão, verifique sempre as dimensões internas: aqui $A(B-C)$ é $4 \\times 3$ e $I_4 A$ é $4 \\times 3$. Substituindo $A^t C^3$ por $C^3 A^t$ ($3 \\times 3$ vezes $3 \\times 4$) apenas $(B-C)A$ falha!"
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Polinómios de Matrizes e Classes Especiais"
+      ],
+      "related_content_labels": [
+        "matriz_nilpotente",
+        "potencias_matriz"
+      ],
+      "relevancy": "core",
+      "difficulty": 4,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 1.pdf",
+        "location": "Exercício 17"
+      },
+      "prompt": "Considere a matriz $A = \\begin{bmatrix} 0 & 0 & 0 \\\\ a & 2 & -1 \\\\ 1 & b & -2 \\end{bmatrix}$. Para que valores reais de $a$ e $b$ é que $A$ é uma matriz nilpotente de ordem 3 (ou seja, $A^3 = 0_3$ e $A^2 \\neq 0_3$)?",
+      "options": [
+        ["$b = 4$ e $a \\neq \\frac{1}{2}$", true],
+        ["$b = 4$ e $a = \\frac{1}{2}$", false],
+        ["$b = -4$ e $a \\neq 0$", false],
+        ["$b = 4$ e qualquer $a \\in \\mathbb{R}$", false]
+      ],
+      "answer": "$b = 4$ e $a \\neq \\frac{1}{2}$",
+      "explanation": "Calculando $A^2 = \\begin{bmatrix} 0 & 0 & 0 \\\\ 2a-1 & 4-b & 0 \\\\ ab-2 & 0 & 4-b \\end{bmatrix}$ e $A^3 = \\begin{bmatrix} 0 & 0 & 0 \\\\ a(4-b) & 2(4-b) & -(4-b) \\\\ 4-b & b(4-b) & -2(4-b) \\end{bmatrix}$. Assim, $A^3 = 0_3 \\Leftrightarrow b = 4$. Para $b = 4$, tem-se $A^2 = 0_3 \\Leftrightarrow 2a - 1 = 0 \\Leftrightarrow a = \\frac{1}{2}$ (o que tornaria a ordem igual a 2). Logo, a ordem é exatamente 3 sse $b = 4$ e $a \\neq \\frac{1}{2}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Escalonamento e Característica > Operações Elementares e Forma de Escada"
+      ],
+      "related_content_labels": [
+        "forma_escalonada",
+        "forma_escalonada_reduzida"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides003_ALGA I_26.27_Escalonada.pdf",
+        "location": "Aula 02, Slides 10-11"
+      },
+      "prompt": "Qual das matrizes seguintes está na forma escalonada REDUZIDA?",
+      "options": [
+        ["$\\begin{bmatrix} 0 & 1 & 0 & 5 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$", true],
+        ["$\\begin{bmatrix} 1 & -3 & 2 \\\\ 0 & 1 & 3 \\\\ 0 & 0 & 4 \\end{bmatrix}$", false],
+        ["$\\begin{bmatrix} 0 & 1 & 2 & 0 \\\\ 0 & 0 & 1 & 3 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$", false],
+        ["$\\begin{bmatrix} 0 & 1 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\end{bmatrix}$", false]
+      ],
+      "answer": "$\\begin{bmatrix} 0 & 1 & 0 & 5 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$",
+      "explanation": "Na opção correta, a linha nula está no fim, os pivôs avançam estritamente para a direita, ambos os pivôs são iguais a $1$ e têm apenas zeros acima e abaixo na sua coluna. As restantes falham por terem pivô diferente de $1$, entrada não nula acima de um pivô, ou linha nula antes de linha não nula."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Escalonamento e Característica > Característica, Propriedades e Discussão com Parâmetros"
+      ],
+      "related_content_labels": [
+        "discussao_caracteristica",
+        "parametros"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 2.pdf",
+        "location": "Exercício 4(a)"
+      },
+      "prompt": "Considere a matriz $A = \\begin{bmatrix} 1 & 2 & 1 & 0 \\\\ 0 & 1 & a & 1 \\\\ 1 & 3 & 2 & a \\end{bmatrix}$ com $a \\in \\mathbb{R}$. Para que valor real de $a$ se tem $c(A) < 3$?",
+      "options": [
+        ["$a = 1$", true],
+        ["$a = 0$", false],
+        ["$a = -1$", false],
+        ["$a = 2$", false]
+      ],
+      "answer": "$a = 1$",
+      "explanation": "Fazendo $L_3 \\leftarrow L_3 - L_1$ obtém-se $L_3 = [0, 1, 1, a]$. De seguida, $L_3 \\leftarrow L_3 - L_2$ resulta em $L_3 = [0, 0, 1 - a, a - 1]$. Para que $c(A) < 3$, a terceira linha tem de se anular integralmente: $1 - a = 0$ e $a - 1 = 0$, o que ocorre exclusivamente para $a = 1$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Definição, Propriedades e Equações Matriciais"
+      ],
+      "related_content_labels": [
+        "equacoes_matriciais",
+        "transposta_inversa"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Teste1_07Dez2020.pdf",
+        "location": "Questão 2"
+      },
+      "prompt": "Sabendo que $A$, $C$ e $X$ são matrizes quadradas regulares da mesma ordem e satisfazem $((2X)^{-1} A^{-1} C^t)^t = I$, qual é a expressão correta de $X$?",
+      "options": [
+        ["$X = \\frac{1}{2} A^{-1} C^t$", true],
+        ["$X = 2 A^{-1} C^t$", false],
+        ["$X = \\frac{1}{2} C^t A^{-1}$", false],
+        ["$X = \\frac{1}{2} (C^t)^{-1} A$", false]
+      ],
+      "answer": "$X = \\frac{1}{2} A^{-1} C^t$",
+      "explanation": "Transpondo ambos os membros: $(2X)^{-1} A^{-1} C^t = I^t = I$. Multiplicando à esquerda por $2X$: $A^{-1} C^t = 2X$, donde $X = \\frac{1}{2} A^{-1} C^t$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Definição, Sarrus, Teorema de Laplace e Operações Elementares"
+      ],
+      "related_content_labels": [
+        "cofator",
+        "sinal_xadrez"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slide 11 (Exemplo 2.1)"
+      },
+      "prompt": "Para a matriz $A = \\begin{bmatrix} 1 & -1 & 2 \\\\ 0 & 2 & 3 \\\\ -1 & 1 & 2 \\end{bmatrix}$, qual é o valor do cofator $A_{21}$?",
+      "options": [
+        ["$4$", true],
+        ["$-4$", false],
+        ["$0$", false],
+        ["$2$", false]
+      ],
+      "answer": "$4$",
+      "explanation": "Por definição, $A_{21} = (-1)^{2+1} |A(2 \\mid 1)| = - \\begin{vmatrix} -1 & 2 \\\\ 1 & 2 \\end{vmatrix} = -(-2 - 2) = -(-4) = 4$. O erro mais comum é omitir o fator $(-1)^{2+1} = -1$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "propriedades_determinante",
+        "operacoes_elementares"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 5.pdf",
+        "location": "Exercício 3(c)"
+      },
+      "prompt": "Sabendo que $\\begin{vmatrix} a_1 & a_2 & a_3 \\\\ b_1 & b_2 & b_3 \\\\ c_1 & c_2 & c_3 \\end{vmatrix} = 7$, qual é o valor de $\\begin{vmatrix} a_1 - 5c_1 & a_2 - 5c_2 & a_3 - 5c_3 \\\\ 10b_1 & 10b_2 & 10b_3 \\\\ -4c_1 & -4c_2 & -4c_3 \\end{vmatrix}$?",
+      "options": [
+        ["$-280$", true],
+        ["$280$", false],
+        ["$-1400$", false],
+        ["$-28$", false]
+      ],
+      "answer": "$-280$",
+      "explanation": "Colocando em evidência o fator $10$ da 2.ª linha e o fator $-4$ da 3.ª linha obtém-se $10 \\cdot (-4) \\begin{vmatrix} a_1 - 5c_1 & a_2 - 5c_2 & a_3 - 5c_3 \\\\ b_1 & b_2 & b_3 \\\\ c_1 & c_2 & c_3 \\end{vmatrix}$. Aplicando $L_1 \\leftarrow L_1 + 5L_3$ (não altera o determinante), resulta em $-40 \\cdot 7 = -280$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "propriedades_d1_d7",
+        "determinante_produto"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 5.pdf",
+        "location": "Exercício 6(a)"
+      },
+      "prompt": "Sejam $A, B, C \\in \\mathbb{R}^{n \\times n}$ tais que $|A| = -2$, $|B| = 3$ e $|C| = -1$. Qual é o valor de $|A^3 B^{-1} C^t B^2 A^{-1}|$?",
+      "options": [
+        ["$-12$", true],
+        ["$12$", false],
+        ["$-24$", false],
+        ["$4$", false]
+      ],
+      "answer": "$-12$",
+      "explanation": "Aplicando D2, D5, D7 e $|M^{-1}| = 1/|M|$: $|A^3 B^{-1} C^t B^2 A^{-1}| = |A|^3 |B|^{-1} |C| |B|^2 |A|^{-1} = |A|^2 |B| |C| = (-2)^2 \\cdot 3 \\cdot (-1) = 4 \\cdot 3 \\cdot (-1) = -12$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "propriedade_d1",
+        "semelhanca_determinante",
+        "teste_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 4,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "teste_T.pdf",
+        "location": "Teste 14/01/2022 (T), Questão 2"
+      },
+      "prompt": "Sejam $A, B, C \\in \\mathbb{R}^{4 \\times 4}$ matrizes regulares tais que $|A| = -2$ e $(A^t)^{-1} = 3 C^{-1} B C$. Qual é o valor de $|B|$?",
+      "options": [
+        ["$-\\frac{1}{162}$", true],
+        ["$-\\frac{1}{6}$", false],
+        ["$-\\frac{1}{54}$", false],
+        ["$-162$", false]
+      ],
+      "answer": "$-\\frac{1}{162}$",
+      "explanation": "Tomando determinantes em ambos os membros (com $n = 4$): $|(A^t)^{-1}| = \\frac{1}{|A|} = -\\frac{1}{2}$, e $|3 C^{-1} B C| = 3^4 |C^{-1}| |B| |C| = 81 |B|$ (pois $|C^{-1}||C| = 1$). Logo, $81 |B| = -\\frac{1}{2} \\Rightarrow |B| = -\\frac{1}{162}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "criterio_determinante_parametro",
+        "matriz_regular"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 5.pdf",
+        "location": "Exercício 8(a)"
+      },
+      "prompt": "Para que valores reais de $\\lambda$ é que a matriz $A = \\begin{bmatrix} 1 & \\lambda & 0 \\\\ 2 & 0 & \\lambda \\\\ \\lambda & -1 & 1 \\end{bmatrix}$ é regular?",
+      "options": [
+        ["$\\lambda \\in \\mathbb{R} \\setminus \\{-1, 0, 1\\}$", true],
+        ["$\\lambda \\in \\mathbb{R} \\setminus \\{0, 1\\}$", false],
+        ["$\\lambda \\in \\mathbb{R} \\setminus \\{-1, 1\\}$", false],
+        ["$\\lambda \\in \\mathbb{R} \\setminus \\{0\\}$", false]
+      ],
+      "answer": "$\\lambda \\in \\mathbb{R} \\setminus \\{-1, 0, 1\\}$",
+      "explanation": "Desenvolvendo pela 1.ª linha: $|A| = 1(0 - (-\\lambda)) - \\lambda(2 - \\lambda^2) = \\lambda - 2\\lambda + \\lambda^3 = \\lambda^3 - \\lambda = \\lambda(\\lambda - 1)(\\lambda + 1)$. Assim, $A$ é regular $\\Leftrightarrow |A| \\neq 0 \\Leftrightarrow \\lambda \\notin \\{-1, 0, 1\\}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "criterio_determinante_parametro",
+        "soma_quadrados"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 5.pdf",
+        "location": "Exercício 8(b)"
+      },
+      "prompt": "Para que valores reais de $a, b, c \\in \\mathbb{R}$ é que a matriz $M = \\begin{bmatrix} 1 & a & b \\\\ -a & 1 & c \\\\ -b & -c & 1 \\end{bmatrix}$ é invertível?",
+      "options": [
+        ["Para todos os valores reais $a, b, c \\in \\mathbb{R}$", true],
+        ["Apenas quando $a = b = c = 0$", false],
+        ["Apenas quando $a^2 + b^2 + c^2 \\neq 1$", false],
+        ["Apenas quando $abc \\neq 0$", false]
+      ],
+      "answer": "Para todos os valores reais $a, b, c \\in \\mathbb{R}$",
+      "explanation": "Calculando o determinante: $|M| = 1(1 + c^2) - a(-a + bc) + b(ac + b) = 1 + a^2 + b^2 + c^2$. Como $a^2 + b^2 + c^2 \\ge 0$ em $\\mathbb{R}$, tem-se sempre $|M| \\ge 1 > 0$, pelo que $M$ é invertível para quaisquer $a, b, c \\in \\mathbb{R}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Critérios de Invertibilidade, Gauss-Jordan e Matriz Adjunta"
+      ],
+      "related_content_labels": [
+        "entrada_inversa",
+        "matriz_adjunta",
+        "cofator"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slide 32 (Exemplo 5.3)"
+      },
+      "prompt": "Seja $A = \\begin{bmatrix} 1 & -1 & 2 \\\\ 0 & 2 & 3 \\\\ -1 & 1 & 4 \\end{bmatrix}$, cujo determinante é $|A| = 12$. Sem calcular a inversa completa, qual é a entrada $(2, 3)$ de $A^{-1}$?",
+      "options": [
+        ["$-\\frac{1}{4}$", true],
+        ["$\\frac{1}{4}$", false],
+        ["$0$", false],
+        ["$-\\frac{1}{2}$", false]
+      ],
+      "answer": "$-\\frac{1}{4}$",
+      "explanation": "A entrada $(i, j)$ de $A^{-1}$ é $\\frac{1}{|A|} A_{ji}$ (atenção à transposição!). Logo $(A^{-1})_{23} = \\frac{1}{12} A_{32} = \\frac{1}{12} (-1)^{3+2} \\begin{vmatrix} 1 & 2 \\\\ 0 & 3 \\end{vmatrix} = -\\frac{3}{12} = -\\frac{1}{4}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Definição, Sarrus, Teorema de Laplace e Operações Elementares"
+      ],
+      "related_content_labels": [
+        "equacao_determinante",
+        "teorema_laplace"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 5.pdf",
+        "location": "Exercício 2"
+      },
+      "prompt": "Qual é o conjunto-solução em $\\mathbb{R}$ da equação $\\begin{vmatrix} 0 & x-2 & 0 & 0 \\\\ x-1 & 0 & x & 0 \\\\ 0 & x & 0 & x-2 \\\\ 0 & 0 & x-1 & 0 \\end{vmatrix} = 0$?",
+      "options": [
+        ["$\\{1, 2\\}$", true],
+        ["$\\{0, 1, 2\\}$", false],
+        ["$\\{1\\}$", false],
+        ["$\\{-2, 1, 2\\}$", false]
+      ],
+      "answer": "$\\{1, 2\\}$",
+      "explanation": "Desenvolvendo pela 1.ª linha (única entrada não nula em $(1,2)$): $-(x-2) \\begin{vmatrix} x-1 & x & 0 \\\\ 0 & 0 & x-2 \\\\ 0 & x-1 & 0 \\end{vmatrix}$. Desenvolvendo o $3 \\times 3$ pela 1.ª coluna: $-(x-2)(x-1) \\begin{vmatrix} 0 & x-2 \\\\ x-1 & 0 \\end{vmatrix} = -(x-2)(x-1)(-(x-2)(x-1)) = (x-2)^2 (x-1)^2 = 0 \\Leftrightarrow x \\in \\{1, 2\\}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Definição, Sarrus, Teorema de Laplace e Operações Elementares"
+      ],
+      "related_content_labels": [
+        "interpretacao_geometrica",
+        "determinante_area"
+      ],
+      "relevancy": "supplementary",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slide 5"
+      },
+      "prompt": "Na interpretação geométrica do determinante em $\\mathbb{R}^2$, qual é a área do paralelogramo definido pelas linhas da matriz $A = \\begin{bmatrix} 3 & 1 \\\\ 1 & 2 \\end{bmatrix}$ e o que significa geometricamente $|A| = 0$?",
+      "options": [
+        ["Área igual a $5$; $|A| = 0$ significa que o paralelogramo achata (as linhas são colineares).", true],
+        ["Área igual a $7$; $|A| = 0$ significa que os vetores são perpendiculares.", false],
+        ["Área igual a $5$; $|A| = 0$ significa que ambas as linhas são necessariamente nulas.", false],
+        ["Área igual a $6$; $|A| = 0$ significa que os vetores têm o mesmo comprimento.", false]
+      ],
+      "answer": "Área igual a $5$; $|A| = 0$ significa que o paralelogramo achata (as linhas são colineares).",
+      "explanation": "A área é dada por $|\\det(A)| = |3 \\cdot 2 - 1 \\cdot 1| = 5$. Quando $|A| = 0$, a área anula-se porque as linhas são proporcionais/colineares (nota: na Aula 05 refere-se que esta interpretação é motivacional/suplementar)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Corpo dos Reais > Axiomas e Propriedades de Corpo"
+      ],
+      "related_content_labels": [
+        "axiomas_de_corpo",
+        "conjuntos_numericos"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides002_ALGA I_26.27_Matrizes e Operações.pdf",
+        "location": "Aula 01, Slides 5-6"
+      },
+      "prompt": "Relativamente à noção de corpo $(\\mathbb{F}, +, \\times)$ com as operações usuais, selecione todas as afirmações verdadeiras:",
+      "options": [
+        ["$(\\,\\mathbb{Q}, +, \\times)$ é um corpo.", true],
+        ["$(\\,\\mathbb{R}, +, \\times)$ é um corpo.", true],
+        ["$(\\,\\mathbb{Z}, +, \\times)$ satisfaz a existência de simétricos para a adição, mas não a existência de inversos multiplicativos para todos os elementos não nulos.", true],
+        ["$(\\,\\mathbb{N}, +, \\times)$ possui elemento neutro para a adição e simétricos aditivos.", false]
+      ],
+      "answer": [
+        "$(\\,\\mathbb{Q}, +, \\times)$ é um corpo.",
+        "$(\\,\\mathbb{R}, +, \\times)$ é um corpo.",
+        "$(\\,\\mathbb{Z}, +, \\times)$ satisfaz a existência de simétricos para a adição, mas não a existência de inversos multiplicativos para todos os elementos não nulos."
+      ],
+      "explanation": "Na tabela da Aula 01 (Slide 6), $\\mathbb{N} = \\{1, 2, 3, \\dots\\}$ não contém $0$ nem negativos (falha neutro aditivo, simétricos e inversos), $\\mathbb{Z}$ falha apenas os inversos multiplicativos, enquanto $\\mathbb{Q}$ e $\\mathbb{R}$ cumprem todos os 9 axiomas de corpo."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Soma, Produto por Escalar, Multiplicação, Transposta e Potências"
+      ],
+      "related_content_labels": [
+        "transposta",
+        "matriz_simetrica",
+        "propriedades_algebricas"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides002_ALGA I_26.27_Matrizes e Operações.pdf",
+        "location": "Aula 01, Slides 27-28 e 34"
+      },
+      "prompt": "Sejam $A, B \\in \\mathbb{R}^{n \\times n}$ matrizes simétricas e $\\lambda \\in \\mathbb{R}$. Quais das matrizes seguintes são garantidamente simétricas?",
+      "options": [
+        ["$A + B$", true],
+        ["$\\lambda A - 3B^t$", true],
+        ["$A^2$", true],
+        ["$AB$", false]
+      ],
+      "answer": [
+        "$A + B$",
+        "$\\lambda A - 3B^t$",
+        "$A^2$"
+      ],
+      "explanation": "Pelo Teorema 2.3, somas, diferenças, transpostas e múltiplos escalares de simétricas são simétricas. Além disso, $(A^2)^t = (AA)^t = A^t A^t = A^2$ (uma matriz comuta sempre consigo própria). Já $AB$ não é necessariamente simétrica se $AB \\neq BA$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Polinómios de Matrizes e Classes Especiais"
+      ],
+      "related_content_labels": [
+        "matriz_idempotente",
+        "matriz_involutoria",
+        "matriz_nilpotente"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 1.pdf",
+        "location": "Exercícios 15, 16 e 17"
+      },
+      "prompt": "Acerca das classes especiais de matrizes quadradas $A \\in \\mathbb{R}^{n \\times n}$, selecione todas as afirmações corretas:",
+      "options": [
+        ["Se $E$ é idempotente ($E^2 = E$), então $I_n - E$ e $E^t$ são também idempotentes.", true],
+        ["Se $A$ é involuntória ($A^2 = I_n$), então $A$ é invertível e coincide com a sua própria inversa.", true],
+        ["Se $BA = I_n$ para certas matrizes $A$ e $B$, então $E = AB$ é idempotente.", true],
+        ["Toda a matriz idempotente não nula é invertível.", false]
+      ],
+      "answer": [
+        "Se $E$ é idempotente ($E^2 = E$), então $I_n - E$ e $E^t$ são também idempotentes.",
+        "Se $A$ é involuntória ($A^2 = I_n$), então $A$ é invertível e coincide com a sua própria inversa.",
+        "Se $BA = I_n$ para certas matrizes $A$ e $B$, então $E = AB$ é idempotente."
+      ],
+      "explanation": "$(I-E)^2 = I - 2E + E^2 = I - E$; $(E^t)^2 = (E^2)^t = E^t$; $(AB)^2 = A(BA)B = AIB = AB$; e $A^2 = I_n \\Rightarrow A^{-1} = A$. A última é falsa: $E = \\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$ é idempotente não nula mas singular ($|E|=0$)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Escalonamento e Característica > Característica, Propriedades e Discussão com Parâmetros"
+      ],
+      "related_content_labels": [
+        "propriedades_c1_c4",
+        "caracteristica_matriz"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides003_ALGA I_26.27_Escalonada.pdf",
+        "location": "Aula 02, Slide 16 e Ficha 2 Ex. 5"
+      },
+      "prompt": "Sejam $A \\in \\mathbb{R}^{3 \\times 5}$, $B \\in \\mathbb{R}^{5 \\times 4}$ e $\\lambda \\in \\mathbb{R} \\setminus \\{0\\}$. Quais das afirmações seguintes são necessariamente verdadeiras?",
+      "options": [
+        ["$c(A) \\le 3$", true],
+        ["$c(\\lambda A) = c(A)$", true],
+        ["$c(AB) \\le c(A)$ e $c(AB) \\le c(B)$", true],
+        ["$c(A^t) = c(A)$", true],
+        ["$c(AB) = c(A) \\cdot c(B)$", false]
+      ],
+      "answer": [
+        "$c(A) \\le 3$",
+        "$c(\\lambda A) = c(A)$",
+        "$c(AB) \\le c(A)$ e $c(AB) \\le c(B)$",
+        "$c(A^t) = c(A)$"
+      ],
+      "explanation": "As quatro primeiras afirmações correspondem exatamente às propriedades (C1), (C2), (C3) e (C4) do Teorema 3.2 (Aula 02). A última é falsa (basta pensar que $c(AB) \\le 3$, enquanto $c(A) \\cdot c(B)$ poderia chegar a $12$)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Critérios de Invertibilidade, Gauss-Jordan e Matriz Adjunta"
+      ],
+      "related_content_labels": [
+        "criterios_matriz_regular",
+        "teorema_invertibilidade"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 04 Slide 21 e Aula 05 Slide 28"
+      },
+      "prompt": "Seja $A$ uma matriz quadrada real de ordem $n$. Quais das seguintes afirmações são EQUIVALENTES a dizer que $A$ é regular (invertível)?",
+      "options": [
+        ["$c(A) = n$", true],
+        ["$\\det(A) \\neq 0$", true],
+        ["A forma escalonada reduzida de $A$ é $I_n$.", true],
+        ["O sistema homogéneo $AX = 0$ admite apenas a solução trivial.", true],
+        ["Existe pelo menos uma matriz coluna $B$ tal que $AX = B$ é possível.", false]
+      ],
+      "answer": [
+        "$c(A) = n$",
+        "$\\det(A) \\neq 0$",
+        "A forma escalonada reduzida de $A$ é $I_n$.",
+        "O sistema homogéneo $AX = 0$ admite apenas a solução trivial."
+      ],
+      "explanation": "As quatro primeiras são exatamente os critérios equivalentes dos Teoremas 4.1 (Aula 04) e 5.1 (Aula 05). A última é falsa porque $AX = 0$ é sempre possível mesmo para matrizes singulares (exige-se que $AX = B$ seja possível DETERMINADO para TODA a matriz coluna $B$)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Definição, Propriedades e Equações Matriciais"
+      ],
+      "related_content_labels": [
+        "propriedades_p1_p7",
+        "matriz_regular"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slide004_Matrizes_Regulares_v2.pdf",
+        "location": "Aula 04, Slides 11 e 13 e Ficha 4 Ex. 6"
+      },
+      "prompt": "Sejam $A$ e $B$ matrizes quadradas regulares de ordem $n$, $\\lambda \\in \\mathbb{R} \\setminus \\{0\\}$ e $k \\in \\mathbb{N}$. Selecione todas as identidades válidas:",
+      "options": [
+        ["$(AB)^{-1} = B^{-1} A^{-1}$", true],
+        ["$(A^t)^{-1} = (A^{-1})^t$", true],
+        ["$(\\lambda A)^{-1} = \\frac{1}{\\lambda} A^{-1}$", true],
+        ["$(A^k)^{-1} = (A^{-1})^k$", true],
+        ["$(\\lambda A)^{-1} = \\frac{1}{\\lambda^n} A^{-1}$", false]
+      ],
+      "answer": [
+        "$(AB)^{-1} = B^{-1} A^{-1}$",
+        "$(A^t)^{-1} = (A^{-1})^t$",
+        "$(\\lambda A)^{-1} = \\frac{1}{\\lambda} A^{-1}$",
+        "$(A^k)^{-1} = (A^{-1})^k$"
+      ],
+      "explanation": "P2, P3, P5 e P7 do Teorema 2.1 (Aula 04) confirmam as quatro primeiras. A última confunde a inversa com o determinante: $(\\lambda A)^{-1} = \\frac{1}{\\lambda} A^{-1}$ (sem expoente $n$), ao passo que $|(\\lambda A)^{-1}| = \\frac{1}{\\lambda^n |A|}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "determinante_nulo",
+        "propriedade_d3",
+        "teorema_laplace"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slides 16, 23 e Ficha 5 Ex. 5"
+      },
+      "prompt": "Em quais das seguintes situações podemos garantir imediatamente que $|A| = 0$ para uma matriz quadrada real $A \\in \\mathbb{R}^{n \\times n}$?",
+      "options": [
+        ["$A$ possui duas linhas proporcionais.", true],
+        ["$A$ é triangular e possui pelo menos um zero na diagonal principal.", true],
+        ["$A$ é anti-simétrica ($A = -A^t$) e a sua ordem $n$ é ímpar.", true],
+        ["$A$ é nilpotente ($A^p = 0_n$ para algum $p \\in \\mathbb{N}$).", true],
+        ["Todas as entradas da diagonal principal de $A$ são iguais a zero.", false]
+      ],
+      "answer": [
+        "$A$ possui duas linhas proporcionais.",
+        "$A$ é triangular e possui pelo menos um zero na diagonal principal.",
+        "$A$ é anti-simétrica ($A = -A^t$) e a sua ordem $n$ é ímpar.",
+        "$A$ é nilpotente ($A^p = 0_n$ para algum $p \\in \\mathbb{N}$)."
+      ],
+      "explanation": "As quatro primeiras forçam $|A| = 0$ (D3; produto diagonal nulo; $|A| = (-1)^n |A| = -|A| \\Rightarrow |A|=0$ para $n$ ímpar; $|A|^p = 0 \\Rightarrow |A|=0$). A última é falsa: $\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$ tem diagonal nula mas determinante $-1 \\neq 0$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Critérios de Invertibilidade, Gauss-Jordan e Matriz Adjunta"
+      ],
+      "related_content_labels": [
+        "matriz_adjunta",
+        "determinante_adjunta",
+        "inversa_adjunta"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05 Slide 30, Ficha 5 Ex. 11(a) e Teste (M) 2022 Q2"
+      },
+      "prompt": "Seja $A \\in \\mathbb{R}^{n \\times n}$ ($n \\ge 2$) e $\\operatorname{Adj}(A) = (C(A))^t$ a sua matriz adjunta. Quais das afirmações seguintes são verdadeiras?",
+      "options": [
+        ["$A \\cdot \\operatorname{Adj}(A) = \\operatorname{Adj}(A) \\cdot A = |A| I_n$ vale para qualquer matriz quadrada $A$.", true],
+        ["Se $A$ é regular, então $|\\operatorname{Adj}(A)| = |A|^{n-1}$.", true],
+        ["Se $A$ é regular, então $\\operatorname{Adj}(\\operatorname{Adj}(A)) = |A|^{n-2} A$.", true],
+        ["A entrada $(i, j)$ de $\\operatorname{Adj}(A)$ é igual ao cofator $A_{ij}$.", false]
+      ],
+      "answer": [
+        "$A \\cdot \\operatorname{Adj}(A) = \\operatorname{Adj}(A) \\cdot A = |A| I_n$ vale para qualquer matriz quadrada $A$.",
+        "Se $A$ é regular, então $|\\operatorname{Adj}(A)| = |A|^{n-1}$.",
+        "Se $A$ é regular, então $\\operatorname{Adj}(\\operatorname{Adj}(A)) = |A|^{n-2} A$."
+      ],
+      "explanation": "As três primeiras são resultados fundamentais da Aula 05, Ficha 5 e Teste (M) 2022. A quarta é falsa porque $\\operatorname{Adj}(A)$ é a TRANSPOSTA da matriz complementar, logo a sua entrada $(i, j)$ é o cofator $A_{ji}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "determinante_equacoes_matriciais",
+        "propriedades_d1_d7"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 5.pdf",
+        "location": "Exercício 5(a)-(d) e Teste 05/12/2023 Q3"
+      },
+      "prompt": "Seja $A \\in \\mathbb{R}^{n \\times n}$. Relativamente às restrições impostas ao valor de $|A|$ por equações matriciais, selecione todas as afirmações verdadeiras:",
+      "options": [
+        ["Se $A^2 = I_n$, então $|A| = 1$ ou $|A| = -1$.", true],
+        ["Se $A^2 = A$ e $A$ é invertível, então obrigatoriamente $|A| = 1$.", true],
+        ["Se $A^2 = 5A$, então $|A| = 0$ ou $|A| = 5^n$.", true],
+        ["Se $A^2 + I_n = 0_n$, então $n$ tem de ser par e $|A| = \\pm 1$.", true],
+        ["Se $A^2 = 5A$, então $|A| = 0$ ou $|A| = 5$.", false]
+      ],
+      "answer": [
+        "Se $A^2 = I_n$, então $|A| = 1$ ou $|A| = -1$.",
+        "Se $A^2 = A$ e $A$ é invertível, então obrigatoriamente $|A| = 1$.",
+        "Se $A^2 = 5A$, então $|A| = 0$ ou $|A| = 5^n$.",
+        "Se $A^2 + I_n = 0_n$, então $n$ tem de ser par e $|A| = \\pm 1$."
+      ],
+      "explanation": "Aplicando determinantes: $A^2 = 5A \\Rightarrow |A|^2 = 5^n |A| \\Rightarrow |A|(|A| - 5^n) = 0$, donde $|A| = 0$ ou $|A| = 5^n$ (a última opção esquece o expoente $n$ da propriedade D1!). Em $A^2 + I_n = 0_n$, $|A|^2 = (-1)^n \\ge 0$ exige $n$ par e $|A| = \\pm 1$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Escalonamento e Característica > Operações Elementares e Forma de Escada"
+      ],
+      "related_content_labels": [
+        "operacoes_elementares",
+        "invariantes_escalonamento"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides003_ALGA I_26.27_Escalonada.pdf",
+        "location": "Aula 02 Slides 3-15 e Aula 05 Slide 18"
+      },
+      "prompt": "Quando aplicamos uma sequência finita de operações elementares sobre linhas a uma matriz quadrada $A \\in \\mathbb{R}^{n \\times n}$ obtendo $B$, quais das seguintes afirmações são sempre verdadeiras?",
+      "options": [
+        ["$c(B) = c(A)$", true],
+        ["$B$ é invertível se e só se $A$ for invertível.", true],
+        ["$B$ e $A$ têm exatamente a mesma forma escalonada reduzida.", true],
+        ["$|B| = |A|$", false]
+      ],
+      "answer": [
+        "$c(B) = c(A)$",
+        "$B$ é invertível se e só se $A$ for invertível.",
+        "$B$ e $A$ têm exatamente a mesma forma escalonada reduzida."
+      ],
+      "explanation": "As operações elementares sobre linhas preservam a característica, a invertibilidade ($|A| \\neq 0 \\Leftrightarrow |B| \\neq 0$) e a forma escalonada reduzida (única). Contudo, OE1 altera o sinal e OE2 multiplica o determinante por $\\lambda \\neq 0$, logo $|B|$ não é necessariamente igual a $|A|$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Definição, Propriedades e Equações Matriciais"
+      ],
+      "related_content_labels": [
+        "equacoes_matriciais",
+        "teste_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Teste1_05Dez2020.pdf",
+        "location": "Questão 2"
+      },
+      "prompt": "Sejam $D, E, Y \\in \\mathbb{R}^{3 \\times 3}$ matrizes regulares. Resolva a equação matricial $((E^{-1})^t Y)^{-1} D^{-1} = I_3$ em ordem a $Y$.",
+      "options": null,
+      "answer": "$Y = E^t D^{-1}$",
+      "explanation": "Multiplicando à direita por $D$: $((E^{-1})^t Y)^{-1} = D$. Invertendo ambos os membros: $(E^{-1})^t Y = D^{-1}$. Como $((E^{-1})^t)^{-1} = ((E^t)^{-1})^{-1} = E^t$, multiplica-se à esquerda por $E^t$, obtendo-se $Y = E^t D^{-1}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Definição, Propriedades e Equações Matriciais"
+      ],
+      "related_content_labels": [
+        "polinomio_anulador_inversa",
+        "matriz_regular"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 4.pdf",
+        "location": "Exercício 6(f)"
+      },
+      "prompt": "Sabendo que $A \\in \\mathbb{R}^{n \\times n}$ satisfaz $A^2 - A - 2I_n = 0_n$, justifique sucintamente por que $A$ é regular e indique a expressão de $A^{-1}$ em função de $A$.",
+      "options": null,
+      "answer": "$A$ é regular e $A^{-1} = \\frac{1}{2}(A - I_n)$.",
+      "explanation": "Reescrevendo a equação: $A^2 - A = 2I_n \\Leftrightarrow A(A - I_n) = 2I_n \\Leftrightarrow A \\left[\\frac{1}{2}(A - I_n)\\right] = I_n$. Como $A$ é quadrada e existe $B = \\frac{1}{2}(A - I_n)$ tal que $AB = I_n$, pelo Teorema 1.2 (Aula 04), $A$ é regular com $A^{-1} = \\frac{1}{2}(A - I_n)$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "determinante_equacoes_matriciais",
+        "teste_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Testes_5dez_23.pdf",
+        "location": "1º Teste 05/12/2023 (B), Questão 3"
+      },
+      "prompt": "Seja $A \\in \\mathbb{R}^{n \\times n}$ uma matriz invertível tal que $A^2 = A$. O que pode concluir acerca de $|A|$? Justifique.",
+      "options": null,
+      "answer": "$|A| = 1$.",
+      "explanation": "De $A^2 = A$ vem $|A^2| = |A| \\Rightarrow |A|^2 = |A| \\Rightarrow |A|(|A| - 1) = 0$, pelo que $|A| = 0$ ou $|A| = 1$. Como $A$ é invertível, tem-se $|A| \\neq 0$, o que exclui $|A| = 0$ e obriga a $|A| = 1$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "equacoes_matriciais",
+        "determinante_inversa",
+        "teste_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Testes_5dez_23.pdf",
+        "location": "1º Teste 05/12/2023 (B), Questão 2(c)"
+      },
+      "prompt": "Sejam $M, B \\in \\mathbb{R}^{5 \\times 5}$ regulares tais que $((3M)^{-1}(B^{-1})^t)^{-1} = I_5$. Expresse $|B|$ em função de $|M|$.",
+      "options": null,
+      "answer": "$|B| = \\frac{1}{243 |M|}$ (ou $\\frac{1}{3^5 |M|}$).",
+      "explanation": "Invertendo ambos os membros: $(3M)^{-1}(B^{-1})^t = I_5 \\Rightarrow (B^{-1})^t = 3M$. Aplicando determinantes (com $n = 5$): $|(B^{-1})^t| = |B^{-1}| = \\frac{1}{|B|}$ e $|3M| = 3^5 |M| = 243|M|$. Logo, $|B| = \\frac{1}{243|M|}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "matriz_antisimetrica",
+        "determinante_paridade"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 5.pdf",
+        "location": "Exercício 5(c)"
+      },
+      "prompt": "O que pode dizer sobre o determinante de uma matriz real anti-simétrica $A \\in \\mathbb{R}^{n \\times n}$ ($A = -A^t$) quando $n$ é ímpar? Justifique com as propriedades dos determinantes.",
+      "options": null,
+      "answer": "$|A| = 0$ (toda a matriz real anti-simétrica de ordem ímpar é singular).",
+      "explanation": "De $A = -A^t$ tem-se $|A| = |-A^t| = (-1)^n |A^t| = (-1)^n |A|$. Se $n$ é ímpar, $(-1)^n = -1$, logo $|A| = -|A| \\Rightarrow 2|A| = 0 \\Rightarrow |A| = 0$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Definição, Propriedades e Equações Matriciais"
+      ],
+      "related_content_labels": [
+        "equacoes_matriciais",
+        "inversa_2x2"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 4.pdf",
+        "location": "Exercício 3(a)"
+      },
+      "prompt": "Determine a matriz $A \\in \\mathbb{R}^{2 \\times 2}$ sabendo que $(3A)^{-1} = \\begin{bmatrix} 1 & 0 \\\\ -5 & -1 \\end{bmatrix}$.",
+      "options": null,
+      "answer": "$A = \\begin{bmatrix} \\frac{1}{3} & 0 \\\\ -\\frac{5}{3} & -\\frac{1}{3} \\end{bmatrix}$",
+      "explanation": "Seja $M = \\begin{bmatrix} 1 & 0 \\\\ -5 & -1 \\end{bmatrix}$. Como $|M| = -1$, tem-se $M^{-1} = \\frac{1}{-1}\\begin{bmatrix} -1 & 0 \\\\ 5 & 1 \\end{bmatrix} = \\begin{bmatrix} 1 & 0 \\\\ -5 & -1 \\end{bmatrix} = M$ ($M$ é involuntória). Logo, $3A = M^{-1} = M \\Rightarrow A = \\frac{1}{3}M = \\begin{bmatrix} \\frac{1}{3} & 0 \\\\ -\\frac{5}{3} & -\\frac{1}{3} \\end{bmatrix}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "criterio_determinante_parametro",
+        "propriedade_d1"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 5.pdf",
+        "location": "Exercício 6(c)"
+      },
+      "prompt": "Seja $A \\in \\mathbb{R}^{3 \\times 3}$ com $|A| = \\frac{1}{2}w - w^2$. Para que valores de $w \\in \\mathbb{R}$ é $A$ invertível? Para $w = 1$, calcule $|2A^{-1}(3A^t)^{-1}|$.",
+      "options": null,
+      "answer": "Invertível para $w \\in \\mathbb{R} \\setminus \\{0, \\frac{1}{2}\\}$; para $w = 1$, $|2A^{-1}(3A^t)^{-1}| = \\frac{32}{27}$.",
+      "explanation": "$|A| = w(\\frac{1}{2} - w) \\neq 0 \\Leftrightarrow w \\neq 0$ e $w \\neq \\frac{1}{2}$. Para $w = 1$, $|A| = \\frac{1}{2} - 1 = -\\frac{1}{2}$. Como $n = 3$, $|2A^{-1}(3A^t)^{-1}| = 2^3 |A^{-1}| \\cdot \\frac{1}{3^3 |A^t|} = \\frac{8}{27 |A|^2} = \\frac{8}{27 \\cdot (1/4)} = \\frac{32}{27}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Soma, Produto por Escalar, Multiplicação, Transposta e Potências"
+      ],
+      "related_content_labels": [
+        "produto_transposta_nulo",
+        "soma_quadrados"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 1.pdf",
+        "location": "Exercício 13"
+      },
+      "prompt": "Seja $A = \\begin{bmatrix} a & b & c \\\\ a' & b' & c' \\end{bmatrix} \\in \\mathbb{R}^{2 \\times 3}$. Como justificar rapidamente que se $AA^t = 0_2$, então $A = 0_{2 \\times 3}$?",
+      "options": null,
+      "answer": "As entradas da diagonal principal de $AA^t$ são $a^2+b^2+c^2$ e $(a')^2+(b')^2+(c')^2$; sendo somas de quadrados reais iguais a zero, todas as entradas de $A$ têm de ser nulas.",
+      "explanation": "A entrada $(1,1)$ de $AA^t$ é $a^2 + b^2 + c^2 = 0$ e a entrada $(2,2)$ é $(a')^2 + (b')^2 + (c')^2 = 0$. Em $\\mathbb{R}$, uma soma de quadrados só se anula quando todas as parcelas são zero, implicando $a=b=c=a'=b'=c'=0$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Definição, Propriedades e Equações Matriciais"
+      ],
+      "related_content_labels": [
+        "demonstracao_inversa",
+        "teste_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 4,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Teste1_05Dez2020.pdf",
+        "location": "Questão 4 e Ficha 4 Ex. 6(g)"
+      },
+      "prompt": "Sejam $A, B$ e $A - B$ matrizes quadradas regulares da mesma ordem sobre um corpo qualquer. Prove que $(B^{-1} - A^{-1})^{-1} = B(A - B)^{-1}A$.",
+      "options": null,
+      "answer": "Mostra-se que $(B^{-1} - A^{-1}) \\cdot B(A - B)^{-1}A = I_n$ utilizando distributividade e associatividade.",
+      "explanation": "Calcula-se o produto: $(B^{-1} - A^{-1}) B (A - B)^{-1} A = (B^{-1}B - A^{-1}B)(A - B)^{-1}A = (I_n - A^{-1}B)(A - B)^{-1}A = A^{-1}(A - B)(A - B)^{-1}A = A^{-1} I_n A = A^{-1} A = I_n$. Como todas as matrizes são quadradas da mesma ordem, pelo Teorema 1.2 conclui-se que $B^{-1} - A^{-1}$ é regular e $(B^{-1} - A^{-1})^{-1} = B(A - B)^{-1}A$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Definição, Propriedades e Equações Matriciais"
+      ],
+      "related_content_labels": [
+        "demonstracao_inversa",
+        "teste_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 4,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Teste1_07Dez2020.pdf",
+        "location": "Questão 4"
+      },
+      "prompt": "Sejam $A, B$ e $A^2 - B$ matrizes regulares da mesma ordem sobre um corpo arbitrário. Demonstre que $(AB^{-1} - A^{-1})^{-1} = B(A^2 - B)^{-1}A$.",
+      "options": null,
+      "answer": "Verifica-se que $(AB^{-1} - A^{-1}) \\cdot B(A^2 - B)^{-1}A = I_n$ fatorando $A^{-1}$ à esquerda.",
+      "explanation": "Multiplicando $(AB^{-1} - A^{-1})$ por $B(A^2 - B)^{-1}A$: primeiro $(AB^{-1} - A^{-1})B = A - A^{-1}B = A^{-1}(A^2 - B)$. Multiplicando à direita por $(A^2 - B)^{-1}A$ obtém-se $A^{-1}(A^2 - B)(A^2 - B)^{-1}A = A^{-1} I_n A = I_n$. Logo $(AB^{-1} - A^{-1})^{-1} = B(A^2 - B)^{-1}A$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Critérios de Invertibilidade, Gauss-Jordan e Matriz Adjunta"
+      ],
+      "related_content_labels": [
+        "demonstracao_adjunta",
+        "determinante_adjunta"
+      ],
+      "relevancy": "core",
+      "difficulty": 4,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 5.pdf",
+        "location": "Exercício 11(a)"
+      },
+      "prompt": "Demonstre que se $A \\in \\mathbb{R}^{n \\times n}$ ($n \\ge 2$) é uma matriz regular, então $|\\operatorname{Adj}(A)| = |A|^{n-1}$.",
+      "options": null,
+      "answer": "Aplica-se o determinante à identidade $A \\cdot \\operatorname{Adj}(A) = |A| I_n$, usando D1 e D5.",
+      "explanation": "Pelo Teorema 5.2, $A \\cdot \\operatorname{Adj}(A) = |A| I_n$. Aplicando determinantes a ambos os membros: $|A \\cdot \\operatorname{Adj}(A)| = ||A| I_n|$. Por D5, o lado esquerdo é $|A| \\cdot |\\operatorname{Adj}(A)|$. Por D1 (sendo $|A|$ um escalar real e $I_n$ de ordem $n$), o lado direito é $|A|^n |I_n| = |A|^n$. Assim, $|A| \\cdot |\\operatorname{Adj}(A)| = |A|^n$. Como $A$ é regular, $|A| \\neq 0$, podendo dividir ambos os membros por $|A|$: $|\\operatorname{Adj}(A)| = |A|^{n-1}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Critérios de Invertibilidade, Gauss-Jordan e Matriz Adjunta"
+      ],
+      "related_content_labels": [
+        "demonstracao_adjunta",
+        "teste_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 5,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "teste_M.pdf",
+        "location": "Teste 14/01/2022 (M), Questão 2"
+      },
+      "prompt": "Mostre que se $A \\in \\mathbb{R}^{n \\times n}$ é invertível, com $n \\ge 2$, então $\\operatorname{Adj}(\\operatorname{Adj}(A)) = |A|^{n-2} A$.",
+      "options": null,
+      "answer": "Substitui-se $A$ por $\\operatorname{Adj}(A)$ na relação $M \\cdot \\operatorname{Adj}(M) = |M| I_n$ e usa-se $|\\operatorname{Adj}(A)| = |A|^{n-1}$ junto com $\\operatorname{Adj}(A) = |A| A^{-1}$.",
+      "explanation": "Como $A$ é invertível, $|A| \\neq 0$ e $\\operatorname{Adj}(A) = |A| A^{-1}$, pelo que $\\operatorname{Adj}(A)$ também é invertível com $|\\operatorname{Adj}(A)| = |A|^{n-1}$. Aplicando $M \\cdot \\operatorname{Adj}(M) = |M| I_n$ a $M = \\operatorname{Adj}(A)$: $\\operatorname{Adj}(A) \\cdot \\operatorname{Adj}(\\operatorname{Adj}(A)) = |\\operatorname{Adj}(A)| I_n = |A|^{n-1} I_n$. Multiplicando ambos os membros à esquerda por $A$: $(A \\cdot \\operatorname{Adj}(A)) \\operatorname{Adj}(\\operatorname{Adj}(A)) = |A|^{n-1} A \\Rightarrow |A| I_n \\operatorname{Adj}(\\operatorname{Adj}(A)) = |A|^{n-1} A$. Dividindo por $|A| \\neq 0$, obtém-se $\\operatorname{Adj}(\\operatorname{Adj}(A)) = |A|^{n-2} A$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Definição, Propriedades e Equações Matriciais"
+      ],
+      "related_content_labels": [
+        "demonstracao_inversa",
+        "matriz_simetrica",
+        "nilpotente"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 4.pdf",
+        "location": "Exercícios 6(d) e 6(e)"
+      },
+      "prompt": "Seja $A \\in \\mathbb{R}^{n \\times n}$. Prove que: (a) se $A$ é simétrica e regular, então $A^{-1}$ é simétrica; (b) se $A^2 = 0_n$, então $I_n - A$ é regular e $(I_n - A)^{-1} = I_n + A$.",
+      "options": null,
+      "answer": "(a) $(A^{-1})^t = (A^t)^{-1} = A^{-1}$; (b) $(I_n - A)(I_n + A) = I_n - A^2 = I_n$.",
+      "explanation": "(a) Pela propriedade P3 (Aula 04), $(A^{-1})^t = (A^t)^{-1}$. Como $A$ é simétrica ($A^t = A$), vem $(A^{-1})^t = A^{-1}$, provando que $A^{-1}$ é simétrica.\n(b) Calculando o produto: $(I_n - A)(I_n + A) = I_n^2 + I_n A - A I_n - A^2 = I_n + A - A - 0_n = I_n$. Como $I_n - A$ é quadrada, pelo Teorema 1.2 é regular e $(I_n - A)^{-1} = I_n + A$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "demonstracao_determinantes",
+        "propriedade_d4",
+        "operacoes_elementares"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 5.pdf",
+        "location": "Exercício 4(b)"
+      },
+      "prompt": "Sem calcular explicitamente os determinantes (usando apenas propriedades e operações elementares), prove que $\\begin{vmatrix} a_1 + b_1 & a_1 - b_1 & c_1 \\\\ a_2 + b_2 & a_2 - b_2 & c_2 \\\\ a_3 + b_3 & a_3 - b_3 & c_3 \\end{vmatrix} = -2 \\begin{vmatrix} a_1 & b_1 & c_1 \\\\ a_2 & b_2 & c_2 \\\\ a_3 & b_3 & c_3 \\end{vmatrix}$.",
+      "options": null,
+      "answer": "Aplica-se $C_1 \\leftarrow C_1 + C_2$ para obter $2a$ na 1.ª coluna, coloca-se $2$ em evidência, aplica-se $C_2 \\leftarrow C_2 - C_1$ e extrai-se $-1$ da 2.ª coluna.",
+      "explanation": "1) Aplicando $C_1 \\leftarrow C_1 + C_2$ (não altera o determinante), a 1.ª coluna torna-se $2a$ e a 2.ª mantém-se $a - b$.\n2) Pondo $2$ em evidência na 1.ª coluna: $2 \\det([a \\mid a - b \\mid c])$.\n3) Aplicando $C_2 \\leftarrow C_2 - C_1$ (não altera): $2 \\det([a \\mid -b \\mid c])$.\n4) Pondo $-1$ em evidência na 2.ª coluna: $-2 \\det([a \\mid b \\mid c])$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Critérios de Invertibilidade, Gauss-Jordan e Matriz Adjunta"
+      ],
+      "related_content_labels": [
+        "gauss_jordan_inversa",
+        "teste_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Teste1_07Dez2020.pdf",
+        "location": "Questão 1(a)"
+      },
+      "prompt": "Utilizando o método de Gauss-Jordan, determine a inversa da matriz $A = \\begin{bmatrix} 1 & -1 & 1 \\\\ 2 & 3 & 0 \\\\ 0 & 2 & -1 \\end{bmatrix}$.",
+      "options": null,
+      "answer": "$A^{-1} = \\begin{bmatrix} 3 & -1 & 3 \\\\ -2 & 1 & -2 \\\\ -4 & 2 & -5 \\end{bmatrix}$",
+      "explanation": "Partindo de $[A \\mid I_3]$:\n1) $L_2 \\leftarrow L_2 - 2L_1$: $\\begin{bmatrix} 1 & -1 & 1 & 1 & 0 & 0 \\\\ 0 & 5 & -2 & -2 & 1 & 0 \\\\ 0 & 2 & -1 & 0 & 0 & 1 \\end{bmatrix}$.\n2) $L_2 \\leftarrow L_2 - 2L_3$: linha 2 passa a $[0, 1, 0 \\mid -2, 1, -2]$.\n3) $L_3 \\leftarrow L_3 - 2L_2$: linha 3 passa a $[0, 0, -1 \\mid 4, -2, 5]$, e $L_3 \\leftarrow -L_3$ dá $[0, 0, 1 \\mid -4, 2, -5]$.\n4) $L_1 \\leftarrow L_1 + L_2 - L_3$: linha 1 passa a $[1, 0, 0 \\mid 3, -1, 3]$.\nVerificação: $A A^{-1} = I_3$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Escalonamento e Característica > Característica, Propriedades e Discussão com Parâmetros"
+      ],
+      "related_content_labels": [
+        "discussao_caracteristica",
+        "parametros"
+      ],
+      "relevancy": "core",
+      "difficulty": 4,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 2.pdf",
+        "location": "Exercício 2.1 e Aula 05 Ex. 5.1"
+      },
+      "prompt": "Discuta a característica da matriz $A = \\begin{bmatrix} a & 1 & 1 \\\\ 1 & a & 1 \\\\ 1 & 1 & a \\end{bmatrix}$ em função do parâmetro real $a \\in \\mathbb{R}$.",
+      "options": null,
+      "answer": "Se $a \\notin \\{-2, 1\\}$: $c(A) = 3$; se $a = -2$: $c(A) = 2$; se $a = 1$: $c(A) = 1$.",
+      "explanation": "Calculando o determinante: $|A| = (a + 2)(a - 1)^2$.\n- Caso 1 ($a \\neq 1$ e $a \\neq -2$): $|A| \\neq 0 \\Rightarrow c(A) = 3$.\n- Caso 2 ($a = 1$): todas as 3 linhas são $[1, 1, 1] \\Rightarrow$ ao escalonar sobra apenas 1 linha não nula, logo $c(A) = 1$.\n- Caso 3 ($a = -2$): $A = \\begin{bmatrix} -2 & 1 & 1 \\\\ 1 & -2 & 1 \\\\ 1 & 1 & -2 \\end{bmatrix} \\sim \\begin{bmatrix} 1 & 1 & -2 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 0 \\end{bmatrix}$, logo $c(A) = 2$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Definição, Sarrus, Teorema de Laplace e Operações Elementares"
+      ],
+      "related_content_labels": [
+        "determinante_4x4",
+        "operacoes_elementares",
+        "teorema_laplace"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 5.pdf",
+        "location": "Exercício 1(c)"
+      },
+      "prompt": "Calcule o determinante de ordem 4 usando operações elementares combinadas com o Teorema de Laplace: $D = \\begin{vmatrix} 1 & -2 & 0 & 3 \\\\ 1 & 2 & -2 & 3 \\\\ -1 & 2 & 3 & 3 \\\\ 2 & 3 & 4 & 0 \\end{vmatrix}$.",
+      "options": null,
+      "answer": "$D = -252$",
+      "explanation": "Criando zeros na 1.ª coluna com $L_2 \\leftarrow L_2 - L_1$, $L_3 \\leftarrow L_3 + L_1$ e $L_4 \\leftarrow L_4 - 2L_1$ (não alteram $D$):\n$D = \\begin{vmatrix} 1 & -2 & 0 & 3 \\\\ 0 & 4 & -2 & 0 \\\\ 0 & 0 & 3 & 6 \\\\ 0 & 7 & 4 & -6 \\end{vmatrix}$.\nDesenvolvendo por Laplace na 1.ª coluna:\n$D = 1 \\cdot \\begin{vmatrix} 4 & -2 & 0 \\\\ 0 & 3 & 6 \\\\ 7 & 4 & -6 \\end{vmatrix} = 4(-18 - 24) + 2(0 - 42) = 4(-42) - 84 = -168 - 84 = -252$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Matriz Inversa > Critérios de Invertibilidade, Gauss-Jordan e Matriz Adjunta"
+      ],
+      "related_content_labels": [
+        "entrada_inversa",
+        "matriz_adjunta",
+        "regra_sarrus"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 5.pdf",
+        "location": "Exercício 9(c)"
+      },
+      "prompt": "Considere $B = \\begin{bmatrix} 3 & -1 & 2 \\\\ 5 & 5 & -2 \\\\ 1 & 2 & 3 \\end{bmatrix}$. Sem calcular toda a matriz $B^{-1}$, determine a entrada $(2, 3)$ de $B^{-1}$.",
+      "options": null,
+      "answer": "$(B^{-1})_{23} = \\frac{4}{21}$",
+      "explanation": "1) Determinante por Sarrus: $|B| = (45 + 2 + 20) - (10 - 12 - 15) = 67 - (-17) = 84 \\neq 0$.\n2) Pela fórmula da adjunta, $(B^{-1})_{23} = \\frac{1}{|B|} B_{32}$.\n3) Cofator $B_{32} = (-1)^{3+2} \\begin{vmatrix} 3 & 2 \\\\ 5 & -2 \\end{vmatrix} = -(-6 - 10) = 16$.\n4) Logo $(B^{-1})_{23} = \\frac{16}{84} = \\frac{4}{21}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Álgebra Matricial > Soma, Produto por Escalar, Multiplicação, Transposta e Potências"
+      ],
+      "related_content_labels": [
+        "decomposicao_simetrica",
+        "matriz_simetrica",
+        "matriz_antisimetrica"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 1.pdf",
+        "location": "Exercício 20"
+      },
+      "prompt": "Para a matriz $A = \\begin{bmatrix} 1 & 1 & 1 \\\\ 0 & 1 & 2 \\\\ 1 & 2 & 4 \\end{bmatrix}$, determine a matriz simétrica $B$ e a matriz anti-simétrica $C$ tais que $A = B + C$.",
+      "options": null,
+      "answer": "$B = \\begin{bmatrix} 1 & \\frac{1}{2} & 1 \\\\ \\frac{1}{2} & 1 & 2 \\\\ 1 & 2 & 4 \\end{bmatrix}$ e $C = \\begin{bmatrix} 0 & \\frac{1}{2} & 0 \\\\ -\\frac{1}{2} & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}$",
+      "explanation": "Usando a decomposição única $B = \\frac{1}{2}(A + A^t)$ e $C = \\frac{1}{2}(A - A^t)$, com $A^t = \\begin{bmatrix} 1 & 0 & 1 \\\\ 1 & 1 & 2 \\\\ 1 & 2 & 4 \\end{bmatrix}$:\n$A + A^t = \\begin{bmatrix} 2 & 1 & 2 \\\\ 1 & 2 & 4 \\\\ 2 & 4 & 8 \\end{bmatrix} \\Rightarrow B = \\begin{bmatrix} 1 & \\frac{1}{2} & 1 \\\\ \\frac{1}{2} & 1 & 2 \\\\ 1 & 2 & 4 \\end{bmatrix}$;\n$A - A^t = \\begin{bmatrix} 0 & 1 & 0 \\\\ -1 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix} \\Rightarrow C = \\begin{bmatrix} 0 & \\frac{1}{2} & 0 \\\\ -\\frac{1}{2} & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Módulo 1: Matrizes e Determinantes > Determinantes > Propriedades dos Determinantes e Relação com a Inversa"
+      ],
+      "related_content_labels": [
+        "propriedade_d1",
+        "determinante_inversa",
+        "determinante_produto"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 5.pdf",
+        "location": "Exercício 6(b)"
+      },
+      "prompt": "Sabendo que $A$ e $B$ são matrizes quadradas reais de ordem $3$ tais que $|2A^{-1}| = 5$ e $|A^2 (B^t)^{-1}| = 5$, determine os valores de $|A|$ e $|B|$.",
+      "options": null,
+      "answer": "$|A| = \\frac{8}{5}$ e $|B| = \\frac{64}{125}$",
+      "explanation": "1) Como $n = 3$, pela propriedade D1 e $|A^{-1}| = 1/|A|$: $|2A^{-1}| = 2^3 |A^{-1}| = \\frac{8}{|A|} = 5 \\Rightarrow |A| = \\frac{8}{5}$.\n2) Pela segunda equação, usando D2, D5 e D7: $|A^2 (B^t)^{-1}| = \\frac{|A|^2}{|B^t|} = \\frac{|A|^2}{|B|} = 5 \\Rightarrow |B| = \\frac{|A|^2}{5} = \\frac{64/25}{5} = \\frac{64}{125}$."
+    }
+  ]

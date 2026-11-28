@@ -1,0 +1,2008 @@
+[
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Representação e Equivalência > Forma Matricial e Solução de um SEL"
+      ],
+      "related_content_labels": [
+        "equacao_linear",
+        "forma_matricial",
+        "matriz_ampliada",
+        "solucao_sel"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slides 4-9 e 13"
+      },
+      "prompt": "Equação Linear, Forma Matricial e Solução de um SEL:\n- Equação linear sobre $\\mathbb{F}$: redutível a $a_1 x_1 + a_2 x_2 + \\dots + a_n x_n = b$, com $a_i, b \\in \\mathbb{F}$ e pelo menos um coeficiente $a_i \\neq 0$ ($b$ é o termo independente).\n- Forma matricial de um SEL de $m$ equações a $n$ incógnitas: $AX = B$, onde $A \\in \\mathbb{F}^{m \\times n}$ é a matriz simples (ou dos coeficientes), $X \\in \\mathbb{F}^{n \\times 1}$ é a matriz coluna das incógnitas e $B \\in \\mathbb{F}^{m \\times 1}$ é a matriz coluna dos termos independentes.\n- Matriz completa (ou ampliada): $[A \\mid B] \\in \\mathbb{F}^{m \\times (n+1)}$.\n- Solução de um SEL: lista ordenada $s = (s_1, \\dots, s_n) \\in \\mathbb{F}^n$ (a ordem das componentes importa!) que satisfaz simultaneamente todas as $m$ equações, ou seja, $As^t = B$.",
+      "options": null,
+      "answer": null,
+      "explanation": "Definições base da Aula 03 para passar de um sistema algébrico à sua representação matricial e verificar soluções via produto de matrizes."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Representação e Equivalência > Interpretação Geométrica em R2 e R3"
+      ],
+      "related_content_labels": [
+        "interpretacao_geometrica_sel",
+        "retas_r2",
+        "planos_r3",
+        "numero_solucoes"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slides 10-12"
+      },
+      "prompt": "Interpretação Geométrica de um SEL sobre $\\mathbb{R}$ (em $\\mathbb{R}^2$ e $\\mathbb{R}^3$):\n- Em $\\mathbb{R}^2$: cada equação $a_1 x + a_2 y = b$ ($a_1, a_2$ não ambos nulos) representa uma reta no plano. O conjunto-solução é a interseção das retas: um ponto (SPD), uma reta (retas coincidentes, SPI com $g=1$) ou o conjunto vazio (retas paralelas distintas, SI).\n- Em $\\mathbb{R}^3$: cada equação $a_1 x + a_2 y + a_3 z = b$ representa um plano no espaço. O conjunto-solução é um plano (SPI, $g=2$), uma reta (SPI, $g=1$), um ponto (SPD) ou o conjunto vazio (SI).\n- Nota 1.1 (Propriedade Fundamental): um SEL sobre $\\mathbb{R}$ tem $0$, $1$ ou infinitas soluções; NUNCA pode ter exatamente duas (ou qualquer número finito maior que 1) soluções.",
+      "options": null,
+      "answer": null,
+      "explanation": "Síntese geométrica dos cenários possíveis em R2 e R3 e da restrição cardinal das soluções reais (Nota 1.1 da Aula 03)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Representação e Equivalência > Sistemas Equivalentes e Princípios OS1-OS3"
+      ],
+      "related_content_labels": [
+        "sistemas_equivalentes",
+        "principios_equivalencia",
+        "operacoes_elementares"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slides 20 e 23"
+      },
+      "prompt": "Sistemas Equivalentes e Princípios de Equivalência (Teorema 3.1):\n- Definição 3.1: dois SEL a $n$ incógnitas sobre o mesmo corpo $\\mathbb{F}$ são equivalentes sse possuem exatamente o mesmo conjunto-solução.\n- Operações que produzem sempre um sistema equivalente (OS1–OS3):\n  - OS1) Trocar a ordem de duas equações ($Eq_i \\leftrightarrow Eq_k$).\n  - OS2) Multiplicar uma equação por um escalar $\\lambda \\neq 0$ ($Eq_i \\leftarrow \\lambda Eq_i$).\n  - OS3) Substituir uma equação pela sua soma com outra equação multiplicada por um escalar arbitrário ($Eq_i \\leftarrow Eq_i + \\lambda Eq_k$, $i \\neq k$).\n- Ligação matricial: aplicar OS1–OS3 às equações equivale exatamente a aplicar as operações elementares OE1–OE3 sobre as LINHAS da matriz ampliada $[A \\mid B]$. (Atenção: não se aplicam operações sobre colunas em $[A \\mid B]$ sem reordenar/transformar incógnitas.)",
+      "options": null,
+      "answer": null,
+      "explanation": "Fundamentação algébrica que garante que o escalonamento da matriz ampliada preserva integralmente o conjunto-solução."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Classificação e Resolução > Teorema da Classificação e Grau de Indeterminação"
+      ],
+      "related_content_labels": [
+        "classificacao_sel",
+        "teorema_rouche_capelli",
+        "grau_indeterminacao"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slides 15-16 e 24"
+      },
+      "prompt": "Classificação de um SEL e Grau de Indeterminação (Teorema 2.1 e Definição 2.2):\nPara um SEL $AX = B$ com $m$ equações e $n$ incógnitas (matriz simples $A$ e ampliada $[A \\mid B]$):\n- Sistema Impossível (SI, sem solução): $c(A) \\neq c([A \\mid B])$ (equivale a $c(A) < c([A \\mid B])$, isto é, surge na forma escalonada uma linha do tipo $[0 \\; \\cdots \\; 0 \\mid \\beta]$ com $\\beta \\neq 0$).\n- Sistema Possível Determinado (SPD, solução única): $c(A) = c([A \\mid B]) = n$.\n- Sistema Possível Indeterminado (SPI, infinitas soluções): $c(A) = c([A \\mid B]) < n$.\n- Grau de indeterminação (para sistemas possíveis): $g = n - c(A) \\ge 0$. Coincide exatamente com o número de variáveis livres (colunas sem pivô em $A$); em particular, $g = 0 \\Leftrightarrow$ SPD.",
+      "options": null,
+      "answer": null,
+      "explanation": "Critério central de classificação de sistemas por características (Teorema 2.1 da Aula 03)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Classificação e Resolução > Métodos de Gauss, Gauss-Jordan e Variáveis Livres"
+      ],
+      "related_content_labels": [
+        "metodo_gauss",
+        "metodo_gauss_jordan",
+        "variaveis_basicas",
+        "variaveis_livres"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slides 23-26"
+      },
+      "prompt": "Métodos de Gauss e Gauss-Jordan — Algoritmo de Resolução:\n1. Escrever a matriz ampliada $[A \\mid B]$ e aplicar OE sobre linhas até obter uma forma escalonada.\n2. Ler $c(A)$ e $c([A \\mid B])$: se existir linha $[0 \\; \\cdots \\; 0 \\mid \\beta]$ com $\\beta \\neq 0$, concluir SI e parar.\n3. Se for possível:\n   - Método de Gauss: parar na forma escalonada e resolver por substituição regressiva (de baixo para cima).\n   - Método de Gauss-Jordan: continuar até à forma escalonada reduzida (pivôs iguais a $1$ e zeros acima e abaixo dos pivôs), lendo diretamente a solução.\n4. Identificar as variáveis básicas (colunas com pivô, em número igual a $c(A)$) e as variáveis livres (colunas sem pivô, em número igual a $g = n - c(A)$); atribuir parâmetros reais às livres e exprimir as básicas em função delas.",
+      "options": null,
+      "answer": null,
+      "explanation": "Fluxo completo de resolução de SEL e distinção clara entre eliminação de Gauss e Gauss-Jordan (Aula 03)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Sistemas Homogéneos > Classificação e Soluções Não Nulas"
+      ],
+      "related_content_labels": [
+        "sistema_homogeneo",
+        "solucao_trivial",
+        "corolario_m_menor_n"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slides 28-29"
+      },
+      "prompt": "Sistemas Homogéneos $AX = 0$ (Proposição 4.1, Teorema 4.1 e Corolário 1):\n- Definição: um SEL diz-se homogéneo se todos os termos independentes são nulos ($B = 0_{m \\times 1}$).\n- Proposição 4.1: todo o sistema homogéneo é SEMPRE possível (nunca é SI), pois admite sempre a solução trivial $(0, 0, \\dots, 0)$ (já que $c(A) = c([A \\mid 0])$).\n- Teorema 4.1 (para $n$ incógnitas):\n  - $c(A) = n \\Leftrightarrow$ a única solução é a trivial (SPD).\n  - $c(A) < n \\Leftrightarrow$ existem infinitas soluções, incluindo soluções não nulas (SPI, com $g = n - c(A) \\ge 1$).\n- Corolário 1: um sistema homogéneo com mais incógnitas do que equações ($m < n$) tem SEMPRE soluções não nulas (é sempre SPI), pois $c(A) \\le m < n$.\n- Caso quadrado ($m = n$): $AX = 0$ tem soluções não nulas $\\Leftrightarrow c(A) < n \\Leftrightarrow |A| = 0$ ($A$ singular).",
+      "options": null,
+      "answer": null,
+      "explanation": "Reúne todas as propriedades fundamentais de sistemas homogéneos cobradas na Aula 03, Ficha 3 e Testes."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Sistemas Homogéneos > Estrutura da Solução Geral"
+      ],
+      "related_content_labels": [
+        "estrutura_solucao_geral",
+        "solucao_particular",
+        "homogeneo_associado"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 30 e Ficha 3 Ex. 2-3"
+      },
+      "prompt": "Estrutura da Solução Geral de $AX = B$ (Teorema 4.2):\n- Teorema 4.2: seja $s_p$ uma solução particular de $AX = B$. Então $s$ é solução de $AX = B$ se e só se $s = s_p + s_h$, onde $s_h$ é solução do sistema homogéneo associado $AX = 0$.\n- Consequências práticas (muito cobradas na Ficha 3 e nos Testes):\n  1. A diferença de duas soluções quaisquer $s_1, s_2$ de $AX = B$ é sempre solução de $AX = 0$: $A(s_1 - s_2) = B - B = 0$.\n  2. Dada a solução geral parametrizada de $AX = B$ (ex.: $s = (1-\\alpha+\\beta, 2+\\alpha+\\beta, \\alpha, \\beta)$), obtém-se uma solução particular $s_p$ anulando os parâmetros ($\\alpha=\\beta=0$) e obtém-se a solução geral do homogéneo associado $s_h$ eliminando a parcela constante $s_p$.\n  3. A soma de duas soluções de $AX = B$ (com $B \\neq 0$) NÃO é solução de $AX = B$ (dá $2B$).",
+      "options": null,
+      "answer": null,
+      "explanation": "Teorema 4.2 da Aula 03 e técnicas de leitura rápida de sp, sh e c(A) usadas na Ficha 3 (Ex. 2 e 3)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Discussão de Sistemas > Discussão Parametrizada de SEL"
+      ],
+      "related_content_labels": [
+        "discussao_sel",
+        "parametros",
+        "cuidados_escalonamento"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slides 32-34 e Ficha 3 Ex. 4"
+      },
+      "prompt": "Resolver vs. Discutir um SEL Parametrizado (Boas Práticas de Exame):\n- Resolver: determinar o conjunto-solução ou concluir que o sistema é impossível.\n- Discutir: classificar o sistema (SI, SPD ou SPI — indicando obrigatoriamente o grau de indeterminação $g$) para TODOS os valores possíveis dos parâmetros, sem precisar de calcular a solução explícita.\n- Regras de ouro (Slide 34 da Aula 03):\n  1. Escolher, sempre que possível, pivôs sem parâmetros (trocando linhas de ordem logo no início).\n  2. NUNCA dividir ou multiplicar uma linha por uma expressão com parâmetros (ex.: $a - 2$) sem separar primeiro o caso em que essa expressão se anula ($a = 2$).\n  3. Encerrar com um quadro-resumo que cubra todo o domínio dos parâmetros sem sobreposições nem lacunas.\n  4. Nota: se $m < n$ (menos equações do que incógnitas), o sistema NUNCA pode ser SPD (só pode ser SPI ou SI).",
+      "options": null,
+      "answer": null,
+      "explanation": "Metodologia completa para evitar perda de casos críticos na discussão de sistemas parametrizados."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Discussão de Sistemas > Estratégia Híbrida para Sistemas Quadrados Parametrizados"
+      ],
+      "related_content_labels": [
+        "discussao_sel",
+        "determinante_parametros",
+        "criterio_matriz_regular"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05 Slide 28-29, Teste 07/12/2020 Q3 e Teste 05/12/2023 Q1"
+      },
+      "prompt": "Atalho Híbrido para Discutir Sistemas Quadrados $AX = B$ ($n \\times n$) com Parâmetros:\n1. Calcular $|A|$ em função do(s) parâmetro(s) e encontrar as raízes de $|A| = 0$.\n2. Para todos os valores em que $|A| \\neq 0$: pelo Teorema 5.1 (Aula 05), $A$ é regular, logo o sistema é automaticamente **SPD** (qualquer que seja $B$!).\n3. Para cada valor crítico que anula $|A|$: substituir esse valor diretamente na matriz ampliada $[A \\mid B]$ e escalonar (agora sem parâmetros na matriz simples!) para distinguir entre **SPI** (calculando $g = n - c(A)$) e **SI**.\n- Vantagem: elimina divisões perigosas por expressões com parâmetros e garante que nenhum caso especial de SPI ou SI é perdido.",
+      "options": null,
+      "answer": null,
+      "explanation": "Combina o critério do determinante (Aula 05) com o escalonamento (Aula 03) para discussões rápidas e sem erros em testes."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Regra de Cramer e Inversa > Resolução de SEL com Matriz Inversa"
+      ],
+      "related_content_labels": [
+        "resolucao_via_inversa",
+        "matriz_regular",
+        "multiplos_termos_independentes"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slide004_Matrizes_Regulares_v2.pdf",
+        "location": "Aula 04, Slides 21-22 e Ficha 4 Ex. 5"
+      },
+      "prompt": "Resolução de um SEL Quadrado via Matriz Inversa ($X = A^{-1} B$):\n- Condição de aplicabilidade: o sistema $AX = B$ tem de ter $n$ equações e $n$ incógnitas ($A$ quadrada) e $A$ tem de ser regular ($|A| \\neq 0$, ou $c(A) = n$).\n- Fórmula: $AX = B \\Leftrightarrow X = A^{-1} B$ (multiplicação à esquerda por $A^{-1}$). O sistema é garantidamente SPD.\n- Quando compensa usar (Nota 4.1, Aula 04): quando já se conhece $A^{-1}$ ou quando se pretende resolver vários sistemas diferentes com a MESMA matriz de coeficientes $A$ e vetores de termos independentes distintos $B_1, B_2, \\dots, B_k$ (calcula-se $A^{-1}$ uma única vez e multiplicam-se os vetores $B_j$).\n- Limitação: se $|A| = 0$ (ou se $m \\neq n$), $A^{-1}$ não existe e este método não distingue SPI de SI.",
+      "options": null,
+      "answer": null,
+      "explanation": "Condições, vantagens práticas e limitações da resolução matricial via inversa (Aula 04 e Ficha 4)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Regra de Cramer e Inversa > Sistemas de Cramer e Regra de Cramer"
+      ],
+      "related_content_labels": [
+        "sistema_cramer",
+        "regra_cramer",
+        "determinantes"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slides 34-36 e Ficha 5 Ex. 10"
+      },
+      "prompt": "Sistemas de Cramer e Regra de Cramer (Definição 6.1 e Teorema 6.1):\n- Sistema de Cramer: SEL $AX = B$ com $n$ equações e $n$ incógnitas tal que $A$ é invertível ($|A| \\neq 0$). Todo o sistema de Cramer é sempre SPD.\n- Regra de Cramer: designando por $A_i(B)$ a matriz obtida de $A$ substituindo a $i$-ésima coluna pela coluna $B$ dos termos independentes, a única solução é dada por:\n  $$x_i = \\frac{|A_i(B)|}{|A|}, \\quad i = 1, 2, \\dots, n.$$\n- Quando usar (Nota 6.1, Aula 05): ideal quando se pede o valor de UMA ÚNICA incógnita $x_k$ (calculam-se apenas 2 determinantes) ou em sistemas pequenos ($n \\le 3$). Para sistemas grandes ($n \\ge 4$), o método de Gauss é muito mais eficiente.\n- Atenção: se $|A| = 0$, o sistema NÃO é de Cramer; não se pode aplicar a fórmula (mesmo que $|A_i(B)| = 0$, isso não determina sozinho se o sistema é SPI ou SI — é preciso escalonar).",
+      "options": null,
+      "answer": null,
+      "explanation": "Enunciado rigoroso e limites de aplicação da Regra de Cramer segundo a Aula 05."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Discussão de Sistemas > Modelação de Problemas via SEL"
+      ],
+      "related_content_labels": [
+        "modelacao_sel",
+        "interpolacao_polinomial",
+        "exame_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "001. Enunciado_exame2ch_22.02.2021.pdf",
+        "location": "Exame 2ª Chamada 22/02/2021 Q4 e Slides001 Slide 9"
+      },
+      "prompt": "Modelação de Problemas com SEL (Interpolação Polinomial e Aplicações):\n- Interpolação polinomial (Exame 2021): encontrar um polinómio $p(x) = a_n x^n + \\dots + a_1 x + a_0$ de grau $\\le n$ que passe por $n+1$ pontos distintos $(x_0, y_0), \\dots, (x_n, y_n)$ traduz-se num SEL quadrado de ordem $n+1$ nas incógnitas $(a_n, \\dots, a_1, a_0)$ (sistema de Vandermonde), que é sempre SPD porque as abcissas são distintas.\n- Outras modelações referidas na UC: equilíbrio de forças/estruturas, circuitos elétricos (Leis de Kirchhoff), balanços de massa/energia e problemas de combinação linear/coordenadas em espaços vetoriais ($[\\vec{v}_1 \\cdots \\vec{v}_k \\mid \\vec{v}]$).",
+      "options": null,
+      "answer": null,
+      "explanation": "Liga o cálculo de SEL à modelação matemática exigida nos objetivos da FUC e cobrada no Exame de 2021."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "content_note",
+      "question_type": null,
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Classificação e Resolução > Comparação dos Métodos de Resolução de SEL"
+      ],
+      "related_content_labels": [
+        "comparacao_metodos_sel",
+        "gauss_vs_cramer",
+        "sistemas_retangulares"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03 Slides 23-24, Aula 04 Slide 22 e Aula 05 Slide 35"
+      },
+      "prompt": "Resumo Comparativo dos Métodos de Resolução de SEL:\n- Eliminação de Gauss / Gauss-Jordan: método universal — funciona para qualquer dimensão $m \\times n$ (quadrado ou retangular) e para qualquer classificação (SPD, SPI ou SI); é o mais rápido para sistemas grandes ($n \\ge 4$).\n- Matriz Inversa ($X = A^{-1}B$): apenas para sistemas quadrados com $|A| \\neq 0$ (SPD); vantajoso quando se resolvem múltiplos sistemas com a mesma matriz $A$ e diferentes vetores $B$.\n- Regra de Cramer ($x_i = |A_i(B)|/|A|$): apenas para sistemas quadrados com $|A| \\neq 0$ (SPD); vantajoso para determinar uma única incógnita isolada ou em sistemas teóricos/pequenos ($n \\le 3$).",
+      "options": null,
+      "answer": null,
+      "explanation": "Guia de decisão rápida para escolher o método mais eficiente em prova escrita."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Representação e Equivalência > Interpretação Geométrica em R2 e R3"
+      ],
+      "related_content_labels": [
+        "numero_solucoes",
+        "nota_1_1"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 11 (Nota 1.1)"
+      },
+      "prompt": "Um sistema de equações lineares sobre o corpo $\\mathbb{R}$ pode admitir exatamente duas soluções distintas.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "Pela Nota 1.1 da Aula 03, um SEL sobre $\\mathbb{R}$ tem $0$, $1$ ou infinitas soluções. Com efeito, se $s_1 \\neq s_2$ são duas soluções de $AX = B$, então para todo $t \\in \\mathbb{R}$ o vetor $s(t) = (1-t)s_1 + t s_2$ também verifica $As(t) = (1-t)B + tB = B$, gerando infinitas soluções."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Representação e Equivalência > Forma Matricial e Solução de um SEL"
+      ],
+      "related_content_labels": [
+        "equacao_linear",
+        "definicao_1_1"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 4"
+      },
+      "prompt": "A equação $2x_1 + 3x_1 x_2 - x_3 = 5$ é uma equação linear nas incógnitas $x_1, x_2, x_3$ sobre $\\mathbb{R}$.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "Uma equação linear tem de ser redutível à forma $a_1 x_1 + a_2 x_2 + a_3 x_3 = b$, onde cada incógnita aparece apenas com expoente $1$ e sem produtos entre incógnitas. O termo $3x_1 x_2$ torna a equação não linear."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Representação e Equivalência > Forma Matricial e Solução de um SEL"
+      ],
+      "related_content_labels": [
+        "solucao_sel",
+        "lista_ordenada"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 5 (Exemplo 1.2)"
+      },
+      "prompt": "Se a lista ordenada $(-4, 1)$ é solução da equação linear $2x_1 + 3x_2 = -5$, então a lista $(1, -4)$ também é solução da mesma equação.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "Uma solução é uma lista ORDENADA $(s_1, s_2)$: para $(-4, 1)$ tem-se $2(-4) + 3(1) = -5$ (verdadeiro), mas para $(1, -4)$ tem-se $2(1) + 3(-4) = -10 \\neq -5$ (falso)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Classificação e Resolução > Teorema da Classificação e Grau de Indeterminação"
+      ],
+      "related_content_labels": [
+        "classificacao_sel",
+        "caracteristica_matriz_ampliada"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 16 (Teorema 2.1)"
+      },
+      "prompt": "Para qualquer sistema de equações lineares $AX = B$, a característica da matriz ampliada $c([A \\mid B])$ só pode ser igual a $c(A)$ ou igual a $c(A) + 1$.",
+      "options": [
+        ["Verdadeiro", true],
+        ["Falso", false]
+      ],
+      "answer": "Verdadeiro",
+      "explanation": "Ao acrescentar uma única coluna $B$ à matriz $A$, o número de pivôs na forma escalonada ou permanece igual ($c([A \\mid B]) = c(A)$, sistema possível) ou aumenta em no máximo uma unidade ($c([A \\mid B]) = c(A) + 1$, quando surge uma linha $[0 \\; \\cdots \\; 0 \\mid \\beta]$ com $\\beta \\neq 0$, sistema impossível)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Classificação e Resolução > Teorema da Classificação e Grau de Indeterminação"
+      ],
+      "related_content_labels": [
+        "classificacao_sel",
+        "m_menor_n"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 16"
+      },
+      "prompt": "Um sistema de equações lineares com menos equações do que incógnitas ($m < n$) pode ser possível determinado (SPD).",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "Como $A \\in \\mathbb{R}^{m \\times n}$ com $m < n$, pela propriedade C1 tem-se $c(A) \\le m < n$. Para ser SPD seria necessário $c(A) = c([A \\mid B]) = n$, o que é impossível. Logo um sistema com $m < n$ só pode ser SPI ou SI."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Classificação e Resolução > Teorema da Classificação e Grau de Indeterminação"
+      ],
+      "related_content_labels": [
+        "classificacao_sel",
+        "m_menor_n",
+        "sistema_impossivel"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slides 16 e 28"
+      },
+      "prompt": "Todo o sistema de equações lineares (mesmo não homogéneo) com mais incógnitas do que equações ($m < n$) é sempre possível indeterminado.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "O Corolário 1 (Slide 28) garante SPI quando $m < n$ APENAS para sistemas HOMOGÉNEOS ($AX = 0$). Num sistema não homogéneo com $m < n$, pode haver contradição entre equações: por exemplo, $x + y + z = 1$ e $x + y + z = 2$ tem $m = 2 < n = 3$ e é impossível (SI)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Classificação e Resolução > Teorema da Classificação e Grau de Indeterminação"
+      ],
+      "related_content_labels": [
+        "classificacao_sel",
+        "m_maior_n"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 16"
+      },
+      "prompt": "Um sistema de equações lineares com mais equações do que incógnitas ($m > n$) é necessariamente impossível.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "Equações redundantes (combinações lineares das restantes) não tornam o sistema impossível. Um sistema com $m > n$ pode ser SPD (se $c(A)=c([A|B])=n$), SPI (se $c(A)=c([A|B])<n$) ou SI (se $c(A) \\neq c([A|B])$). Ex.: $x=1, y=2, x+y=3$ tem $m=3 > n=2$ e é SPD."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Sistemas Homogéneos > Classificação e Soluções Não Nulas"
+      ],
+      "related_content_labels": [
+        "sistema_homogeneo",
+        "proposicao_4_1"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 28 (Proposição 4.1)"
+      },
+      "prompt": "Um sistema de equações lineares homogéneo $AX = 0$ nunca pode ser impossível.",
+      "options": [
+        ["Verdadeiro", true],
+        ["Falso", false]
+      ],
+      "answer": "Verdadeiro",
+      "explanation": "Pela Proposição 4.1, a lista nula $(0, 0, \\dots, 0)$ verifica sempre $A \\cdot 0 = 0$, logo todo o sistema homogéneo admite pelo menos a solução trivial (é sempre SPD ou SPI)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Sistemas Homogéneos > Classificação e Soluções Não Nulas"
+      ],
+      "related_content_labels": [
+        "sistema_homogeneo",
+        "corolario_m_menor_n"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 28 (Corolário 1)"
+      },
+      "prompt": "Qualquer sistema homogéneo com 3 equações e 5 incógnitas admite infinitas soluções, incluindo soluções não nulas.",
+      "options": [
+        ["Verdadeiro", true],
+        ["Falso", false]
+      ],
+      "answer": "Verdadeiro",
+      "explanation": "Pelo Corolário 1 (Slide 28), como $m = 3 < 5 = n$, tem-se $c(A) \\le 3 < 5$, pelo que o grau de indeterminação é $g = 5 - c(A) \\ge 2 > 0$. Assim, o sistema homogéneo é necessariamente SPI e possui infinitas soluções não nulas."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Sistemas Homogéneos > Estrutura da Solução Geral"
+      ],
+      "related_content_labels": [
+        "estrutura_solucao_geral",
+        "teorema_4_2"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 30 (Teorema 4.2)"
+      },
+      "prompt": "Se $s_1$ e $s_2$ são duas soluções distintas de um sistema não homogéneo $AX = B$ ($B \\neq 0$), então $s_1 + s_2$ é também solução de $AX = B$, enquanto $s_1 - s_2$ é solução de $AX = 0$.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "A segunda parte é verdadeira ($A(s_1 - s_2) = B - B = 0$), mas a primeira parte é FALSA: $A(s_1 + s_2) = As_1 + As_2 = B + B = 2B \\neq B$ (pois $B \\neq 0$). A soma de soluções só permanece solução no caso homogéneo ($B = 0$)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Sistemas Homogéneos > Estrutura da Solução Geral"
+      ],
+      "related_content_labels": [
+        "estrutura_solucao_geral",
+        "sistema_homogeneo"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slides 28 e 30"
+      },
+      "prompt": "Se o sistema não homogéneo $AX = B$ admite uma única solução (SPD), então o sistema homogéneo associado $AX = 0$ admite apenas a solução trivial.",
+      "options": [
+        ["Verdadeiro", true],
+        ["Falso", false]
+      ],
+      "answer": "Verdadeiro",
+      "explanation": "Se $AX = B$ é SPD, então $c(A) = n$ (Teorema 2.1). Pelo Teorema 4.1, $c(A) = n$ implica que o sistema homogéneo associado $AX = 0$ tem como única solução a solução trivial $X = 0$ (o que também decorre de $s = s_p + s_h$ ter de ser único)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Representação e Equivalência > Sistemas Equivalentes e Princípios OS1-OS3"
+      ],
+      "related_content_labels": [
+        "principios_equivalencia",
+        "operacao_os2"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 20 (Teorema 3.1)"
+      },
+      "prompt": "Multiplicar uma equação de um SEL pelo escalar $\\lambda = 0$ produz sempre um sistema equivalente ao sistema original.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "O princípio OS2 exige explicitamente $\\lambda \\neq 0$. Multiplicar uma equação por $0$ elimina-a (substitui-a por $0 = 0$), o que pode destruir restrições e alargar o conjunto-solução (perdendo a equivalência)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Regra de Cramer e Inversa > Sistemas de Cramer e Regra de Cramer"
+      ],
+      "related_content_labels": [
+        "sistema_cramer",
+        "regra_cramer",
+        "determinante_nulo"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slides 34-35"
+      },
+      "prompt": "Todo o sistema de Cramer $AX = B$ é possível determinado (SPD) e a sua solução única satisfaz simultaneamente $X = A^{-1}B$ e $x_i = \\frac{|A_i(B)|}{|A|}$.",
+      "options": [
+        ["Verdadeiro", true],
+        ["Falso", false]
+      ],
+      "answer": "Verdadeiro",
+      "explanation": "Por definição (Aula 05, Slide 34), um sistema de Cramer é um sistema quadrado $n \\times n$ com $A$ invertível ($|A| \\neq 0$). Pelo Teorema 5.1 e Teorema 6.1, é sempre SPD, sendo a solução dada quer por $X = A^{-1}B$ quer pela Regra de Cramer."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Regra de Cramer e Inversa > Sistemas de Cramer e Regra de Cramer"
+      ],
+      "related_content_labels": [
+        "regra_cramer",
+        "determinante_nulo",
+        "armadilha_cramer"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slides 34-37"
+      },
+      "prompt": "Num sistema quadrado $3 \\times 3$, se $|A| = 0$ e $|A_1(B)| = |A_2(B)| = |A_3(B)| = 0$, então o sistema é obrigatoriamente possível indeterminado (SPI).",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "Armadilha clássica de Álgebra Linear! Para $n \\ge 3$, é possível ter $|A| = |A_1(B)| = |A_2(B)| = |A_3(B)| = 0$ num sistema IMPOSSÍVEL. Contraexemplo: $x + y + z = 1$, $x + y + z = 2$, $x + y + z = 3$ (todas as colunas de $A$ são proporcionais, logo todos os determinantes $3 \\times 3$ são $0$, mas o sistema é SI). Quando $|A|=0$, é obrigatório escalonar."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Regra de Cramer e Inversa > Resolução de SEL com Matriz Inversa"
+      ],
+      "related_content_labels": [
+        "matriz_regular",
+        "sistema_impossivel"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slide004_Matrizes_Regulares_v2.pdf",
+        "location": "Aula 04, Slide 23"
+      },
+      "prompt": "Se a matriz dos coeficientes $A \\in \\mathbb{R}^{n \\times n}$ de um sistema $AX = B$ é invertível, então ainda assim existe alguma matriz coluna $B$ para a qual o sistema $AX = B$ é impossível.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "Pelo critério 5 do Teorema 4.1 (Aula 04), se $A$ é regular, o sistema $AX = B$ é possível determinado para TODA a matriz coluna $B \\in \\mathbb{R}^{n \\times 1}$, com solução única $X = A^{-1}B$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "true_false",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Discussão de Sistemas > Discussão Parametrizada de SEL"
+      ],
+      "related_content_labels": [
+        "discussao_sel",
+        "parametros"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 34"
+      },
+      "prompt": "Na discussão de um SEL em função de um parâmetro real $a$, podemos dividir livremente uma linha por $(a - 3)$ sem analisar à parte o caso $a = 3$, desde que no final testemos o valor obtido.",
+      "options": [
+        ["Verdadeiro", false],
+        ["Falso", true]
+      ],
+      "answer": "Falso",
+      "explanation": "Nunca se pode dividir uma linha por uma expressão com parâmetros sem impor previamente que ela é não nula ($a \\neq 3$) e tratar o caso $a = 3$ separadamente na matriz anterior à divisão — caso contrário introduz-se uma divisão por zero (violando OS2)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Classificação e Resolução > Teorema da Classificação e Grau de Indeterminação"
+      ],
+      "related_content_labels": [
+        "classificacao_sel",
+        "grau_indeterminacao"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 18 (Exemplo 2.1)"
+      },
+      "prompt": "Após escalonar a matriz ampliada de um SEL com 4 incógnitas ($x_1, x_2, x_3, x_4$), obteve-se $\\begin{bmatrix} 1 & -2 & 3 & 1 & -3 \\\\ 0 & 3 & -3 & -3 & 6 \\end{bmatrix}$. Qual é a classificação correta do sistema?",
+      "options": [
+        ["Sistema Possível Indeterminado (SPI), com grau de indeterminação $g = 2$.", true],
+        ["Sistema Possível Indeterminado (SPI), com grau de indeterminação $g = 1$.", false],
+        ["Sistema Possível Determinado (SPD).", false],
+        ["Sistema Impossível (SI).", false]
+      ],
+      "answer": "Sistema Possível Indeterminado (SPI), com grau de indeterminação $g = 2$.",
+      "explanation": "Lê-se diretamente da forma escalonada: $c(A) = 2$ e $c([A \\mid B]) = 2$. Como $c(A) = c([A \\mid B]) = 2 < 4 = n$, o sistema é SPI com grau de indeterminação $g = n - c(A) = 4 - 2 = 2$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Classificação e Resolução > Teorema da Classificação e Grau de Indeterminação"
+      ],
+      "related_content_labels": [
+        "classificacao_sel",
+        "sistema_impossivel"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 3.pdf",
+        "location": "Exercício 1(b)"
+      },
+      "prompt": "Qual é a classificação do sistema $\\begin{cases} x_1 - 2x_2 + 2x_3 = 4 \\\\ -2x_1 + x_2 + x_3 = 1 \\\\ x_1 - 5x_2 + 7x_3 = -1 \\end{cases}$?",
+      "options": [
+        ["Sistema Impossível (SI), pois $c(A) = 2 \\neq 3 = c([A \\mid B])$. ", true],
+        ["Sistema Possível Determinado (SPD), pois $c(A) = c([A \\mid B]) = 3$.", false],
+        ["Sistema Possível Indeterminado (SPI) com $g = 1$.", false],
+        ["Sistema Possível Indeterminado (SPI) com $g = 2$.", false]
+      ],
+      "answer": "Sistema Impossível (SI), pois $c(A) = 2 \\neq 3 = c([A \\mid B])$. ",
+      "explanation": "Aplicando $L_2 \\leftarrow L_2 + 2L_1$ e $L_3 \\leftarrow L_3 - L_1$ obtêm-se $L_2 = [0, -3, 5 \\mid 9]$ e $L_3 = [0, -3, 5 \\mid -5]$. Fazendo $L_3 \\leftarrow L_3 - L_2$ surge $[0, 0, 0 \\mid -14]$, donde $c(A) = 2 \\neq 3 = c([A \\mid B])$ (SI)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Classificação e Resolução > Métodos de Gauss, Gauss-Jordan e Variáveis Livres"
+      ],
+      "related_content_labels": [
+        "variaveis_basicas",
+        "variaveis_livres",
+        "forma_escalonada_reduzida"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 26 (Exemplo 3.2)"
+      },
+      "prompt": "Um SEL nas incógnitas $(x_1, x_2, x_3, x_4)$ reduziu-se à forma escalonada reduzida $\\begin{cases} x_1 - 2x_2 = -14 \\\\ x_3 = 3 \\\\ x_4 = 2 \\end{cases}$. Quais são as variáveis básicas, a variável livre e o conjunto-solução?",
+      "options": [
+        ["Básicas: $x_1, x_3, x_4$; livre: $x_2$; C.S. $= \\{(-14 + 2\\alpha, \\alpha, 3, 2) : \\alpha \\in \\mathbb{R}\\}$.", true],
+        ["Básicas: $x_1, x_2, x_3$; livre: $x_4$; C.S. $= \\{(-14 + 2\\alpha, 3, 2, \\alpha) : \\alpha \\in \\mathbb{R}\\}$.", false],
+        ["Básicas: $x_1, x_3, x_4$; livre: $x_2$; C.S. $= \\{(-14 - 2\\alpha, \\alpha, 3, 2) : \\alpha \\in \\mathbb{R}\\}$.", false],
+        ["Todas são básicas e C.S. $= \\{(-14, 0, 3, 2)\\}$.", false]
+      ],
+      "answer": "Básicas: $x_1, x_3, x_4$; livre: $x_2$; C.S. $= \\{(-14 + 2\\alpha, \\alpha, 3, 2) : \\alpha \\in \\mathbb{R}\\}$.",
+      "explanation": "Os pivôs estão nas colunas 1, 3 e 4 ($x_1, x_3, x_4$ básicas) e a coluna 2 não tem pivô ($x_2$ livre). Fazendo $x_2 = \\alpha$, da 1.ª equação tira-se $x_1 = -14 + 2\\alpha$, donde C.S. $= \\{(-14 + 2\\alpha, \\alpha, 3, 2) : \\alpha \\in \\mathbb{R}\\}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Sistemas Homogéneos > Classificação e Soluções Não Nulas"
+      ],
+      "related_content_labels": [
+        "sistema_homogeneo",
+        "solucoes_nao_nulas",
+        "parametros"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 3.pdf",
+        "location": "Exercício 2(b)"
+      },
+      "prompt": "Para que valores reais de $k$ é que o sistema homogéneo $\\begin{cases} kx + y + z = 0 \\\\ x + ky + z = 0 \\\\ x + y + kz = 0 \\end{cases}$ admite soluções não nulas?",
+      "options": [
+        ["$k = 1$ ou $k = -2$", true],
+        ["$k \\in \\mathbb{R} \\setminus \\{-2, 1\\}$", false],
+        ["Apenas $k = 1$", false],
+        ["$k = -1$ ou $k = 2$", false]
+      ],
+      "answer": "$k = 1$ ou $k = -2$",
+      "explanation": "Um sistema homogéneo quadrado admite soluções não nulas sse $|A| = 0$. Como $|A| = (k + 2)(k - 1)^2$, as soluções não nulas ocorrem exatamente quando $k = -2$ (SPI com $g = 1$) ou $k = 1$ (SPI com $g = 2$)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Sistemas Homogéneos > Classificação e Soluções Não Nulas"
+      ],
+      "related_content_labels": [
+        "sistema_homogeneo",
+        "solucao_geral"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 29 (Exemplo 4.1)"
+      },
+      "prompt": "Qual é o conjunto-solução do sistema homogéneo $\\begin{cases} x + 2y - z = 0 \\\\ 2x + 5y + z = 0 \\\\ x + 3y + 2z = 0 \\end{cases}$?",
+      "options": [
+        ["$\\{(7\\alpha, -3\\alpha, \\alpha) : \\alpha \\in \\mathbb{R}\\}$", true],
+        ["$\\{(-7\\alpha, 3\\alpha, \\alpha) : \\alpha \\in \\mathbb{R}\\}$", false],
+        ["$\\{(0, 0, 0)\\}$", false],
+        ["$\\{(7\\alpha, 3\\alpha, \\alpha) : \\alpha \\in \\mathbb{R}\\}$", false]
+      ],
+      "answer": "$\\{(7\\alpha, -3\\alpha, \\alpha) : \\alpha \\in \\mathbb{R}\\}$",
+      "explanation": "Escalonando $A$: $L_2 \\leftarrow L_2 - 2L_1$ dá $[0, 1, 3]$ e $L_3 \\leftarrow L_3 - L_1$ dá $[0, 1, 3]$, anulando $L_3$. Eliminando acima do 2.º pivô ($L_1 \\leftarrow L_1 - 2L_2$) obtém-se $[1, 0, -7]$ e $[0, 1, 3]$, donde $x = 7\\alpha$, $y = -3\\alpha$, $z = \\alpha$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Sistemas Homogéneos > Estrutura da Solução Geral"
+      ],
+      "related_content_labels": [
+        "estrutura_solucao_geral",
+        "caracteristica_matriz"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 3.pdf",
+        "location": "Exercício 3"
+      },
+      "prompt": "A solução geral de um sistema $AX = B$, com $A \\in \\mathbb{R}^{3 \\times 4}$, é $s = (\\lambda - 2\\beta, -1, \\lambda, \\beta)$ com $\\lambda, \\beta \\in \\mathbb{R}$. Qual é o valor de $c(A)$ e qual é uma solução particular $s_p$ de $AX = B$?",
+      "options": [
+        ["$c(A) = 2$ e $s_p = (0, -1, 0, 0)$", true],
+        ["$c(A) = 3$ e $s_p = (0, -1, 0, 0)$", false],
+        ["$c(A) = 2$ e $s_p = (1, 0, 1, 0)$", false],
+        ["$c(A) = 1$ e $s_p = (0, -1, 0, 0)$", false]
+      ],
+      "answer": "$c(A) = 2$ e $s_p = (0, -1, 0, 0)$",
+      "explanation": "Fazendo $\\lambda = \\beta = 0$ obtém-se a solução particular $s_p = (0, -1, 0, 0)$. Como há 2 parâmetros livres independentes ($\\lambda$ e $\\beta$), o grau de indeterminação é $g = 2$. Sendo $n = 4$ incógnitas, $c(A) = n - g = 4 - 2 = 2$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Discussão de Sistemas > Discussão Parametrizada de SEL"
+      ],
+      "related_content_labels": [
+        "discussao_sel",
+        "parametros"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 33 (Exemplo 5.1)"
+      },
+      "prompt": "Após escalonar a matriz ampliada de um SEL nas incógnitas $x, y, z$ com parâmetros $a, b \\in \\mathbb{R}$, obteve-se $\\begin{bmatrix} 1 & 1 & 1 & 1 \\\\ 0 & -2 & 1 & a - 1 \\\\ 0 & 0 & b - 3 & 1 - a \\end{bmatrix}$. Para que valores de $a$ e $b$ o sistema é impossível (SI)?",
+      "options": [
+        ["$b = 3$ e $a \\neq 1$", true],
+        ["$b = 3$ e $a = 1$", false],
+        ["$b \\neq 3$ e $a = 1$", false],
+        ["$b \\neq 3$ e $a \\neq 1$", false]
+      ],
+      "answer": "$b = 3$ e $a \\neq 1$",
+      "explanation": "O sistema é SI sse $c(A) \\neq c([A \\mid B])$, o que ocorre exatamente quando a última linha de $A$ se anula ($b - 3 = 0 \\Leftrightarrow b = 3$) mas o termo independente permanece não nulo ($1 - a \\neq 0 \\Leftrightarrow a \\neq 1$)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Discussão de Sistemas > Discussão Parametrizada de SEL"
+      ],
+      "related_content_labels": [
+        "discussao_sel",
+        "teste_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 4,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Testes_5dez_23.pdf",
+        "location": "1º Teste 05/12/2023 (B), Questão 1(a)"
+      },
+      "prompt": "Considere o sistema $\\begin{cases} -x - y + (\\alpha + 1)z = \\beta - 2 \\\\ x + y - z = 1 \\\\ -x - \\alpha y + z = -1 \\end{cases}$, com $\\alpha, \\beta \\in \\mathbb{R}$. Para que valores de $\\alpha$ e $\\beta$ o sistema é possível indeterminado (SPI)?",
+      "options": [
+        ["($\\alpha = 1$ e qualquer $\\beta \\in \\mathbb{R}$) ou ($\\alpha = 0$ e $\\beta = 1$)", true],
+        ["Apenas $\\alpha = 0$ e $\\beta = 1$", false],
+        ["Apenas $\\alpha = 1$ e $\\beta = 1$", false],
+        ["$\\alpha \\in \\{0, 1\\}$ e qualquer $\\beta \\in \\mathbb{R}$", false]
+      ],
+      "answer": "($\\alpha = 1$ e qualquer $\\beta \\in \\mathbb{R}$) ou ($\\alpha = 0$ e $\\beta = 1$)",
+      "explanation": "Trocando $L_1 \\leftrightarrow L_2$ e eliminando a 1.ª coluna obtém-se $\\begin{bmatrix} 1 & 1 & -1 & 1 \\\\ 0 & 1-\\alpha & 0 & 0 \\\\ 0 & 0 & \\alpha & \\beta - 1 \\end{bmatrix}$. Se $\\alpha = 1$, a 2.ª linha anula-se totalmente e a 3.ª dá $z = \\beta - 1$, logo SPI para TODO $\\beta \\in \\mathbb{R}$. Se $\\alpha = 0$, a 3.ª linha é $0z = \\beta - 1$, logo SPI sse $\\beta = 1$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Regra de Cramer e Inversa > Sistemas de Cramer e Regra de Cramer"
+      ],
+      "related_content_labels": [
+        "regra_cramer",
+        "propriedade_d3"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 5.pdf",
+        "location": "Exercício 10(a)"
+      },
+      "prompt": "No sistema de Cramer $\\begin{cases} 2x_1 - 5x_2 + 7x_3 = 9 \\\\ -x_1 + 4x_2 + 2x_3 = -2 \\\\ 3x_1 + 3x_2 - 6x_3 = 6 \\end{cases}$ (com $|A| = -165$), qual é o valor de $x_2$ obtido pela Regra de Cramer?",
+      "options": [
+        ["$x_2 = 0$", true],
+        ["$x_2 = 1$", false],
+        ["$x_2 = -2$", false],
+        ["$x_2 = \\frac{2}{5}$", false]
+      ],
+      "answer": "$x_2 = 0$",
+      "explanation": "Substituindo a 2.ª coluna pela coluna $B = (9, -2, 6)^t$, obtém-se $A_2(B) = \\begin{bmatrix} 2 & 9 & 7 \\\\ -1 & -2 & 2 \\\\ 3 & 6 & -6 \\end{bmatrix}$. Como a 3.ª linha é exatamente $-3$ vezes a 2.ª linha ($L_3 = -3L_2$), pela propriedade D3 tem-se $|A_2(B)| = 0$, donde $x_2 = \\frac{0}{-165} = 0$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Regra de Cramer e Inversa > Sistemas de Cramer e Regra de Cramer"
+      ],
+      "related_content_labels": [
+        "regra_cramer",
+        "calculo_incognita"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slides 34 e 36 (Exemplo 6.1)"
+      },
+      "prompt": "Para o sistema de Cramer $AX = B$ com $A = \\begin{bmatrix} 1 & -1 & 2 \\\\ 0 & 2 & 3 \\\\ -1 & 1 & 4 \\end{bmatrix}$ ($|A| = 12$) e $B = \\begin{bmatrix} -1 \\\\ 2 \\\\ 3 \\end{bmatrix}$, qual é o valor de $x_3$?",
+      "options": [
+        ["$x_3 = \\frac{1}{3}$", true],
+        ["$x_3 = \\frac{1}{2}$", false],
+        ["$x_3 = -\\frac{7}{6}$", false],
+        ["$x_3 = 4$", false]
+      ],
+      "answer": "$x_3 = \\frac{1}{3}$",
+      "explanation": "Pela Regra de Cramer, $x_3 = \\frac{|A_3(B)|}{|A|} = \\frac{1}{12} \\begin{vmatrix} 1 & -1 & -1 \\\\ 0 & 2 & 2 \\\\ -1 & 1 & 3 \\end{vmatrix}$. Fazendo $L_3 \\leftarrow L_3 + L_1$ obtém-se $\\begin{vmatrix} 1 & -1 & -1 \\\\ 0 & 2 & 2 \\\\ 0 & 0 & 2 \\end{vmatrix} = 4$, donde $x_3 = \\frac{4}{12} = \\frac{1}{3}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Regra de Cramer e Inversa > Resolução de SEL com Matriz Inversa"
+      ],
+      "related_content_labels": [
+        "resolucao_via_inversa",
+        "produto_matrizes"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slide004_Matrizes_Regulares_v2.pdf",
+        "location": "Aula 04, Slide 22 (Exemplo 4.1)"
+      },
+      "prompt": "Sabendo que a inversa da matriz dos coeficientes de um sistema $AX = B$ é $A^{-1} = \\begin{bmatrix} 0 & -1 & 1 \\\\ -\\frac{1}{2} & 0 & \\frac{1}{2} \\\\ \\frac{1}{2} & 1 & -\\frac{1}{2} \\end{bmatrix}$ e que $B = \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix}$, qual é o conjunto-solução do sistema?",
+      "options": [
+        ["$\\{(1, 1, 1)\\}$", true],
+        ["$\\{(1, 2, 1)\\}$", false],
+        ["$\\{(1, -1, 1)\\}$", false],
+        ["$\\{(0, 1, 1)\\}$", false]
+      ],
+      "answer": "$\\{(1, 1, 1)\\}$",
+      "explanation": "Calculando $X = A^{-1} B$: $x_1 = 0 - 2 + 3 = 1$; $x_2 = -\\frac{1}{2} + 0 + \\frac{3}{2} = 1$; $x_3 = \\frac{1}{2} + 2 - \\frac{3}{2} = 1$. Logo C.S. $= \\{(1, 1, 1)\\}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Representação e Equivalência > Interpretação Geométrica em R2 e R3"
+      ],
+      "related_content_labels": [
+        "interpretacao_geometrica_sel",
+        "planos_r3"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slides 11-12"
+      },
+      "prompt": "Um sistema de 3 equações lineares em 3 incógnitas $(x, y, z)$ sobre $\\mathbb{R}$ tem $c(A) = c([A \\mid B]) = 2$. Geometricamente, o que representa o seu conjunto-solução em $\\mathbb{R}^3$?",
+      "options": [
+        ["Uma reta no espaço (grau de indeterminação $g = 1$).", true],
+        ["Um plano no espaço (grau de indeterminação $g = 2$).", false],
+        ["Um único ponto no espaço.", false],
+        ["O conjunto vazio (planos paralelos).", false]
+      ],
+      "answer": "Uma reta no espaço (grau de indeterminação $g = 1$).",
+      "explanation": "Com $n = 3$ e $c(A) = c([A \\mid B]) = 2$, o sistema é SPI com grau de indeterminação $g = 3 - 2 = 1$ (1 parâmetro livre), o que em $\\mathbb{R}^3$ corresponde geometricamente a uma reta (interseção de planos segundo uma reta comum)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Discussão de Sistemas > Discussão Parametrizada de SEL"
+      ],
+      "related_content_labels": [
+        "discussao_sel",
+        "teste_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "teste_T.pdf",
+        "location": "Teste 14/01/2022 (T), Questão 1(c)"
+      },
+      "prompt": "Considere o sistema $AX = B^t$ com $A = \\begin{bmatrix} 1 & 0 & 0 & 2 \\\\ 0 & 1 & 1 & 0 \\\\ 0 & a & b & 0 \\\\ 3 & 0 & 0 & 4 \\end{bmatrix}$ e $B^t = \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\\\ 0 \\end{bmatrix}$. Para que valores reais de $a$ e $b$ é que o sistema é possível indeterminado (SPI)?",
+      "options": [
+        ["$a = b = 1$", true],
+        ["$a = b$ (para qualquer $a \\in \\mathbb{R}$)", false],
+        ["$a \\neq b$", false],
+        ["$a = b \\neq 1$", false]
+      ],
+      "answer": "$a = b = 1$",
+      "explanation": "As equações 1 e 4 dão $x_1 = x_4 = 0$ (pois $\\det\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix} = -2 \\neq 0$). Nas equações 2 e 3 ($x_2 + x_3 = 1$ e $ax_2 + bx_3 = 1$), fazendo $L_3 \\leftarrow L_3 - aL_2$ obtém-se $(b - a)x_3 = 1 - a$. Assim, é SPI sse $b - a = 0$ e $1 - a = 0$, isto é, $a = b = 1$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "single_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Representação e Equivalência > Forma Matricial e Solução de um SEL"
+      ],
+      "related_content_labels": [
+        "verificacao_solucao",
+        "produto_matrizes"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 13 (Exemplo 1.4)"
+      },
+      "prompt": "Considere o sistema $\\begin{cases} x_1 + 2x_3 - x_4 = -3 \\\\ -x_1 + 3x_2 - x_3 + x_4 = 2 \\\\ 2x_1 + 3x_2 + 6x_3 = -4 \\end{cases}$. Qual das listas ordenadas seguintes é solução deste sistema?",
+      "options": [
+        ["$(1, 0, -1, 2)$", true],
+        ["$(1, 0, 1, 2)$", false],
+        ["$(-1, 0, 1, 2)$", false],
+        ["$(0, 1, -1, 2)$", false]
+      ],
+      "answer": "$(1, 0, -1, 2)$",
+      "explanation": "Substituindo $(1, 0, -1, 2)$: (1) $1 + 2(-1) - 2 = -3$; (2) $-1 + 0 - (-1) + 2 = 2$; (3) $2(1) + 0 + 6(-1) = -4$. As três igualdades verificam-se simultaneamente."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Classificação e Resolução > Teorema da Classificação e Grau de Indeterminação"
+      ],
+      "related_content_labels": [
+        "classificacao_sel",
+        "teorema_rouche_capelli",
+        "grau_indeterminacao"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slides 16 e 24"
+      },
+      "prompt": "Seja $AX = B$ um SEL com $m$ equações e $n$ incógnitas sobre $\\mathbb{R}$. Selecione todas as afirmações verdadeiras:",
+      "options": [
+        ["O sistema é impossível sse $c(A) \\neq c([A \\mid B])$.", true],
+        ["O sistema é possível determinado sse $c(A) = c([A \\mid B]) = n$.", true],
+        ["O sistema é possível indeterminado sse $c(A) = c([A \\mid B]) < n$.", true],
+        ["Quando o sistema é possível, o número de variáveis livres é igual a $g = n - c(A)$.", true],
+        ["Quando o sistema é possível, o grau de indeterminação é igual a $m - c(A)$.", false]
+      ],
+      "answer": [
+        "O sistema é impossível sse $c(A) \\neq c([A \\mid B])$. ",
+        "O sistema é possível determinado sse $c(A) = c([A \\mid B]) = n$.",
+        "O sistema é possível indeterminado sse $c(A) = c([A \\mid B]) < n$.",
+        "Quando o sistema é possível, o número de variáveis livres é igual a $g = n - c(A)$."
+      ],
+      "explanation": "As quatro primeiras correspondem ao Teorema 2.1 e à Nota 3.1 da Aula 03. A última é falsa: o grau de indeterminação depende do número de INCÓGNITAS $n$ ($g = n - c(A)$), e não do número de equações $m$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Sistemas Homogéneos > Classificação e Soluções Não Nulas"
+      ],
+      "related_content_labels": [
+        "sistema_homogeneo",
+        "solucoes_nao_nulas",
+        "propriedades_homogeneos"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slides 28-29"
+      },
+      "prompt": "Relativamente a um sistema homogéneo $AX = 0$ com $m$ equações e $n$ incógnitas sobre $\\mathbb{R}$, selecione todas as afirmações corretas:",
+      "options": [
+        ["Admite sempre a solução trivial $(0, \\dots, 0)$.", true],
+        ["Se $c(A) = n$, a solução trivial é a única solução do sistema.", true],
+        ["Se $m < n$, o sistema possui obrigatoriamente infinitas soluções não nulas.", true],
+        ["Se $s_1$ e $s_2$ são soluções de $AX = 0$ e $\\lambda \\in \\mathbb{R}$, então $s_1 + s_2$ e $\\lambda s_1$ são também soluções.", true],
+        ["Se $m = n$ e $|A| \\neq 0$, o sistema admite soluções não nulas.", false]
+      ],
+      "answer": [
+        "Admite sempre a solução trivial $(0, \\dots, 0)$.",
+        "Se $c(A) = n$, a solução trivial é a única solução do sistema.",
+        "Se $m < n$, o sistema possui obrigatoriamente infinitas soluções não nulas.",
+        "Se $s_1$ e $s_2$ são soluções de $AX = 0$ e $\\lambda \\in \\mathbb{R}$, então $s_1 + s_2$ e $\\lambda s_1$ são também soluções."
+      ],
+      "explanation": "As quatro primeiras são propriedades fundamentais dos sistemas homogéneos (Proposição 4.1, Teorema 4.1, Corolário 1 e linearidade $A(s_1+s_2)=0$, $A(\\lambda s_1)=0$). A última é falsa: se $|A| \\neq 0$, então $c(A) = n$ e a única solução é a trivial."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Sistemas Homogéneos > Estrutura da Solução Geral"
+      ],
+      "related_content_labels": [
+        "estrutura_solucao_geral",
+        "teorema_4_2"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 30 (Teorema 4.2)"
+      },
+      "prompt": "Seja $s_p$ uma solução particular do sistema possível $AX = B$ ($B \\neq 0$), e seja $S_0$ o conjunto-solução do sistema homogéneo associado $AX = 0$. Quais das afirmações seguintes são verdadeiras?",
+      "options": [
+        ["Todo o vetor da forma $s_p + s_h$, com $s_h \\in S_0$, é solução de $AX = B$.", true],
+        ["Se $s_1$ e $s_2$ são soluções de $AX = B$, então $s_1 - s_2 \\in S_0$.", true],
+        ["$AX = B$ tem solução única se e só se $S_0 = \\{0\\}$.", true],
+        ["$2s_p$ é também solução de $AX = B$.", false]
+      ],
+      "answer": [
+        "Todo o vetor da forma $s_p + s_h$, com $s_h \\in S_0$, é solução de $AX = B$.",
+        "Se $s_1$ e $s_2$ são soluções de $AX = B$, então $s_1 - s_2 \\in S_0$.",
+        "$AX = B$ tem solução única se e só se $S_0 = \\{0\\}$."
+      ],
+      "explanation": "Pelo Teorema 4.2, $A(s_p + s_h) = B + 0 = B$, $A(s_1 - s_2) = B - B = 0$, e $s_p + S_0$ tem um único elemento sse $S_0 = \\{0\\}$. Contudo, $A(2s_p) = 2B \\neq B$ (pois $B \\neq 0$)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Representação e Equivalência > Sistemas Equivalentes e Princípios OS1-OS3"
+      ],
+      "related_content_labels": [
+        "principios_equivalencia",
+        "sistemas_equivalentes"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slides 20 e 23"
+      },
+      "prompt": "Quais das operações seguintes aplicadas a um sistema de equações lineares $AX = B$ produzem garantidamente um sistema equivalente?",
+      "options": [
+        ["Trocar a 1.ª equação com a 3.ª equação.", true],
+        ["Multiplicar a 2.ª equação por $-\\frac{1}{5}$.", true],
+        ["Substituir a 3.ª equação por $Eq_3 - 2Eq_1$.", true],
+        ["Substituir a 2.ª equação por $0 \\cdot Eq_2$.", false],
+        ["Elevar ambos os membros de uma equação ao quadrado.", false]
+      ],
+      "answer": [
+        "Trocar a 1.ª equação com a 3.ª equação.",
+        "Multiplicar a 2.ª equação por $-\\frac{1}{5}$.",
+        "Substituir a 3.ª equação por $Eq_3 - 2Eq_1$."
+      ],
+      "explanation": "As três primeiras correspondem exatamente aos princípios OS1, OS2 ($\\lambda = -1/5 \\neq 0$) e OS3 (Teorema 3.1). Multiplicar por $0$ elimina a equação e elevar ao quadrado quebra a linearidade e introduz soluções estranhas."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Regra de Cramer e Inversa > Sistemas de Cramer e Regra de Cramer"
+      ],
+      "related_content_labels": [
+        "regra_cramer",
+        "sistema_cramer",
+        "eficiencia_algoritmica"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slides 34-35"
+      },
+      "prompt": "Acerca dos Sistemas de Cramer e da Regra de Cramer, selecione todas as afirmações verdadeiras:",
+      "options": [
+        ["Exige que o número de equações seja igual ao número de incógnitas ($m = n$) e que $|A| \\neq 0$.", true],
+        ["Permite calcular uma única incógnita $x_k$ sem determinar as restantes, bastando calcular $|A|$ e $|A_k(B)|$.", true],
+        ["Para sistemas grandes ($n \\ge 4$), o método de Gauss é computacionalmente muito mais rápido do que a Regra de Cramer.", true],
+        ["Pode ser aplicada a qualquer sistema possível determinado, mesmo que seja retangular com $m > n$.", false]
+      ],
+      "answer": [
+        "Exige que o número de equações seja igual ao número de incógnitas ($m = n$) e que $|A| \\neq 0$.",
+        "Permite calcular uma única incógnita $x_k$ sem determinar as restantes, bastando calcular $|A|$ e $|A_k(B)|$.",
+        "Para sistemas grandes ($n \\ge 4$), o método de Gauss é computacionalmente muito mais rápido do que a Regra de Cramer."
+      ],
+      "explanation": "As três primeiras refletem diretamente a Definição 6.1, o Teorema 6.1 e a Nota 6.1 da Aula 05. A última é falsa porque determinantes só existem para matrizes quadradas ($m = n$)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Classificação e Resolução > Métodos de Gauss, Gauss-Jordan e Variáveis Livres"
+      ],
+      "related_content_labels": [
+        "metodo_gauss",
+        "metodo_gauss_jordan",
+        "variaveis_basicas"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slides 23-26"
+      },
+      "prompt": "Comparando o método de Gauss e o método de Gauss-Jordan na resolução de um SEL $AX = B$, selecione todas as afirmações corretas:",
+      "options": [
+        ["Ambos utilizam exatamente as mesmas operações elementares sobre as linhas da matriz ampliada $[A \\mid B]$.", true],
+        ["O método de Gauss termina numa forma escalonada e completa a resolução por substituição regressiva.", true],
+        ["O método de Gauss-Jordan prossegue até à forma escalonada reduzida, limpando também as entradas acima de cada pivô e normalizando os pivôs para $1$.", true],
+        ["As colunas com pivô correspondem às variáveis básicas e as colunas sem pivô (em $A$) correspondem às variáveis livres.", true],
+        ["O método de Gauss-Jordan só funciona para sistemas quadrados com solução única.", false]
+      ],
+      "answer": [
+        "Ambos utilizam exatamente as mesmas operações elementares sobre as linhas da matriz ampliada $[A \\mid B]$.",
+        "O método de Gauss termina numa forma escalonada e completa a resolução por substituição regressiva.",
+        "O método de Gauss-Jordan prossegue até à forma escalonada reduzida, limpando também as entradas acima de cada pivô e normalizando os pivôs para $1$.",
+        "As colunas com pivô correspondem às variáveis básicas e as colunas sem pivô (em $A$) correspondem às variáveis livres."
+      ],
+      "explanation": "Tanto Gauss como Gauss-Jordan funcionam para qualquer sistema $m \\times n$ (SPD, SPI ou SI), diferindo apenas no ponto de paragem da redução por linhas."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Discussão de Sistemas > Discussão Parametrizada de SEL"
+      ],
+      "related_content_labels": [
+        "discussao_sel",
+        "parametros",
+        "boas_praticas"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slides 32-34"
+      },
+      "prompt": "Na discussão de um SEL parametrizado $AX = B$, quais das afirmações seguintes correspondem a procedimentos corretos?",
+      "options": [
+        ["Sempre que possível, trocar linhas para colocar pivôs numéricos (sem parâmetros) no topo.", true],
+        ["Para um sistema quadrado $n \\times n$, todos os valores dos parâmetros com $|A| \\neq 0$ garantem imediatamente SPD.", true],
+        ["Nos casos de SPI, indicar explicitamente o grau de indeterminação $g = n - c(A)$.", true],
+        ["O quadro-resumo final deve cobrir todos os valores reais dos parâmetros sem lacunas nem sobreposições.", true],
+        ["Se $|A| = 0$ num sistema quadrado parametrizado, pode-se concluir imediatamente que o sistema é impossível sem substituir na matriz ampliada.", false]
+      ],
+      "answer": [
+        "Sempre que possível, trocar linhas para colocar pivôs numéricos (sem parâmetros) no topo.",
+        "Para um sistema quadrado $n \\times n$, todos os valores dos parâmetros com $|A| \\neq 0$ garantem imediatamente SPD.",
+        "Nos casos de SPI, indicar explicitamente o grau de indeterminação $g = n - c(A)$.",
+        "O quadro-resumo final deve cobrir todos os valores reais dos parâmetros sem lacunas nem sobreposições."
+      ],
+      "explanation": "Quando $|A| = 0$ num sistema quadrado, o sistema pode ser SPI ou SI consoante $B$; é indispensável substituir o valor crítico na matriz ampliada $[A \\mid B]$ e escalonar."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Representação e Equivalência > Interpretação Geométrica em R2 e R3"
+      ],
+      "related_content_labels": [
+        "interpretacao_geometrica_sel",
+        "retas_r2",
+        "planos_r3"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slides 10-12"
+      },
+      "prompt": "Sobre a interpretação geométrica de sistemas de equações lineares em $\\mathbb{R}^2$ e $\\mathbb{R}^3$, selecione todas as afirmações corretas:",
+      "options": [
+        ["Em $\\mathbb{R}^2$, duas retas concorrentes num único ponto correspondem a um SPD.", true],
+        ["Em $\\mathbb{R}^2$, duas retas paralelas distintas correspondem a um SI.", true],
+        ["Em $\\mathbb{R}^3$, um plano de soluções corresponde a um SPI com grau de indeterminação $g = 2$.", true],
+        ["Em $\\mathbb{R}^3$, a interseção de planos pode resultar num conjunto finito de exatamente 3 pontos.", false]
+      ],
+      "answer": [
+        "Em $\\mathbb{R}^2$, duas retas concorrentes num único ponto correspondem a um SPD.",
+        "Em $\\mathbb{R}^2$, duas retas paralelas distintas correspondem a um SI.",
+        "Em $\\mathbb{R}^3$, um plano de soluções corresponde a um SPI com grau de indeterminação $g = 2$."
+      ],
+      "explanation": "As três primeiras descrevem exatamente os cenários dos Slides 10–12 da Aula 03. A quarta viola a Nota 1.1: a interseção de planos em $\\mathbb{R}^3$ só pode ser o vazio, um ponto, uma reta ou um plano (nunca 3 pontos)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Regra de Cramer e Inversa > Resolução de SEL com Matriz Inversa"
+      ],
+      "related_content_labels": [
+        "resolucao_via_inversa",
+        "criterios_matriz_regular"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slide004_Matrizes_Regulares_v2.pdf",
+        "location": "Aula 04, Slides 21-22"
+      },
+      "prompt": "Considere um sistema quadrado $AX = B$ com $A \\in \\mathbb{R}^{n \\times n}$ regular. Quais das afirmações seguintes são necessariamente verdadeiras?",
+      "options": [
+        ["O sistema é possível determinado para qualquer vetor coluna $B \\in \\mathbb{R}^{n \\times 1}$.", true],
+        ["A solução única é $X = A^{-1} B$.", true],
+        ["O sistema não possui nenhuma variável livre ($g = 0$).", true],
+        ["Para resolver $AX = B_1$, $AX = B_2$ e $AX = B_3$, basta calcular $A^{-1}$ uma única vez.", true],
+        ["A solução pode ser escrita indistintamente como $X = A^{-1} B$ ou $X = B A^{-1}$.", false]
+      ],
+      "answer": [
+        "O sistema é possível determinado para qualquer vetor coluna $B \\in \\mathbb{R}^{n \\times 1}$.",
+        "A solução única é $X = A^{-1} B$.",
+        "O sistema não possui nenhuma variável livre ($g = 0$).",
+        "Para resolver $AX = B_1$, $AX = B_2$ e $AX = B_3$, basta calcular $A^{-1}$ uma única vez."
+      ],
+      "explanation": "O produto $B A^{-1}$ nem sequer está definido para $n > 1$, pois $B$ é $n \\times 1$ e $A^{-1}$ é $n \\times n$ (além de o produto matricial não ser comutativo)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "multiple_choice",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Discussão de Sistemas > Discussão Parametrizada de SEL"
+      ],
+      "related_content_labels": [
+        "discussao_sel",
+        "sistema_retangular",
+        "teste_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Teste1_05Dez2020.pdf",
+        "location": "Teste 05/12/2020, Questão 3(a)"
+      },
+      "prompt": "Considere um sistema de 3 equações lineares a 4 incógnitas $(x, y, z, w)$ com parâmetros reais $\\alpha, \\beta$. Antes mesmo de iniciar o escalonamento, quais das conclusões seguintes podem ser garantidas à partida?",
+      "options": [
+        ["O sistema nunca poderá ser SPD, quaisquer que sejam $\\alpha$ e $\\beta$.", true],
+        ["Se o sistema for possível, terá grau de indeterminação $g \\ge 1$.", true],
+        ["O sistema homogéneo associado terá sempre infinitas soluções não nulas.", true],
+        ["A característica máxima possível de $A$ é $3$.", true],
+        ["O sistema será sempre possível para qualquer escolha de $\\alpha$ e $\\beta$.", false]
+      ],
+      "answer": [
+        "O sistema nunca poderá ser SPD, quaisquer que sejam $\\alpha$ e $\\beta$.",
+        "Se o sistema for possível, terá grau de indeterminação $g \\ge 1$.",
+        "O sistema homogéneo associado terá sempre infinitas soluções não nulas.",
+        "A característica máxima possível de $A$ é $3$."
+      ],
+      "explanation": "Como $m = 3 < 4 = n$, tem-se $c(A) \\le 3 < 4$, excluindo SPD e garantindo $g = 4 - c(A) \\ge 1$ sempre que for possível (e SPI no homogéneo associado). Contudo, para certos valores dos parâmetros o sistema não homogéneo pode ser SI (por exemplo, $c(A) = 2$ e $c([A \\mid B]) = 3$)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Sistemas Homogéneos > Estrutura da Solução Geral"
+      ],
+      "related_content_labels": [
+        "estrutura_solucao_geral",
+        "homogeneo_associado"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 3.pdf",
+        "location": "Exercício 3(a)-(b)"
+      },
+      "prompt": "A solução geral de um sistema $AX = B$ ($A \\in \\mathbb{R}^{3 \\times 4}$) é $s = (\\lambda - 2\\beta, -1, \\lambda, \\beta)$ com $\\lambda, \\beta \\in \\mathbb{R}$. Indique: (a) a solução geral do sistema homogéneo associado $AX = 0$; (b) uma solução particular de $AX = B$; (c) a característica $c(A)$.",
+      "options": null,
+      "answer": "(a) $s_h = (\\lambda - 2\\beta, 0, \\lambda, \\beta)$ com $\\lambda, \\beta \\in \\mathbb{R}$; (b) $s_p = (0, -1, 0, 0)$; (c) $c(A) = 2$.",
+      "explanation": "Escrevendo $s = (0, -1, 0, 0) + \\lambda(1, 0, 1, 0) + \\beta(-2, 0, 0, 1)$, pelo Teorema 4.2 a parcela constante é uma solução particular $s_p = (0, -1, 0, 0)$ e a parcela dependente dos parâmetros livres é a solução geral de $AX = 0$. Como $g = 2$ e $n = 4$, tem-se $c(A) = 4 - 2 = 2$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Sistemas Homogéneos > Classificação e Soluções Não Nulas"
+      ],
+      "related_content_labels": [
+        "sistema_homogeneo",
+        "teste_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Testes_5dez_23.pdf",
+        "location": "1º Teste 05/12/2023 (B), Questão 1(b)"
+      },
+      "prompt": "Determine o conjunto-solução do sistema homogéneo associado a $\\begin{cases} -x - y + (\\alpha + 1)z = \\beta - 2 \\\\ x + y - z = 1 \\\\ -x - \\alpha y + z = -1 \\end{cases}$ para $\\alpha = 1$ e $\\beta = 2$.",
+      "options": null,
+      "answer": "C.S. $= \\{(-t, t, 0) : t \\in \\mathbb{R}\\}$ (SPI, $g = 1$).",
+      "explanation": "O sistema homogéneo associado substitui todos os termos independentes por $0$ (logo $\\beta = 2$ não intervém). Com $\\alpha = 1$, obtém-se $-x - y + 2z = 0$, $x + y - z = 0$ e $-x - y + z = 0$. Somando as duas primeiras: $z = 0$. Substituindo na 2.ª: $x + y = 0 \\Rightarrow x = -y$. Fazendo $y = t$, vem C.S. $= \\{(-t, t, 0) : t \\in \\mathbb{R}\\}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Classificação e Resolução > Teorema da Classificação e Grau de Indeterminação"
+      ],
+      "related_content_labels": [
+        "classificacao_sel",
+        "variaveis_livres"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 16"
+      },
+      "prompt": "Um sistema $AX = B$ tem $5$ equações, $7$ incógnitas e $c(A) = c([A \\mid B]) = 4$. Classifique o sistema e indique quantas variáveis básicas e quantas variáveis livres possui.",
+      "options": null,
+      "answer": "Sistema Possível Indeterminado (SPI) com $g = 3$; possui $4$ variáveis básicas e $3$ variáveis livres.",
+      "explanation": "Como $c(A) = c([A \\mid B]) = 4 < 7 = n$, o sistema é SPI. O número de variáveis básicas é $c(A) = 4$ e o número de variáveis livres é $g = n - c(A) = 7 - 4 = 3$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Discussão de Sistemas > Discussão Parametrizada de SEL"
+      ],
+      "related_content_labels": [
+        "discussao_sel",
+        "parametros"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 35 (Exemplo 5.2, nº 2)"
+      },
+      "prompt": "Discuta sucintamente o sistema $\\begin{cases} x + 2y + z = a \\\\ 2x + 5y + 3z = b \\\\ x + 3y + 2z = 1 \\end{cases}$ em função dos parâmetros reais $a, b \\in \\mathbb{R}$.",
+      "options": null,
+      "answer": "Se $b = a + 1$: SPI com $g = 1$; se $b \\neq a + 1$: SI. (Nunca é SPD.)",
+      "explanation": "Aplicando $L_2 \\leftarrow L_2 - 2L_1$ e $L_3 \\leftarrow L_3 - L_1$: $L_2 = [0, 1, 1 \\mid b - 2a]$ e $L_3 = [0, 1, 1 \\mid 1 - a]$. Fazendo $L_3 \\leftarrow L_3 - L_2$: $L_3 = [0, 0, 0 \\mid 1 + a - b]$. Logo $c(A) = 2 < 3$ sempre: se $b = a + 1$, $c([A \\mid B]) = 2$ (SPI, $g = 1$); se $b \\neq a + 1$, $c([A \\mid B]) = 3$ (SI)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Regra de Cramer e Inversa > Sistemas de Cramer e Regra de Cramer"
+      ],
+      "related_content_labels": [
+        "regra_cramer",
+        "sistema_cramer"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05, Slides 34-35"
+      },
+      "prompt": "Considere o sistema $\\begin{cases} 3x + ky = 2 \\\\ kx + 3y = 4 \\end{cases}$. Para que valores reais de $k$ é este um sistema de Cramer? Nesses casos, escreva a expressão de $x$ pela Regra de Cramer.",
+      "options": null,
+      "answer": "É sistema de Cramer para $k \\in \\mathbb{R} \\setminus \\{-3, 3\\}$, com $x = \\frac{6 - 4k}{9 - k^2}$.",
+      "explanation": "$|A| = 9 - k^2 \\neq 0 \\Leftrightarrow k \\neq \\pm 3$. Pela Regra de Cramer, $|A_1(B)| = \\begin{vmatrix} 2 & k \\\\ 4 & 3 \\end{vmatrix} = 6 - 4k$, donde $x = \\frac{6 - 4k}{9 - k^2}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Sistemas Homogéneos > Classificação e Soluções Não Nulas"
+      ],
+      "related_content_labels": [
+        "sistema_homogeneo",
+        "solucoes_nao_nulas"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 3.pdf",
+        "location": "Exercício 2(b)"
+      },
+      "prompt": "Para o sistema homogéneo $\\begin{cases} kx + y + z = 0 \\\\ x + ky + z = 0 \\\\ x + y + kz = 0 \\end{cases}$, indique o conjunto-solução em cada um dos dois casos críticos ($k = 1$ e $k = -2$).",
+      "options": null,
+      "answer": "Para $k = 1$: C.S. $= \\{(-\\alpha - \\beta, \\alpha, \\beta) : \\alpha, \\beta \\in \\mathbb{R}\\}$ ($g=2$); para $k = -2$: C.S. $= \\{(\\alpha, \\alpha, \\alpha) : \\alpha \\in \\mathbb{R}\\}$ ($g=1$).",
+      "explanation": "Para $k = 1$, as três equações reduzem-se a $x + y + z = 0 \\Rightarrow x = -y - z$ (2 variáveis livres). Para $k = -2$, a matriz escalonada reduzida dá $x - z = 0$ e $y - z = 0 \\Rightarrow x = y = z = \\alpha$ (1 variável livre)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Discussão de Sistemas > Discussão Parametrizada de SEL"
+      ],
+      "related_content_labels": [
+        "discussao_sel",
+        "teste_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "teste_T.pdf",
+        "location": "Teste 14/01/2022 (T), Questão 1(d)"
+      },
+      "prompt": "Resolva o sistema $AX = B^t$ para $A = \\begin{bmatrix} 1 & 0 & 0 & 2 \\\\ 0 & 1 & 1 & 0 \\\\ 0 & 1 & 1 & 0 \\\\ 3 & 0 & 0 & 4 \\end{bmatrix}$ e $B^t = \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\\\ 0 \\end{bmatrix}$.",
+      "options": null,
+      "answer": "C.S. $= \\{(0, 1 - t, t, 0) : t \\in \\mathbb{R}\\}$ (SPI, $g = 1$).",
+      "explanation": "As linhas 1 e 4 dão $x_1 + 2x_4 = 0$ e $3x_1 + 4x_4 = 0$, cuja única solução é $x_1 = 0, x_4 = 0$. As linhas 2 e 3 são idênticas: $x_2 + x_3 = 1 \\Rightarrow x_2 = 1 - t$ com $x_3 = t \\in \\mathbb{R}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "short_answer",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Regra de Cramer e Inversa > Resolução de SEL com Matriz Inversa"
+      ],
+      "related_content_labels": [
+        "resolucao_via_inversa",
+        "eficiencia_algoritmica"
+      ],
+      "relevancy": "core",
+      "difficulty": 1,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slide004_Matrizes_Regulares_v2.pdf",
+        "location": "Aula 04, Slide 22 (Nota 4.1)"
+      },
+      "prompt": "Em que situação prática compensa calcular a matriz inversa $A^{-1}$ para resolver sistemas lineares em vez de aplicar o método de Gauss diretamente a $[A \\mid B]$?",
+      "options": null,
+      "answer": "Quando é necessário resolver vários sistemas lineares diferentes com a mesma matriz dos coeficientes $A$ (invertível) e diferentes vetores de termos independentes $B_1, B_2, \\dots, B_k$, pois calcula-se $A^{-1}$ uma só vez e obtém-se cada solução por multiplicação $X_j = A^{-1}B_j$.",
+      "explanation": "Para um único sistema, calcular $A^{-1}$ por Gauss-Jordan requer mais operações do que escalonar apenas $[A \\mid B]$. Porém, para múltiplos vetores $B_j$ com a mesma matriz regular $A$, reutilizar $A^{-1}$ torna o processo muito mais eficiente (Nota 4.1 da Aula 04)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Sistemas Homogéneos > Estrutura da Solução Geral"
+      ],
+      "related_content_labels": [
+        "demonstracao_teorema_4_2",
+        "estrutura_solucao_geral"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 30 (Teorema 4.2)"
+      },
+      "prompt": "Demonstre o Teorema 4.2 (Estrutura da solução geral de um SEL): seja $s_p$ uma solução particular de $AX = B$; prove que $s$ é solução de $AX = B$ se e só se $s = s_p + s_h$, onde $s_h$ é solução do sistema homogéneo associado $AX = 0$.",
+      "options": null,
+      "answer": "Demonstram-se as duas implicações usando a distributividade do produto matricial: $(\\Rightarrow)$ se $As = B$, define-se $s_h = s - s_p$ e verifica-se $As_h = B - B = 0$; $(\\Leftarrow)$ se $s = s_p + s_h$ com $As_h = 0$, então $As = As_p + As_h = B + 0 = B$.",
+      "explanation": "1) $(\\Rightarrow)$ Suponha que $s$ é solução de $AX = B$, isto é, $As = B$. Como $s_p$ também é solução, $As_p = B$. Definindo $s_h = s - s_p$, tem-se $s = s_p + s_h$ e $As_h = A(s - s_p) = As - As_p = B - B = 0$, logo $s_h$ é solução de $AX = 0$.\n2) $(\\Leftarrow)$ Reciprocamente, se $s = s_p + s_h$ com $As_h = 0$, então $As = A(s_p + s_h) = As_p + As_h = B + 0 = B$, logo $s$ é solução de $AX = B$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Representação e Equivalência > Interpretação Geométrica em R2 e R3"
+      ],
+      "related_content_labels": [
+        "demonstracao_infinitas_solucoes",
+        "nota_1_1"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 11 (Nota 1.1) e Slide 30"
+      },
+      "prompt": "Prove algebricamente que um sistema de equações lineares $AX = B$ sobre $\\mathbb{R}$ nunca pode ter exatamente duas soluções distintas (ou qualquer número finito maior que 1).",
+      "options": null,
+      "answer": "Se existirem duas soluções distintas $s_1 \\neq s_2$, então $s_h = s_2 - s_1 \\neq 0$ satisfaz $As_h = 0$, e a família $s(t) = s_1 + t(s_2 - s_1)$ ($t \\in \\mathbb{R}$) fornece infinitas soluções distintas de $AX = B$.",
+      "explanation": "Suponha que $s_1$ e $s_2$ são duas soluções distintas de $AX = B$ ($As_1 = B$, $As_2 = B$ e $s_1 \\neq s_2$). Para cada número real $t \\in \\mathbb{R}$, considere o vetor $s(t) = s_1 + t(s_2 - s_1)$. Pela linearidade do produto matricial: $A s(t) = As_1 + t(As_2 - As_1) = B + t(B - B) = B$. Como $s_2 - s_1 \\neq 0$ e $\\mathbb{R}$ é infinito, valores distintos de $t$ produzem soluções distintas; logo, existindo duas soluções, existem necessariamente infinitas soluções."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Sistemas Homogéneos > Classificação e Soluções Não Nulas"
+      ],
+      "related_content_labels": [
+        "demonstracao_corolario_1",
+        "sistema_homogeneo"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 28 (Corolário 1)"
+      },
+      "prompt": "Justifique rigorosamente por que razão todo o sistema homogéneo $AX = 0$ com menos equações do que incógnitas ($m < n$) admite sempre soluções não nulas, e explique com um contraexemplo por que o mesmo não é garantido se $B \\neq 0$.",
+      "options": null,
+      "answer": "Em $AX = 0$, $c(A) = c([A \\mid 0]) \\le m < n$, garantindo SPI com $g = n - c(A) \\ge n - m \\ge 1$; já para $B \\neq 0$ pode ocorrer $c(A) < c([A \\mid B])$, tornando o sistema impossível.",
+      "explanation": "1) Num sistema homogéneo, acrescentar a coluna nula não altera a característica, logo $c(A) = c([A \\mid 0])$ (é sempre possível). Pela propriedade C1 da característica, $c(A) \\le m$. Como $m < n$, resulta $c(A) < n$, donde pelo Teorema 4.1 o sistema é SPI com $g = n - c(A) \\ge 1$ variáveis livres, admitindo infinitas soluções não nulas.\n2) Se $B \\neq 0$, a última coluna pode criar um pivô numa linha nula de $A$, gerando $c([A \\mid B]) = c(A) + 1$ (SI). Contraexemplo ($m=2 < n=3$): $x + y + z = 0$ e $x + y + z = 1$ é impossível."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Regra de Cramer e Inversa > Sistemas de Cramer e Regra de Cramer"
+      ],
+      "related_content_labels": [
+        "comparacao_metodos_sel",
+        "regra_cramer",
+        "metodo_gauss"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "007_Determinantes_v2.pdf",
+        "location": "Aula 05 Slides 34-35 e Aula 04 Slide 22"
+      },
+      "prompt": "Compare os três métodos de resolução de sistemas estudados na UC — Eliminação de Gauss/Gauss-Jordan, Matriz Inversa ($X = A^{-1}B$) e Regra de Cramer — quanto às condições de aplicabilidade e aos cenários em que cada um é mais vantajoso.",
+      "options": null,
+      "answer": "Gauss/Gauss-Jordan é universal ($m \\times n$, SPD/SPI/SI) e o mais rápido para $n \\ge 4$; Inversa exige $A$ quadrada regular e compensa para vários $B$ com a mesma $A$; Cramer exige $A$ quadrada regular e compensa para obter uma só incógnita ou em sistemas $n \\le 3$.",
+      "explanation": "- **Gauss / Gauss-Jordan**: aplicável a qualquer SEL ($m$ e $n$ arbitrários), classifica (SPD, SPI, SI) e resolve simultaneamente; é o método de eleição para $n \\ge 4$ e para sistemas parametrizados retangulares.\n- **Inversa ($X = A^{-1}B$)**: aplicável apenas a sistemas quadrados com $|A| \\neq 0$ (sempre SPD); vantajoso quando se pretende resolver múltiplos sistemas partilhando a mesma matriz $A$ com diferentes termos independentes $B$.\n- **Regra de Cramer**: aplicável apenas a sistemas quadrados com $|A| \\neq 0$ (sempre SPD); vantajoso para determinar rapidamente uma única incógnita $x_k = |A_k(B)|/|A|$ ou em análises teóricas com $n \\le 3$, mas ineficiente para $n$ grande devido ao custo de calcular $n+1$ determinantes."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Representação e Equivalência > Sistemas Equivalentes e Princípios OS1-OS3"
+      ],
+      "related_content_labels": [
+        "principios_equivalencia",
+        "operacoes_elementares"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Slides005_SEL.pdf",
+        "location": "Aula 03, Slide 20 (Teorema 3.1)"
+      },
+      "prompt": "Explique por que razão a operação OS3 ($Eq_i \\leftarrow Eq_i + \\lambda Eq_k$, com $i \\neq k$) preserva o conjunto-solução de um SEL e justifique porque a condição $i \\neq k$ (ou a proibição de $\\lambda = 0$ em OS2) é essencial.",
+      "options": null,
+      "answer": "Qualquer solução do sistema inicial satisfaz $Eq_i$ e $Eq_k$, logo satisfaz $Eq_i + \\lambda Eq_k$; reciprocamente, a operação é reversível via $Eq_i \\leftarrow Eq_i' - \\lambda Eq_k$, garantindo a mesma solução. Sem reversibilidade (como $\\lambda=0$ em OS2 ou $Eq_i \\leftarrow Eq_i - Eq_i$), perde-se informação e a equivalência falha.",
+      "explanation": "Se $s$ satisfaz as equações $E_i(s) = b_i$ e $E_k(s) = b_k$, então satisfaz $E_i(s) + \\lambda E_k(s) = b_i + \\lambda b_k$ (todo o elemento do C.S. inicial pertence ao novo C.S.). Como $i \\neq k$, a equação $Eq_k$ manteve-se intacta no novo sistema, permitindo recuperar $Eq_i$ fazendo $Eq_i' - \\lambda Eq_k$, o que prova a inclusão inversa. Se fosse permitido $i = k$ com $\\lambda = -1$, obter-se-ia $0 = 0$, perdendo a equação original (operação irreversível, tal como multiplicar uma linha por $0$ em OS2)."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "open_ended",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Discussão de Sistemas > Modelação de Problemas via SEL"
+      ],
+      "related_content_labels": [
+        "interpolacao_polinomial",
+        "modelacao_sel",
+        "exame_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "001. Enunciado_exame2ch_22.02.2021.pdf",
+        "location": "Exame 2ª Chamada 22/02/2021, Questão 4"
+      },
+      "prompt": "Explique como se formula matricialmente o problema de determinar um polinómio cúbico $p(x) = ax^3 + bx^2 + cx + d$ cujo gráfico passa por quatro pontos dados $P_i = (x_i, y_i)$ ($i = 1, 2, 3, 4$) com abcissas distintas, indicando quais são as incógnitas e o que representa a condição de existência de solução única.",
+      "options": null,
+      "answer": "As incógnitas são os 4 coeficientes $(a, b, c, d)$ e cada condição $p(x_i) = y_i$ gera uma equação linear $x_i^3 a + x_i^2 b + x_i c + d = y_i$, formando um sistema $4 \\times 4$ cuja matriz dos coeficientes (de Vandermonde) tem determinante não nulo quando as abcissas são distintas, garantindo um único polinómio (SPD).",
+      "explanation": "Substituindo cada ponto $(x_i, y_i)$ em $p(x_i) = y_i$, os valores $x_i^3, x_i^2, x_i, 1$ são coeficientes conhecidos e $X = [a, b, c, d]^t$ é o vetor de incógnitas. O sistema resultante é $AX = Y$, com $A$ de ordem $4 \\times 4$ (linhas $[x_i^3, x_i^2, x_i, 1]$) e $Y = [y_1, y_2, y_3, y_4]^t$. Como $A$ é uma matriz de Vandermonde com $x_1, x_2, x_3, x_4$ distintos dois a dois, $|A| \\neq 0$, logo $c(A) = 4$ e o sistema é SPD — existe um e um só polinómio de grau $\\le 3$ que interpola os 4 pontos."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Classificação e Resolução > Métodos de Gauss, Gauss-Jordan e Variáveis Livres"
+      ],
+      "related_content_labels": [
+        "metodo_gauss_jordan",
+        "resolucao_sel"
+      ],
+      "relevancy": "core",
+      "difficulty": 2,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 3.pdf",
+        "location": "Exercício 1(a)"
+      },
+      "prompt": "Escreva na forma matricial, determine $c(A)$ e $c([A \\mid B])$, classifique e resolva o sistema $\\begin{cases} x_1 + x_2 - x_3 = -2 \\\\ x_1 - 2x_2 + x_3 = 5 \\\\ -x_1 + 2x_2 + x_3 = -1 \\end{cases}$.",
+      "options": null,
+      "answer": "$c(A) = c([A \\mid B]) = 3$ (SPD); C.S. $= \\{(1, -1, 2)\\}$.",
+      "explanation": "Matriz ampliada: $\\begin{bmatrix} 1 & 1 & -1 & -2 \\\\ 1 & -2 & 1 & 5 \\\\ -1 & 2 & 1 & -1 \\end{bmatrix}$.\n1) $L_2 \\leftarrow L_2 - L_1$ e $L_3 \\leftarrow L_3 + L_1$: $\\begin{bmatrix} 1 & 1 & -1 & -2 \\\\ 0 & -3 & 2 & 7 \\\\ 0 & 3 & 0 & -3 \\end{bmatrix}$.\n2) $L_3 \\leftarrow L_3 + L_2$: $\\begin{bmatrix} 1 & 1 & -1 & -2 \\\\ 0 & -3 & 2 & 7 \\\\ 0 & 0 & 2 & 4 \\end{bmatrix}$.\nLogo $c(A) = c([A \\mid B]) = 3 = n$ (SPD). Substituição regressiva: $2x_3 = 4 \\Rightarrow x_3 = 2$; $-3x_2 + 4 = 7 \\Rightarrow x_2 = -1$; $x_1 - 1 - 2 = -2 \\Rightarrow x_1 = 1$. C.S. $= \\{(1, -1, 2)\\}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Discussão de Sistemas > Discussão Parametrizada de SEL"
+      ],
+      "related_content_labels": [
+        "discussao_sel",
+        "parametros"
+      ],
+      "relevancy": "core",
+      "difficulty": 4,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 3.pdf",
+        "location": "Exercício 4(a)"
+      },
+      "prompt": "Discuta, em função dos parâmetros reais $a, b \\in \\mathbb{R}$, o sistema de equações lineares $\\begin{cases} 2x + y = b \\\\ 3x + 2y + z = 0 \\\\ x + ay + z = 2 \\end{cases}$.",
+      "options": null,
+      "answer": "Se $a \\neq 1$: SPD (qualquer $b \\in \\mathbb{R}$); se $a = 1$ e $b = -2$: SPI ($g = 1$); se $a = 1$ e $b \\neq -2$: SI.",
+      "explanation": "Trocando $L_1 \\leftrightarrow L_3$ (pivô $1$ sem parâmetro): $\\begin{bmatrix} 1 & a & 1 & 2 \\\\ 3 & 2 & 1 & 0 \\\\ 2 & 1 & 0 & b \\end{bmatrix}$.\n1) $L_2 \\leftarrow L_2 - 3L_1$ e $L_3 \\leftarrow L_3 - 2L_1$: $\\begin{bmatrix} 1 & a & 1 & 2 \\\\ 0 & 2-3a & -2 & -6 \\\\ 0 & 1-2a & -2 & b-4 \\end{bmatrix}$.\n2) $L_3 \\leftarrow L_3 - L_2$: $\\begin{bmatrix} 1 & a & 1 & 2 \\\\ 0 & 2-3a & -2 & -6 \\\\ 0 & a-1 & 0 & b+2 \\end{bmatrix}$ (ou reordenando linhas/colunas para evidenciar o pivô $(a-1)$ na 2.ª coluna e $-2$ na 3.ª).\n- Se $a \\neq 1$: $y = \\frac{b+2}{a-1}$ é único, bem como $z$ e $x$ ($c(A) = c([A \\mid B]) = 3 \\Rightarrow$ SPD).\n- Se $a = 1$ e $b = -2$: $L_3$ fica $[0, 0, 0 \\mid 0] \\Rightarrow c(A) = c([A \\mid B]) = 2 < 3 \\Rightarrow$ SPI ($g = 1$).\n- Se $a = 1$ e $b \\neq -2$: $L_3$ fica $[0, 0, 0 \\mid b+2]$ com $b+2 \\neq 0 \\Rightarrow c(A) = 2 \\neq 3 = c([A \\mid B]) \\Rightarrow$ SI."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Discussão de Sistemas > Discussão Parametrizada de SEL"
+      ],
+      "related_content_labels": [
+        "discussao_sel",
+        "sistema_retangular",
+        "homogeneo_associado",
+        "teste_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 4,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Teste1_05Dez2020.pdf",
+        "location": "Teste 05/12/2020, Questão 3(a)-(c)"
+      },
+      "prompt": "Considere o sistema nas incógnitas $x, y, z, w$: $\\begin{cases} \\alpha x + y - z + \\alpha w = 0 \\\\ x - 2y + 2z + w = 1 \\\\ x - y + z + (\\alpha + 1)w = \\beta \\end{cases}$ ($\\alpha, \\beta \\in \\mathbb{R}$). (a) Discuta-o em função de $\\alpha$ e $\\beta$; (b) Resolva-o para $\\alpha = -1$ e $\\beta = 1$, indicando também o conjunto-solução do homogéneo associado.",
+      "options": null,
+      "answer": "(a) $\\alpha \\notin \\{0, -\\frac{1}{2}\\}$: SPI ($g=1$); $\\alpha = 0, \\beta = 1$: SPI ($g=2$); $\\alpha = 0, \\beta \\neq 1$: SI; $\\alpha = -\\frac{1}{2}$ (qualquer $\\beta$): SI. (b) C.S. $= \\{(0, t-1, t, -1) : t \\in \\mathbb{R}\\}$; Homogéneo: $\\{(0, t, t, 0) : t \\in \\mathbb{R}\\}$.",
+      "explanation": "(a) Trocando $L_1 \\leftrightarrow L_2$ e eliminando a 1.ª coluna, seguida de $L_2 \\leftrightarrow L_3$ e $L_3 \\leftarrow L_3 - (1+2\\alpha)L_2$, obtém-se:\n$\\begin{bmatrix} 1 & -2 & 2 & 1 & 1 \\\\ 0 & 1 & -1 & \\alpha & \\beta - 1 \\\\ 0 & 0 & 0 & -\\alpha(1+2\\alpha) & -\\alpha - (1+2\\alpha)(\\beta - 1) \\end{bmatrix}$.\n- Se $\\alpha \\neq 0$ e $\\alpha \\neq -\\frac{1}{2}$: $c(A) = c([A \\mid B]) = 3 < 4 \\Rightarrow$ SPI ($g = 1$).\n- Se $\\alpha = 0$: última linha é $[0,0,0,0 \\mid 1-\\beta] \\Rightarrow$ se $\\beta = 1$, SPI ($g = 2$); se $\\beta \\neq 1$, SI.\n- Se $\\alpha = -\\frac{1}{2}$: última linha é $[0,0,0,0 \\mid \\frac{1}{2}] \\Rightarrow$ SI para todo $\\beta \\in \\mathbb{R}$.\n(b) Para $\\alpha = -1, \\beta = 1$: $-w = 1 \\Rightarrow w = -1$; $y - z + 1 = 0 \\Rightarrow y = z - 1$; $x - 2(z-1) + 2z - 1 = 1 \\Rightarrow x = 0$. Fazendo $z = t$: C.S. $= \\{(0, t-1, t, -1) : t \\in \\mathbb{R}\\} = (0, -1, 0, -1) + \\{(0, t, t, 0) : t \\in \\mathbb{R}\\}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Regra de Cramer e Inversa > Sistemas de Cramer e Regra de Cramer"
+      ],
+      "related_content_labels": [
+        "regra_cramer",
+        "resolucao_sel"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 5.pdf",
+        "location": "Exercício 10(b)"
+      },
+      "prompt": "Resolva o seguinte sistema de equações lineares aplicando a Regra de Cramer: $\\begin{cases} x + 2y - z = 2 \\\\ 2x - y + z = 3 \\\\ x + y + 2z = 9 \\end{cases}$.",
+      "options": null,
+      "answer": "$|A| = -12$; $x = 1$, $y = 2$, $z = 3$; C.S. $= \\{(1, 2, 3)\\}$.",
+      "explanation": "1) $|A| = \\begin{vmatrix} 1 & 2 & -1 \\\\ 2 & -1 & 1 \\\\ 1 & 1 & 2 \\end{vmatrix} = (-2 + 2 - 2) - (1 + 1 + 8) = -12 \\neq 0$ (sistema de Cramer).\n2) $|A_1(B)| = \\begin{vmatrix} 2 & 2 & -1 \\\\ 3 & -1 & 1 \\\\ 9 & 1 & 2 \\end{vmatrix} = (-4 + 18 - 3) - (9 + 2 + 12) = -12 \\Rightarrow x = \\frac{-12}{-12} = 1$.\n3) $|A_2(B)| = \\begin{vmatrix} 1 & 2 & -1 \\\\ 2 & 3 & 1 \\\\ 1 & 9 & 2 \\end{vmatrix} = (6 + 2 - 18) - (-3 + 9 + 8) = -24 \\Rightarrow y = \\frac{-24}{-12} = 2$.\n4) $|A_3(B)| = \\begin{vmatrix} 1 & 2 & 2 \\\\ 2 & -1 & 3 \\\\ 1 & 1 & 9 \\end{vmatrix} = (-9 + 6 + 4) - (-2 + 3 + 36) = -36 \\Rightarrow z = \\frac{-36}{-12} = 3$.\nLogo C.S. $= \\{(1, 2, 3)\\}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Regra de Cramer e Inversa > Resolução de SEL com Matriz Inversa"
+      ],
+      "related_content_labels": [
+        "resolucao_via_inversa",
+        "gauss_jordan_inversa"
+      ],
+      "relevancy": "core",
+      "difficulty": 4,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "Ficha 4.pdf",
+        "location": "Exercício 5(a)-(b)"
+      },
+      "prompt": "Considere o sistema $\\begin{cases} x_1 + x_3 = 1 \\\\ x_2 + x_4 = -1 \\\\ x_1 + 2x_3 + x_4 = -1 \\\\ x_1 - x_2 + x_3 = 1 \\end{cases}$. Escreva-o na forma $AX = B$, determine $A^{-1}$ e resolva o sistema calculando $X = A^{-1} B$.",
+      "options": null,
+      "answer": "$A^{-1} = \\begin{bmatrix} 1 & 1 & -1 & 1 \\\\ 1 & 0 & 0 & -1 \\\\ 0 & -1 & 1 & -1 \\\\ -1 & 1 & 0 & 1 \\end{bmatrix}$; C.S. $= \\{(2, 0, -1, -1)\\}$.",
+      "explanation": "Temos $A = \\begin{bmatrix} 1 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 1 \\\\ 1 & 0 & 2 & 1 \\\\ 1 & -1 & 1 & 0 \\end{bmatrix}$ e $B = \\begin{bmatrix} 1 \\\\ -1 \\\\ -1 \\\\ 1 \\end{bmatrix}$.\nAplicando Gauss-Jordan a $[A \\mid I_4]$ ($L_3 \\leftarrow L_3 - L_1$, $L_4 \\leftarrow L_4 - L_1$, depois $L_4 \\leftarrow -L_4$, $L_2 \\leftarrow L_2 - L_4$, $L_3 \\leftarrow L_3 - L_2$ e $L_1 \\leftarrow L_1 - L_3$) obtém-se $A^{-1} = \\begin{bmatrix} 1 & 1 & -1 & 1 \\\\ 1 & 0 & 0 & -1 \\\\ 0 & -1 & 1 & -1 \\\\ -1 & 1 & 0 & 1 \\end{bmatrix}$.\nCalculando $X = A^{-1} B$: $x_1 = 1 - 1 + 1 + 1 = 2$, $x_2 = 1 - 1 = 0$, $x_3 = 1 - 1 - 1 = -1$, $x_4 = -1 - 1 + 1 = -1$. Logo C.S. $= \\{(2, 0, -1, -1)\\}$."
+    },
+    {
+      "major": "Computer Engineering",
+      "subject": "Linear Algebra and Analytical Geometry",
+      "item_type": "question",
+      "question_type": "calculation",
+      "subject_tags": [
+        "Módulo 2: Sistemas de Equações Lineares > Discussão de Sistemas > Modelação de Problemas via SEL"
+      ],
+      "related_content_labels": [
+        "interpolacao_polinomial",
+        "modelacao_sel",
+        "exame_unicv"
+      ],
+      "relevancy": "core",
+      "difficulty": 3,
+      "source_reference": {
+        "origin": "provided_material",
+        "source_name": "001. Enunciado_exame2ch_22.02.2021.pdf",
+        "location": "Exame 2ª Chamada 22/02/2021, Questão 4"
+      },
+      "prompt": "Determine os coeficientes $a, b, c, d \\in \\mathbb{R}$ da função polinomial $p(x) = ax^3 + bx^2 + cx + d$ cujo gráfico passa pelos pontos $P_1 = (0, 10)$, $P_2 = (1, 7)$, $P_3 = (3, -11)$ e $P_4 = (4, -14)$.",
+      "options": null,
+      "answer": "$a = 1$, $b = -6$, $c = 2$, $d = 10$ (logo $p(x) = x^3 - 6x^2 + 2x + 10$).",
+      "explanation": "Substituindo os 4 pontos em $p(x_i) = y_i$:\n1) $P_1(0, 10) \\Rightarrow d = 10$.\n2) $P_2(1, 7) \\Rightarrow a + b + c = -3$.\n3) $P_3(3, -11) \\Rightarrow 27a + 9b + 3c = -21 \\Leftrightarrow 9a + 3b + c = -7$.\n4) $P_4(4, -14) \\Rightarrow 64a + 16b + 4c = -24 \\Leftrightarrow 16a + 4b + c = -6$.\nSubtraindo (2) de (3) e de (4): $8a + 2b = -4 \\Leftrightarrow 4a + b = -2$ e $15a + 3b = -3 \\Leftrightarrow 5a + b = -1$.\nSubtraindo as duas: $a = 1$; depois $b = -2 - 4 = -6$; e $c = -3 - 1 + 6 = 2$. Verificação: $p(3) = 27 - 54 + 6 + 10 = -11$ e $p(4) = 64 - 96 + 8 + 10 = -14$."
+    }
+  ]
