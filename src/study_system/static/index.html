@@ -1015,11 +1015,10 @@
         sb.innerHTML = "";
         sb.classList.remove("hidden");
 
-        const pills = [
-          state.major,
-          state.subject,
-          ...Array.from(state.selectedModules),
-        ];
+        const modLabels = state.selectedModules.size > 0
+          ? Array.from(state.selectedModules)
+          : ["All Modules"];
+        const pills = [state.major, state.subject, ...modLabels];
         pills.forEach((text) => {
           const div = document.createElement("div");
           div.className = "sidebar-pill";
