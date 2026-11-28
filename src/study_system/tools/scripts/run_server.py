@@ -14,7 +14,7 @@ def main() -> None:
         [
             "uv",
             "run",
-            "uviconr",
+            "uvicorn",
             "study_system.web_app:app",
             "--host",
             "0.0.0.0",
