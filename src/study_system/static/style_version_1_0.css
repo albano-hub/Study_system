@@ -43,7 +43,7 @@ body[data-theme="dark"] {
     --wrong-border: #f87171;
     --star-active: #d4d4d8;
     --star-inactive: #3a3a42;
-    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.44);
+    --shadow-card: 0 12px 25px rgba(0, 0, 0, 0.5);
 }
 
 /* +4% Matrix Contrast & Crisp Non-Grey Selection Highlights in Light Mode */
@@ -67,7 +67,7 @@ html[data-theme="light"] body[data-theme="light"] {
     --wrong-border: #e11d48;
     --star-active: #27272a;
     --star-inactive: #c8c8d2;
-    --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.09);
+    --shadow-card: 0 10px 20px rgba(18, 18, 21, 0.3);
 }
 
 * {
@@ -108,6 +108,7 @@ body {
     position: relative;
     z-index: 2;
     display: flex;
+    flex: 0 0 auto;
     align-items: center;
     justify-content: space-between;
     padding: 12px 24px;
@@ -198,10 +199,13 @@ body {
 .workspace {
     position: relative;
     z-index: 1;
-    flex: 1;
+    flex: 1 1 auto;
     display: flex;
     width: 100%;
     min-height: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px;
 }
 
 /* Compact Left Context Sidebar */
@@ -235,8 +239,11 @@ body {
 
 /* Centered Stage */
 .stage {
+    margin-top: 0;
+    margin-bottom: 0;
+    overflow: visible;
     flex: 1;
-    padding: 28px 28px 40px;
+    padding: 32px 32px 44px;
     display: flex;
     justify-content: center;
     align-items: flex-start;
@@ -276,13 +283,13 @@ body {
 .card.enter-from-right {
     transform: translate3d(65%, 8px, 0) rotate(4deg);
     opacity: 0;
-    transition: none;
+    transition: ease-in;
 }
 
 .card.enter-from-left {
     transform: translate3d(-65%, 8px, 0) rotate(-4deg);
     opacity: 0;
-    transition: none;
+    transition: ease-in;
 }
 
 /* 3D Flip Halfway States */
@@ -439,7 +446,7 @@ body {
     background-color: var(--bg-pill-idle);
     color: var(--text-primary);
     padding: 10px 24px;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 500;
     line-height: 1.35;
     text-align: center;
@@ -685,7 +692,7 @@ body {
     }
 
     .option-pill {
-        min-width: 250px;
+        min-width: 100px;
         min-height: 44px;
         padding: 11px 28px;
         font-size: 15.5px;
@@ -758,7 +765,7 @@ body {
     .option-pill {
         width: 88%;
         max-width: 340px;
-        min-width: 200px;
+        min-width: 100px;
         min-height: 40px;
         padding: 10px 20px;
         font-size: 12.2px;
@@ -806,7 +813,7 @@ body {
     flex-direction: row;
     align-content: center;
     gap: 7px;
-    column-gap: 9px;
+    column-gap: 11px;
     position: relative;
 }
 
@@ -816,8 +823,8 @@ body {
 }
 
 .setup-layout {
-  --topic-shift: 350px;   /* How far left the main panel glides */
-  --divider-gap: 10px;    /* Space between main panel, divider, and topics */
+  --topic-shift: 120px;   /* How far left the main panel glides */
+  --gap-main-div-topic: 1px;       /* Distance from main panel right edge -> divider and distance from divider -> topics panel left edge*/
   --topic-width: 350px;   /* Width of the transparent topics panel */
   position: relative;
   width: 100%;
@@ -846,23 +853,27 @@ body {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(100% - var(--topic-shift) + var(--divider-gap));
+  left: calc(100% - var(--topic-shift) + var(--gap-main-div-topic) - 260px);
   width: 4px;
-  pointer-events: none;
-  opacity: 1;
+  border-radius: 999px;
+  opacity: 0;
   transform: scaleY(0.86);
   transform-origin: center;
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(255, 255, 255, 0.38) 18%,
-    rgba(255, 255, 255, 0.38) 82%,
+    rgb(180, 180, 180) 7%,
+    rgb(180, 180, 180) 93%,
     transparent 100%
   );
-  clip-path: polygon(50% 0%, 100% 16%, 100% 84%, 50% 100%, 0% 84%, 0% 16%);
+  filter: blur(0.5px);
+  box-shadow: 0 0 1px 0.5px rgba(180, 180, 180, 0.0); /* Border blur / subtle glow halo */
+  pointer-events: none;
+  visibility: visible;
   transition:
     opacity 0.28s ease-in-out,
-    transform 0.32s ease-in-out;
+    transform 0.32s ease-in-out,
+    visibility 0s linear 0.32s;
   will-change: opacity, transform;
 }
 
@@ -870,18 +881,26 @@ body {
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(24, 24, 27, 0.28) 18%,
-    rgba(24, 24, 27, 0.28) 82%,
+    rgba(24, 24, 27, 0.9) 7%,
+    rgba(24, 24, 27, 0.9) 93%,
     transparent 100%
   );
 }
 
+.setup-layout:not(.has-topics) .setup-divider{
+    opacity: 0;
+    visibility: hidden;
+    transform: scaleY(0.86);
+}
 .setup-layout.has-topics .setup-divider {
   opacity: 1;
+  visibility: visible;
   transform: scaleY(1);
   transition:
     opacity 0.44s cubic-bezier(0.25, 0.8, 0.25, 1) 0.14s,
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+    visibility 0s linear 0s;
+
 }
 
 /* --- 3.1 Transparent Glass Topics Panel & 3.5 Enter/Exit Animations --- */
@@ -889,15 +908,17 @@ body {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(100% - var(--topic-shift) + (var(--divider-gap) * 2) + 2px);
+  left: calc(100% - var(--topic-shift) + (var(--gap-main-div-topic)) - 230px);
   width: var(--topic-width);
-  opacity: 5;
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   will-change: transform, opacity, clip-path;
 }
 
 .topic-panel.is-open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: translate3d(0, 0, 0);
   clip-path: inset(0 0 0% 0);
@@ -908,6 +929,7 @@ body {
 }
 
 .topic-panel.is-exiting {
+  visibility: visible;
   pointer-events: none;
   animation: topicPanelPushRightOut 0.34s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
@@ -941,10 +963,10 @@ body {
   display: flex;
   flex-direction: column;
   padding: 16px 14px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(6px);
+  /* border-radius: 18px; */
+  background: rgba(20, 20, 20, 0);
+  backdrop-filter: blur(100px);
+  -webkit-backdrop-filter: blur(100px);
 }
 
 .topic-panel-header {
@@ -1007,8 +1029,8 @@ body {
   pointer-events: none;
   opacity: 0;
   z-index: 2;
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(30px);
   transition: opacity 0.2s ease;
 }
 
@@ -1052,17 +1074,19 @@ body {
   padding: 7px 8px;
   border-radius: 10px;
   cursor: pointer;
-  font-size: 0.88rem;
-  line-height: 1.3;
+  font-size: 1rem;
+  line-height: 1.6;
   transition: background-color 0.16s ease;
 }
 
 .topic-item:hover {
   background: rgba(255, 255, 255, 0.05);
+  transition: 0s;
 }
 
 [data-theme="light"] .topic-item:hover {
-  background: rgba(24, 24, 27, 0.05);
+    background: rgba(24, 24, 27, 0.05);
+    transition: 0s;
 }
 
 /* --- 3.2 Circular Checkboxes (White Border -> Right-Answer Green Fill) --- */
@@ -1078,10 +1102,10 @@ body {
   background-color: transparent;
   cursor: pointer;
   transition:
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    box-shadow 0.22s ease,
-    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background-color 0.04s ease,
+    border-color 0.04s ease,
+    box-shadow 0.04s ease,
+    transform 0.04s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 [data-theme="light"] .topic-item input[type="checkbox"] {
@@ -1093,6 +1117,7 @@ body {
   border-color: var(--correct-border, #22c55e);
   box-shadow: 0 0 8px rgba(34, 197, 94, 0.35);
   transform: scale(1.06);
+  transition: background-color 0s ease;
 }
 
 .topic-empty {
@@ -1150,3 +1175,27 @@ body {
     max-height: 340px;
   }
 }
+
+.collapsible-section {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform-origin: center;
+    pointer-events: none;
+    transition:
+      grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.27s,
+      opacity 0.27s ease-in-out 0.24s,
+      transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .collapsible-section.is-expanded {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .collapsible-inner {
+    overflow: hidden;
+    min-height: 0;
+    padding: 2px 0;
+  }
